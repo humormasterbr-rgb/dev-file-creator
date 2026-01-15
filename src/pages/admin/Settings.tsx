@@ -1,0 +1,221 @@
+import React, { useState, useEffect } from 'react';
+import { Save } from 'lucide-react';
+import { useAppContext } from '@/store';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+
+const Settings: React.FC = () => {
+  const { settings, updateSettings } = useAppContext();
+  const { toast } = useToast();
+  const [form, setForm] = useState(settings);
+
+  useEffect(() => {
+    setForm(settings);
+  }, [settings]);
+
+  const handleSave = () => {
+    updateSettings(form);
+    toast({
+      title: 'Configurações salvas!',
+      description: 'As alterações foram aplicadas com sucesso.',
+    });
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-black text-gray-900">Configurações</h1>
+          <p className="text-gray-500">Configure sua loja</p>
+        </div>
+        <Button 
+          onClick={handleSave}
+          className="gap-2"
+          style={{ backgroundColor: settings.primaryColor }}
+        >
+          <Save className="w-4 h-4" />
+          Salvar Alterações
+        </Button>
+      </div>
+
+      <div className="grid gap-6">
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Informações da Loja</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Nome da Loja</label>
+                <Input
+                  value={form.name}
+                  onChange={e => setForm({ ...form, name: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">WhatsApp</label>
+                <Input
+                  value={form.whatsappNumber}
+                  onChange={e => setForm({ ...form, whatsappNumber: e.target.value })}
+                  placeholder="5511999999999"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-1 block">Descrição</label>
+              <Textarea
+                value={form.description}
+                onChange={e => setForm({ ...form, description: e.target.value })}
+                rows={3}
+              />
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Endereço</label>
+                <Input
+                  value={form.address}
+                  onChange={e => setForm({ ...form, address: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Horário de Funcionamento</label>
+                <Input
+                  value={form.openingHours}
+                  onChange={e => setForm({ ...form, openingHours: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <p className="font-medium">Loja Aberta</p>
+                <p className="text-sm text-gray-500">Desative para pausar os pedidos</p>
+              </div>
+              <Switch 
+                checked={form.isOpen}
+                onCheckedChange={checked => setForm({ ...form, isOpen: checked })}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Aparência</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">URL do Logo</label>
+                <Input
+                  value={form.logoUrl}
+                  onChange={e => setForm({ ...form, logoUrl: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">URL do Banner</label>
+                <Input
+                  value={form.bannerUrl}
+                  onChange={e => setForm({ ...form, bannerUrl: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Cor Primária</label>
+                <div className="flex gap-2">
+                  <input
+                    type="color"
+                    value={form.primaryColor}
+                    onChange={e => setForm({ ...form, primaryColor: e.target.value })}
+                    className="w-12 h-10 rounded-lg cursor-pointer"
+                  />
+                  <Input
+                    value={form.primaryColor}
+                    onChange={e => setForm({ ...form, primaryColor: e.target.value })}
+                    className="flex-1"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Cor Secundária</label>
+                <div className="flex gap-2">
+                  <input
+                    type="color"
+                    value={form.secondaryColor}
+                    onChange={e => setForm({ ...form, secondaryColor: e.target.value })}
+                    className="w-12 h-10 rounded-lg cursor-pointer"
+                  />
+                  <Input
+                    value={form.secondaryColor}
+                    onChange={e => setForm({ ...form, secondaryColor: e.target.value })}
+                    className="flex-1"
+                  />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Entrega e Pedidos</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Taxa de Entrega (R$)</label>
+                <Input
+                  type="number"
+                  step="0.01"
+                  value={form.deliveryFee}
+                  onChange={e => setForm({ ...form, deliveryFee: parseFloat(e.target.value) || 0 })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Pedido Mínimo (R$)</label>
+                <Input
+                  type="number"
+                  step="0.01"
+                  value={form.minOrder}
+                  onChange={e => setForm({ ...form, minOrder: parseFloat(e.target.value) || 0 })}
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Redes Sociais</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Instagram</label>
+                <Input
+                  value={form.instagram || ''}
+                  onChange={e => setForm({ ...form, instagram: e.target.value })}
+                  placeholder="https://instagram.com/sualoja"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Facebook</label>
+                <Input
+                  value={form.facebook || ''}
+                  onChange={e => setForm({ ...form, facebook: e.target.value })}
+                  placeholder="https://facebook.com/sualoja"
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
