@@ -1,0 +1,10 @@
+{
+  "name": "ZapStore SaaS",
+  "description": "Plataforma SaaS de catálogos digitais otimizada para deploy em produção.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "vercel": {
+    "framework": "vite"
+  }
+}
