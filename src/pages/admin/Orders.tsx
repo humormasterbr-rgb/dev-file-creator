@@ -193,9 +193,10 @@ const Orders: React.FC = () => {
                 <label className="text-xs text-gray-500 uppercase mb-2 block">Status</label>
                 <Select 
                   value={selectedOrder.status} 
-                  onValueChange={(value: Order['status']) => {
-                    updateOrderStatus(selectedOrder.id, value);
-                    setSelectedOrder({ ...selectedOrder, status: value });
+                  onValueChange={(value: string) => {
+                    const status = value as Order['status'];
+                    updateOrderStatus(selectedOrder.id, status);
+                    setSelectedOrder({ ...selectedOrder, status });
                   }}
                 >
                   <SelectTrigger>
