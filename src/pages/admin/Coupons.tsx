@@ -119,7 +119,7 @@ const Coupons: React.FC = () => {
                   <label className="text-sm font-medium mb-1 block">Tipo *</label>
                   <Select 
                     value={form.type} 
-                    onValueChange={(value: 'percentage' | 'fixed') => setForm({ ...form, type: value })}
+                    onValueChange={(value: string) => setForm({ ...form, type: value as 'percentage' | 'fixed' })}
                   >
                     <SelectTrigger>
                       <SelectValue />
