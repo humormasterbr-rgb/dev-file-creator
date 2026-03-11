@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { MapPin, Clock, Phone, Instagram, Facebook } from 'lucide-react';
 import { useAppContext } from '@/store';
 import { useNavigate } from 'react-router-dom';
@@ -6,6 +6,23 @@ import { useNavigate } from 'react-router-dom';
 export const StoreFooter: React.FC = () => {
   const { settings } = useAppContext();
   const navigate = useNavigate();
+  const [clickCount, setClickCount] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleSecretClick = () => {
+    const next = clickCount + 1;
+    setClickCount(next);
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+
+    if (next >= 5) {
+      setClickCount(0);
+      navigate('/login');
+      return;
+    }
+
+    timerRef.current = setTimeout(() => setClickCount(0), 2000);
+  };
 
   return (
     <footer className="bg-gray-900 text-white py-10">
@@ -68,15 +85,16 @@ export const StoreFooter: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} {settings.name}. Todos os direitos reservados.
-          </p>
-          <button 
-            onClick={() => navigate('/login')}
-            className="text-gray-500 text-sm hover:text-white transition-colors"
+        <div className="border-t border-gray-800 pt-6 flex items-center justify-center">
+          <button
+            onClick={handleSecretClick}
+            className="text-gray-700 text-xs select-none cursor-default"
+            style={{ userSelect: 'none' }}
           >
-            Área Administrativa
+            © {new Date().getFullYear()} {settings.name}. Todos os direitos reservados.
+            {clickCount > 0 && (
+              <span className="ml-2 opacity-30">{'·'.repeat(clickCount)}</span>
+            )}
           </button>
         </div>
       </div>
