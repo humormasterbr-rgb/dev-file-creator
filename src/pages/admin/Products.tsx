@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Pencil, Trash2, Search, Star } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, Star, Package } from 'lucide-react';
 import { useAppContext } from '@/store';
 import { Product } from '@/types';
 import { Button } from '@/components/ui/button';
