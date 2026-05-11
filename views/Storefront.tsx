@@ -333,121 +333,121 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
               </div>
             )
           ) : (
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-              <div className="bg-white rounded-[48px] border border-gray-100 shadow-2xl p-12 space-y-16">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-20 items-start">
+              <div className="bg-white rounded-3xl sm:rounded-[48px] border border-gray-100 shadow-xl sm:shadow-2xl p-5 sm:p-12 space-y-10 sm:space-y-16">
                 <div>
-                  <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] mb-10 italic flex items-center gap-3">
+                  <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] mb-6 sm:mb-10 italic flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 1. Entrega ou Retirada?
                   </h2>
-                  <div className="grid grid-cols-2 gap-8">
-                    <button onClick={() => setCheckoutData({...checkoutData, method: 'delivery'})} className={`flex flex-col items-center justify-center gap-5 p-10 rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'delivery' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  <div className="grid grid-cols-2 gap-4 sm:gap-8">
+                    <button onClick={() => setCheckoutData({...checkoutData, method: 'delivery'})} className={`flex flex-col items-center justify-center gap-3 sm:gap-5 p-5 sm:p-10 rounded-2xl sm:rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'delivery' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                       <span className="text-[10px] font-black uppercase tracking-[0.2em]">Delivery</span>
                     </button>
-                    <button onClick={() => setCheckoutData({...checkoutData, method: 'pickup'})} className={`flex flex-col items-center justify-center gap-5 p-10 rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'pickup' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <button onClick={() => setCheckoutData({...checkoutData, method: 'pickup'})} className={`flex flex-col items-center justify-center gap-3 sm:gap-5 p-5 sm:p-10 rounded-2xl sm:rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'pickup' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                       <span className="text-[10px] font-black uppercase tracking-[0.2em]">Retirada</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="space-y-10">
+                <div className="space-y-6 sm:space-y-10">
                   <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 2. Seus Dados
                   </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <input type="text" value={checkoutData.customerName} onChange={e => setCheckoutData({...checkoutData, customerName: e.target.value})} className="w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="Nome Completo" />
-                    <input type="text" value={checkoutData.customerPhone} onChange={e => setCheckoutData({...checkoutData, customerPhone: e.target.value})} className="w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="WhatsApp (DDD)" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                    <input type="text" value={checkoutData.customerName} onChange={e => setCheckoutData({...checkoutData, customerName: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="Nome Completo" />
+                    <input type="text" value={checkoutData.customerPhone} onChange={e => setCheckoutData({...checkoutData, customerPhone: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="WhatsApp (DDD)" />
                   </div>
                 </div>
 
                 {checkoutData.method === 'delivery' && (
-                  <div className="space-y-10 animate-in slide-in-from-top-6 duration-500">
+                  <div className="space-y-6 sm:space-y-10 animate-in slide-in-from-top-6 duration-500">
                     <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
                       <span className="w-6 h-px bg-gray-200"></span> 3. Endereço de Entrega
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      <input type="text" value={checkoutData.street} onChange={e => setCheckoutData({...checkoutData, street: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Rua / Avenida" />
-                      <input type="text" value={checkoutData.number} onChange={e => setCheckoutData({...checkoutData, number: e.target.value})} className="w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Nº" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+                      <input type="text" value={checkoutData.street} onChange={e => setCheckoutData({...checkoutData, street: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Rua / Avenida" />
+                      <input type="text" value={checkoutData.number} onChange={e => setCheckoutData({...checkoutData, number: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Nº" />
                     </div>
-                    <input type="text" value={checkoutData.neighborhood} onChange={e => setCheckoutData({...checkoutData, neighborhood: e.target.value})} className="w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Bairro" />
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      <input type="text" value={checkoutData.zipCode} onChange={e => setCheckoutData({...checkoutData, zipCode: e.target.value})} className="w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="CEP" />
-                      <input type="text" value={checkoutData.city} onChange={e => setCheckoutData({...checkoutData, city: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-[20px] p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Cidade" />
+                    <input type="text" value={checkoutData.neighborhood} onChange={e => setCheckoutData({...checkoutData, neighborhood: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Bairro" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+                      <input type="text" value={checkoutData.zipCode} onChange={e => setCheckoutData({...checkoutData, zipCode: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="CEP" />
+                      <input type="text" value={checkoutData.city} onChange={e => setCheckoutData({...checkoutData, city: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Cidade" />
                     </div>
                   </div>
                 )}
 
-                <div className="space-y-10">
+                <div className="space-y-6 sm:space-y-10">
                   <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 4. Forma de Pagamento
                   </h2>
-                  <div className="grid grid-cols-3 gap-5">
+                  <div className="grid grid-cols-3 gap-3 sm:gap-5">
                     {['Dinheiro', 'Pix', 'Cartão'].map(method => (
-                      <button key={method} onClick={() => setCheckoutData({...checkoutData, paymentMethod: method})} className={`py-5 rounded-[20px] text-[10px] font-black uppercase tracking-[0.2em] transition-all border-2 ${checkoutData.paymentMethod === method ? 'bg-gray-900 border-gray-900 text-white shadow-xl scale-105' : 'bg-gray-50 border-transparent text-gray-400 hover:text-gray-700'}`}>{method}</button>
+                      <button key={method} onClick={() => setCheckoutData({...checkoutData, paymentMethod: method})} className={`py-4 sm:py-5 rounded-2xl sm:rounded-[20px] text-[10px] font-black uppercase tracking-[0.2em] transition-all border-2 ${checkoutData.paymentMethod === method ? 'bg-gray-900 border-gray-900 text-white shadow-xl scale-105' : 'bg-gray-50 border-transparent text-gray-400 hover:text-gray-700'}`}>{method}</button>
                     ))}
                   </div>
                 </div>
               </div>
 
               {/* Recibo Estilo PDV Gourmet */}
-              <div className="sticky top-32 group">
-                <div className="relative filter drop-shadow-[0_40px_80px_rgba(0,0,0,0.1)] group-hover:drop-shadow-[0_50px_100px_rgba(0,0,0,0.15)] transition-all duration-500">
-                  <div className="bg-[#fffdf2] p-16 relative overflow-hidden font-sans text-gray-800 pb-24 shadow-inner" style={{ clipPath: tornEdgePath }}>
-                    <div className="text-center mb-12">
-                      <div className="flex justify-center mb-8">
-                         <img src={settings.logoUrl} className="h-24 w-24 object-contain mix-blend-multiply opacity-60 grayscale transition-all group-hover:grayscale-0 group-hover:opacity-100" alt="" />
+              <div className="lg:sticky lg:top-32 group">
+                <div className="relative filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.08)] sm:drop-shadow-[0_40px_80px_rgba(0,0,0,0.1)] group-hover:drop-shadow-[0_50px_100px_rgba(0,0,0,0.15)] transition-all duration-500">
+                  <div className="bg-[#fffdf2] p-6 sm:p-16 relative overflow-hidden font-sans text-gray-800 pb-16 sm:pb-24 shadow-inner" style={{ clipPath: tornEdgePath }}>
+                    <div className="text-center mb-8 sm:mb-12">
+                      <div className="flex justify-center mb-5 sm:mb-8">
+                         <img src={settings.logoUrl} className="h-16 w-16 sm:h-24 sm:w-24 object-contain mix-blend-multiply opacity-60 grayscale transition-all group-hover:grayscale-0 group-hover:opacity-100" alt="" />
                       </div>
-                      <h3 className="text-4xl font-black uppercase tracking-tighter italic leading-none text-black">{settings.name}</h3>
-                      <div className="flex items-center justify-center gap-3 mt-6">
+                      <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter italic leading-none text-black">{settings.name}</h3>
+                      <div className="flex items-center justify-center gap-3 mt-4 sm:mt-6">
                         <span className="h-px w-6 bg-black/10"></span>
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.6em] italic">Comprovante</p>
+                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] sm:tracking-[0.6em] italic">Comprovante</p>
                         <span className="h-px w-6 bg-black/10"></span>
                       </div>
-                      <div className="flex justify-between text-[11px] font-black text-gray-300 mt-10 uppercase tracking-[0.2em] px-4">
+                      <div className="flex justify-between text-[10px] sm:text-[11px] font-black text-gray-300 mt-6 sm:mt-10 uppercase tracking-[0.15em] sm:tracking-[0.2em] px-1 sm:px-4">
                         <span>Data: {new Date().toLocaleDateString('pt-BR')}</span>
                         <span>Hora: {new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
                       </div>
                     </div>
 
-                    <div className="space-y-8 px-2">
+                    <div className="space-y-5 sm:space-y-8 px-1 sm:px-2">
                       {cart.map((item, i) => (
-                        <div key={i} className="flex justify-between items-start gap-5 text-sm relative border-b border-black/5 pb-6 last:border-0 last:pb-0">
-                          <span className="font-black text-gray-900 bg-black/5 w-10 h-10 flex items-center justify-center rounded-xl shrink-0">{item.quantity}x</span>
-                          <span className="flex-1 uppercase tracking-tight font-black text-gray-700 text-xs mt-1 leading-tight">{item.name}</span>
-                          <span className="font-black text-gray-900 mt-1">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</span>
+                        <div key={i} className="flex justify-between items-start gap-3 sm:gap-5 text-sm relative border-b border-black/5 pb-4 sm:pb-6 last:border-0 last:pb-0">
+                          <span className="font-black text-gray-900 bg-black/5 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl shrink-0 text-xs">{item.quantity}x</span>
+                          <span className="flex-1 uppercase tracking-tight font-black text-gray-700 text-[11px] sm:text-xs mt-1 leading-tight">{item.name}</span>
+                          <span className="font-black text-gray-900 mt-1 text-xs sm:text-sm whitespace-nowrap">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="mt-12 space-y-5 px-4 bg-black/5 p-8 rounded-[32px] border border-black/5">
-                      <div className="flex justify-between text-xs font-black text-gray-400 uppercase tracking-widest">
+                    <div className="mt-8 sm:mt-12 space-y-4 sm:space-y-5 px-2 sm:px-4 bg-black/5 p-5 sm:p-8 rounded-2xl sm:rounded-[32px] border border-black/5">
+                      <div className="flex justify-between text-[11px] sm:text-xs font-black text-gray-400 uppercase tracking-widest">
                         <span>Subtotal</span>
                         <span className="text-gray-900">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</span>
                       </div>
-                      <div className="flex justify-between text-xs font-black text-gray-400 uppercase tracking-widest">
+                      <div className="flex justify-between text-[11px] sm:text-xs font-black text-gray-400 uppercase tracking-widest">
                         <span>Frete</span>
                         <span className="text-green-700 font-black">{deliveryFee === 0 ? 'GRÁTIS' : `R$ ${deliveryFee.toFixed(2).replace('.', ',')}`}</span>
                       </div>
-                      <div className="pt-8 border-t-4 border-black border-double flex justify-between items-end">
-                        <span className="text-2xl font-black uppercase tracking-tighter italic text-black">Total:</span>
-                        <span className="text-5xl font-black italic text-black leading-none">R$ {cartTotal.toFixed(2).replace('.', ',')}</span>
+                      <div className="pt-5 sm:pt-8 border-t-4 border-black border-double flex justify-between items-end">
+                        <span className="text-lg sm:text-2xl font-black uppercase tracking-tighter italic text-black">Total:</span>
+                        <span className="text-3xl sm:text-5xl font-black italic text-black leading-none">R$ {cartTotal.toFixed(2).replace('.', ',')}</span>
                       </div>
                     </div>
 
-                    <button 
-                      onClick={handleFinalizeOrder} 
-                      className="w-full mt-12 bg-black text-white py-9 rounded-[32px] font-black text-[11px] uppercase tracking-[0.5em] shadow-[0_30px_60px_rgba(0,0,0,0.4)] flex items-center justify-center gap-5 hover:scale-[1.03] active:scale-95 transition-all group/btn"
+                    <button
+                      onClick={handleFinalizeOrder}
+                      className="w-full mt-8 sm:mt-12 bg-black text-white py-5 sm:py-9 rounded-2xl sm:rounded-[32px] font-black text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.5em] shadow-[0_30px_60px_rgba(0,0,0,0.4)] flex items-center justify-center gap-3 sm:gap-5 hover:scale-[1.03] active:scale-95 transition-all group/btn"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover/btn:rotate-12 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover/btn:rotate-12 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                       Finalizar Pedido
                     </button>
 
-                    <div className="mt-20 text-center opacity-30 flex flex-col items-center">
+                    <div className="mt-12 sm:mt-20 text-center opacity-30 flex flex-col items-center">
                       <div className="flex gap-2 mb-4">
                          {[1,2,3,4,5,6,7,8,9,10].map(i => <div key={i} className="w-1 h-8 bg-black/80 rounded-full" style={{ height: `${Math.random() * 20 + 10}px` }}></div>)}
                       </div>
-                      <p className="text-[10px] font-black uppercase tracking-[0.8em] italic">Obrigado pela preferência!</p>
+                      <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.5em] sm:tracking-[0.8em] italic">Obrigado pela preferência!</p>
                     </div>
                   </div>
                 </div>
