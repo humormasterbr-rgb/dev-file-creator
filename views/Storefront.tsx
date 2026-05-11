@@ -167,9 +167,9 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       />
 
       {view === 'catalog' && (
-        <main className="max-w-7xl mx-auto px-4 py-8 animate-in fade-in duration-700">
+        <main className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8 animate-in fade-in duration-700">
           {settings.banners.length > 0 && (
-            <div className="mb-12 overflow-hidden rounded-[var(--card-radius)] aspect-[21/9] md:aspect-[3/1] relative shadow-2xl">
+            <div className="mb-6 sm:mb-12 overflow-hidden rounded-[var(--card-radius)] aspect-[16/10] sm:aspect-[21/9] md:aspect-[3/1] relative shadow-xl sm:shadow-2xl">
               <div className="flex h-full transition-transform duration-1000 ease-in-out" style={{ transform: `translateX(-${currentBannerIndex * 100}%)` }}>
                 {settings.banners.map((banner, i) => (
                   <img key={i} src={banner.imageUrl} className="min-w-full h-full object-cover" alt="Destaque" />
@@ -178,31 +178,31 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
             </div>
           )}
 
-          <section className="mb-12">
-            <h2 className="text-2xl font-black text-gray-900 tracking-tighter uppercase italic mb-8 border-b-4 border-gray-900 w-fit pb-2">Cardápio</h2>
-            <div className="flex gap-4 overflow-x-auto scrollbar-hide py-4 -mx-4 px-4">
-              <button onClick={() => setSelectedCategory('Tudo')} className={`shrink-0 px-10 py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === 'Tudo' ? 'bg-gray-900 text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>Tudo</button>
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tighter uppercase italic mb-5 sm:mb-8 border-b-4 border-gray-900 w-fit pb-2">Cardápio</h2>
+            <div className="flex gap-2.5 sm:gap-4 overflow-x-auto scrollbar-hide py-3 sm:py-4 -mx-3 sm:-mx-4 px-3 sm:px-4">
+              <button onClick={() => setSelectedCategory('Tudo')} className={`shrink-0 px-6 sm:px-10 py-3 sm:py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === 'Tudo' ? 'bg-gray-900 text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>Tudo</button>
               {categories.filter(c => c.active).map(cat => (
-                <button key={cat.id} onClick={() => setSelectedCategory(cat.name)} className={`shrink-0 px-10 py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === cat.name ? 'bg-[var(--primary-color)] text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>{cat.name}</button>
+                <button key={cat.id} onClick={() => setSelectedCategory(cat.name)} className={`shrink-0 px-6 sm:px-10 py-3 sm:py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === cat.name ? 'bg-[var(--primary-color)] text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>{cat.name}</button>
               ))}
             </div>
           </section>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-12">
             {filteredProducts.map(p => (
               <div key={p.id} className="group cursor-pointer flex flex-col" onClick={() => { setSelectedProduct(p); setView('product-detail'); setDetailQty(1); }}>
-                <div className="aspect-square rounded-[var(--card-radius)] overflow-hidden bg-gray-50 relative mb-5 shadow-sm group-hover:shadow-2xl transition-all duration-500 border border-gray-100">
+                <div className="aspect-square rounded-[var(--card-radius)] overflow-hidden bg-gray-50 relative mb-3 sm:mb-5 shadow-sm group-hover:shadow-2xl transition-all duration-500 border border-gray-100">
                   <img src={p.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={p.name} />
-                  {p.onOffer && <span className="absolute top-4 left-4 bg-red-600 text-white text-[9px] font-black px-3 py-1.5 rounded-full uppercase italic shadow-lg">Oferta</span>}
+                  {p.onOffer && <span className="absolute top-2 left-2 sm:top-4 sm:left-4 bg-red-600 text-white text-[9px] font-black px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full uppercase italic shadow-lg">Oferta</span>}
                 </div>
-                <h3 className="font-black text-sm text-gray-900 uppercase tracking-tight group-hover:text-[var(--primary-color)] transition-colors mb-1">{p.name}</h3>
-                <p className="font-black text-xl text-[var(--primary-color)] italic">R$ {p.price.toFixed(2).replace('.', ',')}</p>
+                <h3 className="font-black text-[13px] sm:text-sm text-gray-900 uppercase tracking-tight group-hover:text-[var(--primary-color)] transition-colors mb-1 line-clamp-2">{p.name}</h3>
+                <p className="font-black text-base sm:text-xl text-[var(--primary-color)] italic">R$ {p.price.toFixed(2).replace('.', ',')}</p>
               </div>
             ))}
             {filteredProducts.length === 0 && (
-              <div className="col-span-full py-32 text-center opacity-40">
-                <div className="text-6xl mb-6">🔍</div>
-                <p className="text-lg font-black uppercase italic tracking-widest">Nenhum item encontrado</p>
+              <div className="col-span-full py-20 sm:py-32 text-center opacity-40">
+                <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">🔍</div>
+                <p className="text-base sm:text-lg font-black uppercase italic tracking-widest">Nenhum item encontrado</p>
                 <button onClick={() => { setPriceFilter(1000); setSearchQuery(''); setSelectedCategory('Tudo'); }} className="mt-6 text-[11px] font-black uppercase text-blue-700 underline tracking-widest">Resetar Filtros</button>
               </div>
             )}
@@ -211,33 +211,33 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       )}
 
       {view === 'product-detail' && selectedProduct && (
-        <main className="max-w-7xl mx-auto px-4 py-12 animate-in slide-in-from-right duration-500">
-          <button onClick={() => setView('catalog')} className="mb-12 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-gray-300 hover:text-black transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m15 18-6-6 6-6"/></svg>
+        <main className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12 animate-in slide-in-from-right duration-500">
+          <button onClick={() => setView('catalog')} className="mb-6 sm:mb-12 flex items-center gap-2 sm:gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-gray-300 hover:text-black transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m15 18-6-6 6-6"/></svg>
             Voltar ao Cardápio
           </button>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <div className="aspect-square rounded-[var(--card-radius)] overflow-hidden shadow-2xl bg-gray-50 border border-gray-100">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-16 items-start">
+            <div className="aspect-square rounded-[var(--card-radius)] overflow-hidden shadow-xl sm:shadow-2xl bg-gray-50 border border-gray-100">
               <img src={selectedProduct.imageUrl} className="w-full h-full object-cover" alt={selectedProduct.name} />
             </div>
-            <div className="space-y-10">
+            <div className="space-y-6 sm:space-y-10">
               <div>
-                <span className="text-[10px] font-black uppercase text-blue-600 tracking-[0.4em] mb-4 block italic">{selectedProduct.category}</span>
-                <h1 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter uppercase italic leading-none">{selectedProduct.name}</h1>
-                <p className="text-gray-400 text-lg mt-8 font-medium leading-relaxed">{selectedProduct.description}</p>
+                <span className="text-[10px] font-black uppercase text-blue-600 tracking-[0.4em] mb-3 block italic">{selectedProduct.category}</span>
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 tracking-tighter uppercase italic leading-none">{selectedProduct.name}</h1>
+                <p className="text-gray-400 text-base sm:text-lg mt-5 sm:mt-8 font-medium leading-relaxed">{selectedProduct.description}</p>
               </div>
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-10 pt-10 border-t border-gray-100">
-                <div className="flex items-center gap-6 bg-gray-100 p-2.5 rounded-3xl shadow-inner">
-                  <button onClick={() => setDetailQty(Math.max(1, detailQty - 1))} className="w-14 h-14 flex items-center justify-center font-black text-2xl text-gray-400 hover:text-black transition-colors">-</button>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10 pt-6 sm:pt-10 border-t border-gray-100">
+                <div className="flex items-center gap-4 sm:gap-6 bg-gray-100 p-2 sm:p-2.5 rounded-3xl shadow-inner">
+                  <button onClick={() => setDetailQty(Math.max(1, detailQty - 1))} className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center font-black text-2xl text-gray-400 hover:text-black transition-colors">-</button>
                   <span className="font-black text-xl w-8 text-center">{detailQty}</span>
-                  <button onClick={() => setDetailQty(detailQty + 1)} className="w-14 h-14 flex items-center justify-center font-black text-2xl text-gray-400 hover:text-black transition-colors">+</button>
+                  <button onClick={() => setDetailQty(detailQty + 1)} className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center font-black text-2xl text-gray-400 hover:text-black transition-colors">+</button>
                 </div>
                 <div className="flex-1">
                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1 italic">Total do item</p>
-                  <p className="text-4xl font-black text-gray-900 italic">R$ {(selectedProduct.price * detailQty).toFixed(2).replace('.', ',')}</p>
+                  <p className="text-3xl sm:text-4xl font-black text-gray-900 italic">R$ {(selectedProduct.price * detailQty).toFixed(2).replace('.', ',')}</p>
                 </div>
               </div>
-              <button onClick={handleAddToCart} className="w-full py-7 bg-gray-900 text-white rounded-[24px] font-black text-xs uppercase tracking-[0.4em] shadow-2xl hover:bg-[var(--primary-color)] hover:scale-[1.02] active:scale-95 transition-all">Adicionar à Sacola</button>
+              <button onClick={handleAddToCart} className="w-full py-5 sm:py-7 bg-gray-900 text-white rounded-2xl sm:rounded-[24px] font-black text-xs uppercase tracking-[0.3em] sm:tracking-[0.4em] shadow-2xl hover:bg-[var(--primary-color)] hover:scale-[1.02] active:scale-95 transition-all">Adicionar à Sacola</button>
             </div>
           </div>
         </main>
