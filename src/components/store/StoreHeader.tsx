@@ -1,6 +1,7 @@
-import React from 'react';
-import { ShoppingCart, Menu, Search } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ShoppingCart, Menu } from 'lucide-react';
 import { useAppContext } from '@/store';
+import { useNavigate } from 'react-router-dom';
 
 interface StoreHeaderProps {
   onCartClick: () => void;
@@ -9,7 +10,16 @@ interface StoreHeaderProps {
 
 export const StoreHeader: React.FC<StoreHeaderProps> = ({ onCartClick, onMenuClick }) => {
   const { settings, cart } = useAppContext();
+  const navigate = useNavigate();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const startPress = () => {
+    pressTimer.current = setTimeout(() => navigate('/login'), 1500);
+  };
+  const cancelPress = () => {
+    if (pressTimer.current) clearTimeout(pressTimer.current);
+  };
 
   return (
     <header 
@@ -25,7 +35,15 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({ onCartClick, onMenuCli
             <Menu className="w-6 h-6 text-white" />
           </button>
           
-          <div className="flex items-center gap-3">
+          <div
+            className="flex items-center gap-3 cursor-pointer select-none"
+            onMouseDown={startPress}
+            onMouseUp={cancelPress}
+            onMouseLeave={cancelPress}
+            onTouchStart={startPress}
+            onTouchEnd={cancelPress}
+            onTouchCancel={cancelPress}
+          >
             <img 
               src={settings.logoUrl} 
               alt={settings.name}

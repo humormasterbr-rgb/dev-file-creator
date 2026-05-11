@@ -88,7 +88,7 @@ export const StoreFooter: React.FC = () => {
         <div className="border-t border-gray-800 pt-6 flex items-center justify-center">
           <button
             onClick={handleSecretClick}
-            className="text-gray-700 text-xs select-none cursor-default"
+            className="text-gray-500 hover:text-gray-300 text-xs select-none transition-colors"
             style={{ userSelect: 'none' }}
           >
             © {new Date().getFullYear()} {settings.name}. Todos os direitos reservados.
