@@ -244,21 +244,46 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       )}
 
       {view === 'checkout' && (
-        <main className="max-w-7xl mx-auto px-4 py-12 animate-in slide-in-from-bottom-6 duration-700">
-          <div className="text-center mb-20">
-            <h1 className="text-6xl font-black text-gray-900 tracking-tighter uppercase italic">{checkoutStep === 'bag' ? 'Sacola' : 'Pagamento'}</h1>
-            <div className="flex items-center justify-center gap-8 mt-10">
-              <button onClick={() => setCheckoutStep('bag')} className={`px-10 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.3em] transition-all ${checkoutStep === 'bag' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500'}`}>1. Sacola</button>
-              <div className="w-12 h-px bg-gray-100"></div>
-              <button onClick={() => cart.length > 0 && setCheckoutStep('form')} className={`px-10 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.3em] transition-all ${checkoutStep === 'form' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500 disabled:opacity-30'}`}>2. Finalizar</button>
+        <main className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12 animate-in slide-in-from-bottom-6 duration-700">
+          <div className="text-center mb-10 sm:mb-20">
+            <h1 className="text-3xl sm:text-6xl font-black text-gray-900 tracking-tighter uppercase italic">{checkoutStep === 'bag' ? 'Sacola' : 'Pagamento'}</h1>
+            <div className="flex items-center justify-center gap-3 sm:gap-8 mt-6 sm:mt-10">
+              <button onClick={() => setCheckoutStep('bag')} className={`px-5 sm:px-10 py-2.5 sm:py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] transition-all ${checkoutStep === 'bag' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500'}`}>1. Sacola</button>
+              <div className="w-8 sm:w-12 h-px bg-gray-100"></div>
+              <button onClick={() => cart.length > 0 && setCheckoutStep('form')} className={`px-5 sm:px-10 py-2.5 sm:py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] transition-all ${checkoutStep === 'form' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500 disabled:opacity-30'}`}>2. Finalizar</button>
             </div>
           </div>
 
           {checkoutStep === 'bag' ? (
             cart.length > 0 ? (
-              <div className="max-w-4xl mx-auto space-y-10">
-                <div className="bg-white rounded-[40px] border border-gray-100 shadow-2xl overflow-hidden">
-                  <table className="w-full">
+              <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10">
+                {/* Lista de itens — cards no mobile, tabela no desktop */}
+                <div className="bg-white rounded-3xl sm:rounded-[40px] border border-gray-100 shadow-xl sm:shadow-2xl overflow-hidden">
+                  {/* Mobile: cards empilhados */}
+                  <div className="md:hidden divide-y divide-gray-50">
+                    {cart.map((item, idx) => (
+                      <div key={idx} className="p-4 flex items-start gap-3">
+                        <img src={item.imageUrl} className="w-16 h-16 rounded-xl object-cover shadow-md border border-gray-100 shrink-0" alt="" />
+                        <div className="flex-1 min-w-0">
+                          <p className="font-black text-sm text-gray-900 uppercase tracking-tight italic line-clamp-2 mb-2">{item.name}</p>
+                          <p className="font-black text-base text-gray-900 italic mb-3">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</p>
+                          <div className="flex items-center justify-between">
+                            <div className="inline-flex items-center gap-3 bg-white border border-gray-100 px-2 py-1 rounded-xl shadow-sm">
+                              <button onClick={() => updateCartQty(idx, -1)} className="w-7 h-7 font-black text-gray-400 hover:text-black">-</button>
+                              <span className="font-black text-sm w-5 text-center">{item.quantity}</span>
+                              <button onClick={() => updateCartQty(idx, 1)} className="w-7 h-7 font-black text-gray-400 hover:text-black">+</button>
+                            </div>
+                            <button onClick={() => removeFromCart(idx)} className="w-9 h-9 bg-red-50 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop: tabela */}
+                  <table className="hidden md:table w-full">
                     <thead className="bg-gray-50 border-b">
                       <tr className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
                         <th className="px-10 py-8 text-left">Item</th>
@@ -292,19 +317,19 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
                     </tbody>
                   </table>
                 </div>
-                <div className="flex flex-col md:flex-row justify-between items-center bg-gray-900 p-12 rounded-[48px] shadow-2xl gap-8">
+                <div className="flex flex-col md:flex-row justify-between items-center bg-gray-900 p-6 sm:p-12 rounded-3xl sm:rounded-[48px] shadow-2xl gap-5 sm:gap-8">
                   <div className="text-center md:text-left">
                     <p className="text-[10px] font-black text-white/40 uppercase tracking-[0.4em] mb-2 italic">Subtotal Geral</p>
-                    <p className="text-5xl font-black text-white italic tracking-tighter leading-none">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</p>
+                    <p className="text-3xl sm:text-5xl font-black text-white italic tracking-tighter leading-none">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</p>
                   </div>
-                  <button onClick={() => setCheckoutStep('form')} className="w-full md:w-auto px-16 py-6 bg-[var(--primary-color)] text-white rounded-[24px] font-black text-[11px] uppercase tracking-[0.4em] shadow-xl hover:scale-105 active:scale-95 transition-all">Ir para Entrega</button>
+                  <button onClick={() => setCheckoutStep('form')} className="w-full md:w-auto px-8 sm:px-16 py-5 sm:py-6 bg-[var(--primary-color)] text-white rounded-2xl sm:rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.4em] shadow-xl hover:scale-105 active:scale-95 transition-all">Ir para Entrega</button>
                 </div>
               </div>
             ) : (
-              <div className="text-center py-32 opacity-20 flex flex-col items-center animate-in zoom-in-95">
-                <div className="text-9xl mb-10">🛍️</div>
-                <p className="text-4xl font-black uppercase italic tracking-tighter">Sua sacola está vazia</p>
-                <button onClick={() => setView('catalog')} className="mt-12 px-12 py-5 border-[3px] border-black rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] hover:bg-black hover:text-white transition-all">Explorar Cardápio</button>
+              <div className="text-center py-20 sm:py-32 opacity-20 flex flex-col items-center animate-in zoom-in-95">
+                <div className="text-7xl sm:text-9xl mb-6 sm:mb-10">🛍️</div>
+                <p className="text-2xl sm:text-4xl font-black uppercase italic tracking-tighter">Sua sacola está vazia</p>
+                <button onClick={() => setView('catalog')} className="mt-8 sm:mt-12 px-8 sm:px-12 py-4 sm:py-5 border-[3px] border-black rounded-2xl sm:rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] hover:bg-black hover:text-white transition-all">Explorar Cardápio</button>
               </div>
             )
           ) : (
