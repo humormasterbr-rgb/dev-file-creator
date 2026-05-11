@@ -25,6 +25,7 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { logout, settings } = useAppContext();
   const [catMenuOpen, setCatMenuOpen] = useState(false);
   const [prodMenuOpen, setProdMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   
   const menuItems = [
     { label: 'Início', path: '/admin' },
@@ -60,32 +61,32 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
-      <header className="bg-white px-8 py-4 flex items-center justify-between border-b">
-         <div className="flex items-center gap-4">
-            <img src={settings.logoUrl || 'https://via.placeholder.com/40'} className="w-10 h-10 object-contain" alt="Logo" />
-            <h1 className="text-2xl font-black text-gray-800 tracking-tighter">{settings.name}.</h1>
+      <header className="bg-white px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between border-b">
+         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <button onClick={() => setMobileNavOpen(true)} className="lg:hidden p-2 -ml-2 text-gray-700" aria-label="Menu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+            </button>
+            <img src={settings.logoUrl || 'https://via.placeholder.com/40'} className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0" alt="Logo" />
+            <h1 className="text-lg sm:text-2xl font-black text-gray-800 tracking-tighter truncate">{settings.name}.</h1>
          </div>
-         <div className="flex items-center gap-6">
+         <div className="hidden sm:flex items-center gap-6">
             <div className="flex items-center gap-2 text-gray-500 text-sm">
                <span className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">👤</span>
-               <span className="font-medium">admin@zapstore.com</span>
+               <span className="font-medium hidden md:inline">admin@zapstore.com</span>
             </div>
          </div>
       </header>
 
-      <nav className="bg-blue-700 px-8 flex items-center justify-between z-50">
+      {/* Nav desktop */}
+      <nav className="hidden lg:flex bg-blue-700 px-8 items-center justify-between z-50">
          <div className="flex items-center">
             {menuItems.map((item, i) => (
                <div key={i} className="relative group">
-                  <button 
+                  <button
                     onClick={() => {
-                      if (item.hasDropdown) {
-                        item.setOpen(!item.isOpen);
-                      } else if (item.action) {
-                        item.action();
-                      } else {
-                        navigate(item.path!);
-                      }
+                      if (item.hasDropdown) item.setOpen(!item.isOpen);
+                      else if (item.action) item.action();
+                      else navigate(item.path!);
                     }}
                     className={`px-6 py-4 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 ${location.pathname === item.path ? 'bg-white text-blue-700' : 'text-white hover:bg-blue-600'}`}
                   >
@@ -107,6 +108,37 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
          </div>
          <button onClick={() => navigate('/')} className="bg-white text-blue-700 text-[10px] font-black uppercase px-6 py-2 rounded-lg">🏠 Ver Catalogo</button>
       </nav>
+
+      {/* Drawer mobile */}
+      {mobileNavOpen && (
+        <div className="lg:hidden fixed inset-0 z-[80] animate-in fade-in duration-200">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setMobileNavOpen(false)}></div>
+          <aside className="absolute left-0 top-0 h-full w-[80%] max-w-xs bg-blue-700 text-white flex flex-col animate-in slide-in-from-left duration-300">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+              <span className="text-xs font-black uppercase tracking-widest">Menu Admin</span>
+              <button onClick={() => setMobileNavOpen(false)} className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center" aria-label="Fechar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto py-2">
+              {menuItems.map((item, i) => (
+                <button
+                  key={i}
+                  onClick={() => {
+                    if (item.action) { item.action(); setMobileNavOpen(false); }
+                    else if (item.path) { navigate(item.path); setMobileNavOpen(false); }
+                  }}
+                  className={`w-full text-left px-6 py-4 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-3 ${location.pathname === item.path ? 'bg-white text-blue-700' : 'text-white hover:bg-blue-600'}`}
+                >
+                  {item.icon && <span>{item.icon}</span>}
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <button onClick={() => { navigate('/'); setMobileNavOpen(false); }} className="m-4 bg-white text-blue-700 text-[10px] font-black uppercase px-6 py-3 rounded-lg">🏠 Ver Catálogo</button>
+          </aside>
+        </div>
+      )}
 
       <main className="flex-1">
         {children}
