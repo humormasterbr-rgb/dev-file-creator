@@ -31,9 +31,9 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
   const todayHours = store.businessHours.find(h => h.day.toLowerCase() === today.toLowerCase()) || store.businessHours[0];
 
   return (
-    <footer className="bg-white border-t border-gray-100 pt-20 pb-10 font-sans mt-20">
+    <footer className="bg-white border-t border-gray-100 pt-10 sm:pt-20 pb-8 sm:pb-10 font-sans mt-10 sm:mt-20">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-20">
           
           {/* Coluna 1: Links e Segurança */}
           <div className="space-y-8">
