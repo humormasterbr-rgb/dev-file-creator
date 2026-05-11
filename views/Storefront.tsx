@@ -462,7 +462,7 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       {/* MODAL DE FILTROS - CORREÇÃO BUG VISIBILIDADE */}
       {isFiltersModalOpen && (
         <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-xl flex items-center justify-center p-6 animate-in fade-in duration-300">
-          <div className="bg-white rounded-[48px] w-full max-w-md p-12 animate-in zoom-in-95 shadow-2xl border border-gray-100">
+          <div className="bg-white rounded-3xl sm:rounded-[48px] w-full max-w-md p-6 sm:p-12 animate-in zoom-in-95 shadow-2xl border border-gray-100">
             <header className="flex justify-between items-center mb-12">
               <h3 className="font-black text-2xl uppercase italic tracking-tighter text-gray-900 flex items-center gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
@@ -513,7 +513,7 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
 
       {isSuccessModalOpen && (
         <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in">
-          <div className="bg-white rounded-[48px] w-full max-w-sm p-12 text-center animate-in zoom-in-95 shadow-2xl border border-gray-100">
+          <div className="bg-white rounded-3xl sm:rounded-[48px] w-full max-w-sm p-6 sm:p-12 text-center animate-in zoom-in-95 shadow-2xl border border-gray-100">
             <div className="w-24 h-24 bg-green-50 text-green-500 rounded-[32px] flex items-center justify-center mx-auto mb-10 shadow-inner">
               <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
