@@ -13,8 +13,11 @@ const Storefront: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredProducts = products.filter(product => {
-    const matchesCategory = !selectedCategory || 
-      selectedCategory === '1' ? product.isFeatured : product.categoryId === selectedCategory;
+    const matchesCategory = !selectedCategory
+      ? true
+      : selectedCategory === '1'
+        ? product.isFeatured
+        : product.categoryId === selectedCategory;
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
