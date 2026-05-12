@@ -1,49 +1,36 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Search, Plus, Pencil, Trash2, ImagePlus, ChevronLeft, Tag, Package } from 'lucide-react';
 import { useAppContext } from '../store';
-import { Product, ModifierGroup } from '../types';
+import { Product } from '../types';
+import { Card, PageHeader, Button, Badge, IconButton, Input, Textarea, Select, Field } from '../components/admin/AdminUI';
 
 export const AdminProducts: React.FC = () => {
   const { products, categories, saveProduct, deleteProduct: apiDeleteProduct } = useAppContext();
   const [view, setView] = useState<'list' | 'form'>('list');
   const [isSaving, setIsSaving] = useState(false);
-  
+  const [search, setSearch] = useState('');
+  const [filterCat, setFilterCat] = useState('all');
+
   const coverInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [editingProduct, setEditingProduct] = useState<Partial<Product>>({
-    name: '',
-    description: '',
-    price: 0,
-    promotionPrice: 0,
-    active: true,
-    onOffer: false,
-    isIntegrated: false,
-    category: '',
-    modifiers: [],
-    galleryUrls: [],
-    ref: ''
+    name: '', description: '', price: 0, promotionPrice: 0,
+    active: true, onOffer: false, isIntegrated: false,
+    category: '', modifiers: [], galleryUrls: [], ref: ''
   });
-  
+
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     if (params.get('action') === 'new') {
-      setEditingProduct({ 
-        category: categories[0]?.name || '', 
-        active: true, 
-        modifiers: [], 
-        galleryUrls: [],
-        onOffer: false, 
-        isIntegrated: false,
-        name: '',
-        description: '',
-        price: 0,
-        promotionPrice: 0,
-        ref: ''
+      setEditingProduct({
+        category: categories[0]?.name || '', active: true, modifiers: [], galleryUrls: [],
+        onOffer: false, isIntegrated: false, name: '', description: '', price: 0, promotionPrice: 0, ref: ''
       });
       setView('form');
     } else {
@@ -54,18 +41,13 @@ export const AdminProducts: React.FC = () => {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingProduct?.name || !editingProduct?.price) return alert('Preencha os campos obrigatórios.');
-    
     setIsSaving(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
     try {
-      if (!editingProduct.category && categories.length > 0) {
-        editingProduct.category = categories[0].name;
-      }
+      if (!editingProduct.category && categories.length > 0) editingProduct.category = categories[0].name;
       await saveProduct(editingProduct);
       setView('list');
       navigate('/admin/products');
-    } catch (error) {
+    } catch {
       alert('Erro ao salvar produto.');
     } finally {
       setIsSaving(false);
@@ -76,9 +58,7 @@ export const AdminProducts: React.FC = () => {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setEditingProduct(prev => ({ ...prev!, imageUrl: reader.result as string }));
-      };
+      reader.onloadend = () => setEditingProduct(prev => ({ ...prev!, imageUrl: reader.result as string }));
       reader.readAsDataURL(file);
     }
   };
@@ -86,206 +66,171 @@ export const AdminProducts: React.FC = () => {
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files) {
-      // Fix: Added explicit type (file: File) to ensure 'file' is recognized as a Blob for readAsDataURL.
       Array.from(files).forEach((file: File) => {
         const reader = new FileReader();
-        reader.onloadend = () => {
-          setEditingProduct(prev => ({ 
-            ...prev, 
-            galleryUrls: [...(prev.galleryUrls || []), reader.result as string] 
-          }));
-        };
+        reader.onloadend = () => setEditingProduct(prev => ({
+          ...prev, galleryUrls: [...(prev.galleryUrls || []), reader.result as string]
+        }));
         reader.readAsDataURL(file);
       });
     }
   };
 
   const removeGalleryImage = (index: number) => {
-    setEditingProduct(prev => ({
-      ...prev,
-      galleryUrls: prev.galleryUrls?.filter((_, i) => i !== index)
-    }));
+    setEditingProduct(prev => ({ ...prev, galleryUrls: prev.galleryUrls?.filter((_, i) => i !== index) }));
   };
+
+  const filteredProducts = useMemo(() => {
+    return products.filter(p => {
+      const matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase());
+      const matchCat = filterCat === 'all' || p.category === filterCat;
+      return matchSearch && matchCat;
+    });
+  }, [products, search, filterCat]);
 
   if (view === 'form') {
     return (
-      <div className="p-8 max-w-5xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto animate-in fade-in duration-300">
         {isSaving && (
-          <div className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-md flex flex-col items-center justify-center animate-in fade-in duration-300">
-            <div className="relative mb-8">
-              <svg className="animate-spin h-20 w-20 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center">
+            <div className="bg-white rounded-2xl p-8 shadow-2xl flex flex-col items-center gap-3">
+              <svg className="animate-spin h-10 w-10 text-blue-700" viewBox="0 0 24 24" fill="none">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
-            </div>
-            <div className="text-center space-y-1">
-              <h2 className="text-white text-2xl font-black tracking-tight uppercase">Salvando produto...</h2>
-              <p className="text-white/60 text-lg font-bold">Aguarde a finalização</p>
+              <p className="text-sm font-semibold text-gray-700">Salvando produto…</p>
             </div>
           </div>
         )}
 
-        <header className="flex items-center justify-between mb-12">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-blue-700 rounded-2xl flex items-center justify-center text-white text-2xl shadow-xl shadow-blue-100">
-               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            </div>
-            <div>
-              <h1 className="text-3xl font-black text-gray-900 tracking-tighter italic uppercase">
-                {editingProduct.id ? 'Editar Produto' : 'Novo Produto'}
-              </h1>
-              <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1 italic">Preencha os detalhes para publicar</p>
-            </div>
-          </div>
-          <button onClick={() => setView('list')} className="text-[10px] font-black uppercase text-gray-400 hover:text-blue-700 transition-colors tracking-widest flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m15 18-6-6 6-6"/></svg>
-            Voltar
+        <div className="mb-6">
+          <button
+            onClick={() => { setView('list'); navigate('/admin/products'); }}
+            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 mb-3"
+          >
+            <ChevronLeft className="w-4 h-4" /> Voltar
           </button>
-        </header>
+          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+            {editingProduct.id ? 'Editar produto' : 'Novo produto'}
+          </h1>
+          <p className="text-sm text-gray-500 mt-0.5">Preencha os detalhes do item do cardápio.</p>
+        </div>
 
-        <form onSubmit={handleSave} className="space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
-            {/* Coluna de Imagens */}
-            <div className="lg:col-span-1 space-y-8">
-              {/* Capa Principal */}
-              <div className="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm text-center">
-                 <h3 className="text-[10px] font-black text-gray-900 uppercase tracking-widest mb-6 italic border-b pb-4">Capa do Produto</h3>
-                 {/* Fix: Corrected typo 'handleCoverCoverUpload' to 'handleCoverUpload' */}
-                 <input type="file" accept="image/*" className="hidden" ref={coverInputRef} onChange={handleCoverUpload} />
-                 
-                 <div onClick={() => coverInputRef.current?.click()} className="relative aspect-square bg-gray-50 rounded-2xl border-2 border-dashed border-gray-100 flex items-center justify-center cursor-pointer overflow-hidden group hover:border-blue-200 transition-all">
-                    {editingProduct.imageUrl ? (
-                      <img src={editingProduct.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                    ) : (
-                      <div className="flex flex-col items-center gap-2 text-gray-300 group-hover:text-blue-400 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                        <span className="text-[9px] font-black uppercase">Clique para enviar</span>
-                      </div>
-                    )}
-                 </div>
-                 
-                 <p className="mt-4 text-[9px] font-black text-gray-400 uppercase tracking-widest italic">Mínimo recomendado: 800x800px (1:1)</p>
+        <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+          {/* Imagens */}
+          <div className="lg:col-span-1 space-y-4">
+            <Card className="p-5">
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Capa do produto</h3>
+              <input type="file" accept="image/*" className="hidden" ref={coverInputRef} onChange={handleCoverUpload} />
+              <div
+                onClick={() => coverInputRef.current?.click()}
+                className="aspect-square bg-gray-50 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center cursor-pointer overflow-hidden group hover:border-blue-300 transition-colors"
+              >
+                {editingProduct.imageUrl ? (
+                  <img src={editingProduct.imageUrl} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="flex flex-col items-center gap-2 text-gray-400">
+                    <ImagePlus className="w-8 h-8" />
+                    <span className="text-xs font-medium">Clique para enviar</span>
+                  </div>
+                )}
               </div>
+              <p className="mt-2 text-xs text-gray-400">Recomendado: 800×800px</p>
+            </Card>
 
-              {/* Galeria Secundária */}
-              <div className="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm text-center">
-                 <h3 className="text-[10px] font-black text-gray-900 uppercase tracking-widest mb-6 italic border-b pb-4">Galeria de Fotos</h3>
-                 <input type="file" multiple accept="image/*" className="hidden" ref={galleryInputRef} onChange={handleGalleryUpload} />
-                 
-                 <div className="grid grid-cols-2 gap-4 mb-6">
-                    {editingProduct.galleryUrls?.map((url, i) => (
-                      <div key={i} className="relative aspect-square rounded-xl overflow-hidden border border-gray-100 group shadow-sm">
-                         <img src={url} className="w-full h-full object-cover" />
-                         <button onClick={() => removeGalleryImage(i)} className="absolute top-1 right-1 bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">×</button>
-                      </div>
-                    ))}
-                    <button 
+            <Card className="p-5">
+              <h3 className="text-sm font-semibold text-gray-900 mb-3">Galeria</h3>
+              <input type="file" multiple accept="image/*" className="hidden" ref={galleryInputRef} onChange={handleGalleryUpload} />
+              <div className="grid grid-cols-3 gap-2">
+                {editingProduct.galleryUrls?.map((url, i) => (
+                  <div key={i} className="relative aspect-square rounded-lg overflow-hidden border border-gray-100 group">
+                    <img src={url} className="w-full h-full object-cover" />
+                    <button
                       type="button"
-                      onClick={() => galleryInputRef.current?.click()}
-                      className="aspect-square bg-gray-50 border-2 border-dashed border-gray-100 rounded-xl flex flex-col items-center justify-center text-gray-300 hover:text-blue-400 hover:border-blue-200 transition-all gap-2"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M12 5v14M5 12h14"/></svg>
-                      <span className="text-[8px] font-black uppercase">Add Foto</span>
-                    </button>
-                 </div>
-                 <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest italic">Mínimo recomendado: 800x800px</p>
+                      onClick={() => removeGalleryImage(i)}
+                      className="absolute top-1 right-1 bg-red-600 text-white w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-xs"
+                    >×</button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => galleryInputRef.current?.click()}
+                  className="aspect-square bg-gray-50 border-2 border-dashed border-gray-200 rounded-lg flex items-center justify-center text-gray-400 hover:text-blue-500 hover:border-blue-300 transition-colors"
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
               </div>
-            </div>
+            </Card>
+          </div>
 
-            {/* Coluna de Informações */}
-            <div className="lg:col-span-2 space-y-8">
-               <div className="bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm space-y-10">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-2">
-                       <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-1">Nome do Produto</label>
-                       <input 
-                         required type="text" placeholder="Ex: Classic Burger"
-                         value={editingProduct.name}
-                         onChange={e => setEditingProduct({...editingProduct, name: e.target.value})}
-                         className="w-full bg-gray-50 border-none rounded-2xl p-4 font-bold text-gray-800 outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                       />
-                    </div>
-                    <div className="space-y-2">
-                       <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-1">Categoria</label>
-                       <select 
-                         value={editingProduct.category}
-                         onChange={e => setEditingProduct({...editingProduct, category: e.target.value})}
-                         className="w-full bg-gray-50 border-none rounded-2xl p-4 font-bold text-gray-800 outline-none"
-                       >
-                         {categories.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
-                       </select>
-                    </div>
-                  </div>
+          {/* Form */}
+          <div className="lg:col-span-2 space-y-4">
+            <Card className="p-5 sm:p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field label="Nome *">
+                  <Input required type="text" placeholder="Ex: Classic Burger"
+                    value={editingProduct.name}
+                    onChange={e => setEditingProduct({ ...editingProduct, name: e.target.value })} />
+                </Field>
+                <Field label="Categoria">
+                  <Select value={editingProduct.category}
+                    onChange={e => setEditingProduct({ ...editingProduct, category: e.target.value })}>
+                    {categories.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                  </Select>
+                </Field>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field label="Preço (R$) *">
+                  <Input required type="number" step="0.01" placeholder="0,00"
+                    value={editingProduct.price || ''}
+                    onChange={e => setEditingProduct({ ...editingProduct, price: parseFloat(e.target.value) })} />
+                </Field>
+                <Field label="Referência / SKU">
+                  <Input type="text" placeholder="Ex: BUR-001"
+                    value={editingProduct.ref}
+                    onChange={e => setEditingProduct({ ...editingProduct, ref: e.target.value })} />
+                </Field>
+              </div>
+              <Field label="Descrição">
+                <Textarea rows={5} placeholder="Descreva o produto…"
+                  value={editingProduct.description}
+                  onChange={e => setEditingProduct({ ...editingProduct, description: e.target.value })} />
+              </Field>
+            </Card>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-2">
-                       <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-1">Preço Base (R$)</label>
-                       <input 
-                         required type="number" step="0.01" placeholder="0,00"
-                         value={editingProduct.price || ''}
-                         onChange={e => setEditingProduct({...editingProduct, price: parseFloat(e.target.value)})}
-                         className="w-full bg-gray-50 border-none rounded-2xl p-4 font-bold text-gray-800 outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                       />
-                    </div>
-                    <div className="space-y-2">
-                       <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-1">Referência / SKU (Opcional)</label>
-                       <input 
-                         type="text" placeholder="Ex: BUR-001"
-                         value={editingProduct.ref}
-                         onChange={e => setEditingProduct({...editingProduct, ref: e.target.value})}
-                         className="w-full bg-gray-50 border-none rounded-2xl p-4 font-bold text-gray-400 outline-none"
-                       />
-                    </div>
+            <Card className="p-5">
+              <div className="flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
+                <div className="flex items-start gap-3">
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${editingProduct.onOffer ? 'bg-red-50 text-red-600' : 'bg-gray-100 text-gray-400'}`}>
+                    <Tag className="w-4 h-4" />
                   </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900">Oferta especial</p>
+                    <p className="text-xs text-gray-500">Destaque com valor promocional</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 self-end sm:self-auto">
+                  {editingProduct.onOffer && (
+                    <Input type="number" step="0.01" placeholder="R$ 0,00"
+                      value={editingProduct.promotionPrice || ''}
+                      onChange={e => setEditingProduct({ ...editingProduct, promotionPrice: parseFloat(e.target.value) })}
+                      className="w-32" />
+                  )}
+                  <button type="button"
+                    onClick={() => setEditingProduct({ ...editingProduct, onOffer: !editingProduct.onOffer })}
+                    className={`w-12 h-7 rounded-full transition-colors relative ${editingProduct.onOffer ? 'bg-blue-600' : 'bg-gray-300'}`}
+                  >
+                    <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${editingProduct.onOffer ? 'left-6' : 'left-1'}`} />
+                  </button>
+                </div>
+              </div>
+            </Card>
 
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-1">Descrição Detalhada</label>
-                    <textarea 
-                      placeholder="Descreva seu produto com detalhes para convencer o cliente..."
-                      value={editingProduct.description}
-                      onChange={e => setEditingProduct({...editingProduct, description: e.target.value})}
-                      className="w-full bg-gray-50 border-none rounded-3xl p-6 font-medium text-gray-600 outline-none focus:ring-2 focus:ring-blue-100 transition-all h-40 resize-none"
-                    />
-                  </div>
-               </div>
-
-               {/* Seção de Oferta */}
-               <div className="bg-gray-50 p-10 rounded-[40px] border border-gray-100 flex items-center justify-between">
-                  <div className="flex items-center gap-6">
-                     <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-xl shadow-lg ${editingProduct.onOffer ? 'bg-red-600 text-white' : 'bg-white text-gray-300'}`}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                     </div>
-                     <div>
-                        <h3 className="text-xs font-black uppercase text-gray-800 tracking-wider italic">Ativar Oferta Especial</h3>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase mt-1">Destaque este item na loja com valor promocional</p>
-                     </div>
-                  </div>
-                  <div className="flex items-center gap-6">
-                     {editingProduct.onOffer && (
-                       <div className="animate-in slide-in-from-right duration-300">
-                          <input 
-                            type="number" step="0.01" placeholder="R$ 0,00"
-                            value={editingProduct.promotionPrice || ''}
-                            onChange={e => setEditingProduct({...editingProduct, promotionPrice: parseFloat(e.target.value)})}
-                            className="bg-white border-none rounded-xl px-6 py-4 font-black text-red-600 w-32 outline-none shadow-inner"
-                          />
-                       </div>
-                     )}
-                     <button 
-                       type="button"
-                       onClick={() => setEditingProduct({...editingProduct, onOffer: !editingProduct.onOffer})}
-                       className={`w-16 h-8 rounded-full transition-all relative ${editingProduct.onOffer ? 'bg-green-500' : 'bg-gray-300'}`}
-                     >
-                       <div className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-all ${editingProduct.onOffer ? 'left-9 shadow-lg' : 'left-1 shadow-sm'}`} />
-                     </button>
-                  </div>
-               </div>
-
-               <button type="submit" className="w-full bg-blue-700 text-white py-6 rounded-3xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-4">
-                  Publicar Produto no Cardápio
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-               </button>
+            <div className="flex items-center justify-end gap-2">
+              <Button type="button" variant="secondary" onClick={() => { setView('list'); navigate('/admin/products'); }}>
+                Cancelar
+              </Button>
+              <Button type="submit">Salvar produto</Button>
             </div>
           </div>
         </form>
@@ -294,57 +239,100 @@ export const AdminProducts: React.FC = () => {
   }
 
   return (
-    <div className="p-10 max-w-7xl mx-auto animate-in fade-in duration-500 font-sans">
-      <header className="mb-12 flex items-center justify-between">
-        <div>
-          <h1 className="text-5xl font-black text-gray-900 uppercase tracking-tighter italic">Cardápio Digital</h1>
-          <p className="text-gray-400 font-black uppercase text-[11px] tracking-widest mt-2">Personalize seus itens e impulsione suas vendas</p>
-        </div>
-        <button 
-          onClick={() => navigate('/admin/products?action=new')}
-          className="bg-blue-700 text-white px-10 py-5 rounded-[24px] font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl hover:scale-105 transition-all active:scale-95 flex items-center gap-3"
-        >
-          <span className="text-lg">+</span> Adicionar Novo Item
-        </button>
-      </header>
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+      <PageHeader
+        title="Produtos"
+        description={`${products.length} item(s) no cardápio`}
+        icon={<Package className="w-5 h-5" />}
+        actions={
+          <Button onClick={() => navigate('/admin/products?action=new')}>
+            <Plus className="w-4 h-4" /> Novo produto
+          </Button>
+        }
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-        {products.map(p => (
-          <div key={p.id} className="bg-white rounded-[48px] border border-gray-100 shadow-sm overflow-hidden group hover:shadow-2xl transition-all duration-500 border-b-4 border-b-transparent hover:border-b-blue-700">
-            <div className="aspect-square relative overflow-hidden bg-gray-50">
-              <img src={p.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={p.name} />
-              {p.onOffer && (
-                <div className="absolute top-6 left-6 bg-red-600 text-white text-[9px] font-black px-3 py-1.5 rounded-full uppercase italic shadow-lg">Oferta</div>
-              )}
-              {p.galleryUrls && p.galleryUrls.length > 0 && (
-                <div className="absolute bottom-6 right-6 bg-black/60 backdrop-blur-md text-white text-[9px] font-black px-3 py-1.5 rounded-full uppercase flex items-center gap-2">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                   +{p.galleryUrls.length} Fotos
-                </div>
-              )}
-            </div>
-            <div className="p-10 text-center">
-              <h3 className="font-black text-xl mb-2 uppercase italic tracking-tighter text-gray-900 group-hover:text-blue-700 transition-colors">{p.name}</h3>
-              <div className="flex flex-col items-center gap-1 mb-8">
-                 {p.onOffer ? (
-                    <div className="flex items-center gap-3">
-                       <span className="text-xs font-bold text-gray-300 line-through">R$ {p.price.toFixed(2)}</span>
-                       <span className="text-xl font-black text-red-600 italic">R$ {p.promotionPrice?.toFixed(2)}</span>
+      <Card className="p-3 mb-4 flex flex-col sm:flex-row gap-2">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Input
+            placeholder="Buscar produto…"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+        <Select value={filterCat} onChange={e => setFilterCat(e.target.value)} className="sm:w-56">
+          <option value="all">Todas categorias</option>
+          {categories.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+        </Select>
+      </Card>
+
+      <Card className="overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50/80 border-b border-gray-100">
+              <tr className="text-left text-xs font-semibold text-gray-500">
+                <th className="px-4 py-3">Produto</th>
+                <th className="px-4 py-3 hidden md:table-cell">Categoria</th>
+                <th className="px-4 py-3 text-right">Preço</th>
+                <th className="px-4 py-3 hidden sm:table-cell text-center">Status</th>
+                <th className="px-4 py-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {filteredProducts.map(p => (
+                <tr key={p.id} className="hover:bg-gray-50/60 transition-colors">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                        {p.imageUrl && <img src={p.imageUrl} className="w-full h-full object-cover" alt="" />}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-gray-900 truncate">{p.name}</p>
+                        {p.ref && <p className="text-xs text-gray-400">SKU: {p.ref}</p>}
+                      </div>
                     </div>
-                 ) : (
-                    <span className="text-xl font-black text-blue-700 italic">R$ {p.price.toFixed(2)}</span>
-                 )}
-              </div>
-              <div className="flex gap-3">
-                 <button onClick={() => { setEditingProduct(p); setView('form'); }} className="flex-1 py-4 bg-gray-50 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-blue-700 hover:text-white transition-all shadow-inner">Editar</button>
-                 <button onClick={() => apiDeleteProduct(p.id)} className="w-14 h-14 flex items-center justify-center bg-red-50 text-red-500 rounded-2xl hover:bg-red-600 hover:text-white transition-all shadow-sm">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
-                 </button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+                  </td>
+                  <td className="px-4 py-3 hidden md:table-cell text-gray-600">{p.category || '—'}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">
+                    {p.onOffer && p.promotionPrice ? (
+                      <div>
+                        <span className="text-xs text-gray-400 line-through mr-1">R$ {p.price.toFixed(2)}</span>
+                        <span className="font-bold text-red-600">R$ {p.promotionPrice.toFixed(2)}</span>
+                      </div>
+                    ) : (
+                      <span className="font-semibold text-gray-900">R$ {p.price.toFixed(2)}</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 hidden sm:table-cell text-center">
+                    {p.onOffer ? <Badge tone="danger">Oferta</Badge> : <Badge tone="success">Ativo</Badge>}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex justify-end gap-1">
+                      <IconButton tone="primary" onClick={() => { setEditingProduct(p); setView('form'); }} title="Editar">
+                        <Pencil className="w-4 h-4" />
+                      </IconButton>
+                      <IconButton tone="danger" onClick={() => { if (confirm(`Excluir "${p.name}"?`)) apiDeleteProduct(p.id); }} title="Excluir">
+                        <Trash2 className="w-4 h-4" />
+                      </IconButton>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {filteredProducts.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-16 text-center">
+                    <div className="flex flex-col items-center gap-2 text-gray-400">
+                      <Package className="w-8 h-8 opacity-40" />
+                      <p className="text-sm">Nenhum produto encontrado</p>
+                    </div>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 };
