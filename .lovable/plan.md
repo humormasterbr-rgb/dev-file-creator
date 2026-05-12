@@ -1,79 +1,59 @@
-## Diagnóstico atual
-
-A loja foi desenhada para desktop e "comprimida" no mobile, gerando os problemas visíveis a 411px:
-
-- **Top bar** (Pedido Mínimo / Bem-Vindo / Estabelecimento): texto cortado à direita ("Minha…").
-- **Header principal**: logo + busca + filtro + carrinho + login disputam a mesma linha → overflow horizontal.
-- **Barra de navegação** (Início / Categorias / Ofertas / Fale Conosco / ícones sociais): nunca colapsa em hamburger.
-- **Banner**: `aspect-[21/9]` fica achatado no celular.
-- **Cards de produto**: ok em 2 colunas, mas títulos e preços ficam grandes demais.
-- **Checkout**: `p-12`, `rounded-[48px]`, `gap-16`, `text-5xl/6xl` quebram a leitura no mobile.
-- **Admin**: sidebar fixa e tabelas sem scroll horizontal — inutilizáveis no celular.
-- **Footer**: 4 colunas que ficam empilhadas, mas com paddings (`pt-20 pb-10`, `gap-12`) exagerados.
-
 ## Objetivo
 
-Tornar todo o app **mobile-first**, eliminando overflow horizontal e adaptando navegação, tipografia, espaçamentos e tabelas para telas a partir de 360px.
+Elevar a UI do projeto com foco no painel admin. Hoje o admin mistura estilos (italic uppercase agressivo, paddings gigantes `p-12 / rounded-[48px]`, navbar azul horizontal com dropdowns, tipografia inconsistente entre páginas). A storefront fica de fora exceto por pequenos ajustes de coerência tipográfica.
 
-## Escopo das mudanças
+## Direção de design
 
-### 1. `components/StoreHeader.tsx` — Header responsivo
+- **Layout shell**: substituir a barra azul horizontal por uma **sidebar lateral fixa** (estilo dashboard moderno — claro, branco/cinza, ícones lucide), com versão colapsada em ícone no desktop e drawer no mobile.
+- **Paleta**: manter azul `#1D4ED8` como primário, mas em acentos (botão ativo, badges, CTAs) — não como bloco grande de fundo. Fundo geral `#F8FAFC`, cards `white`, bordas `gray-100`, texto `gray-900/600/400`.
+- **Tipografia**: padronizar — títulos de página `text-2xl font-bold tracking-tight` (sem italic, sem uppercase forçado), seções `text-sm font-semibold uppercase tracking-wider text-gray-500`, corpo `text-sm`. Aposentar o exagero de `text-5xl italic uppercase` e `text-[9px] font-black tracking-widest` espalhado.
+- **Cards**: `rounded-2xl` (não `rounded-[48px]`), `p-6`, `shadow-sm`, `border border-gray-100`. Hovers sutis.
+- **Botões**: primário sólido azul, secundário ghost cinza, destrutivo vermelho — todos `rounded-xl px-4 py-2.5 text-sm font-semibold`.
 
-- **Top bar**: virar scroll horizontal discreto OU esconder no mobile (`hidden md:flex`), mantendo só "Aberto/Fechado".
-- **Linha principal**: no mobile mostrar **logo + ícone de busca + ícone de carrinho + hamburger**; busca expande full-width abaixo ao tocar no ícone.
-- **Navegação inferior** (Início, Categorias, Ofertas, Fale Conosco): vira **drawer/menu lateral** acionado pelo hamburger; no desktop continua como está.
-- Reduzir `text-2xl` da logo para `text-lg` no mobile; `gap-8` → `gap-3`.
+## Páginas a tocar
 
-### 2. `views/Storefront.tsx` — Conteúdo da loja
+1. **`App.tsx` — AdminLayout**
+   - Remover navbar azul horizontal e dropdowns hover.
+   - Nova sidebar fixa (220px) à esquerda com logo, lista de itens (ícones lucide: Home, ShoppingBag, Folder, Package, Palette, Ticket, Image, Settings), separador, "Ver Catálogo" e "Sair" no rodapé.
+   - Header superior fino (56px): breadcrumb da rota atual à esquerda, avatar admin + botão "Ver loja" à direita. Botão hambúrguer só `< lg`.
+   - Drawer mobile reaproveita a mesma sidebar.
 
-- Banner: `aspect-[16/10] sm:aspect-[21/9] md:aspect-[3/1]`.
-- Padding do `<main>`: `px-3 sm:px-4 py-4 sm:py-8`.
-- Grid de categorias: já é scroll horizontal — só ajustar `gap-2` no mobile.
-- Cards: `text-[13px]` no nome, `text-base` no preço no mobile.
-- **Tela de produto**: `text-3xl sm:text-5xl` no título, padding/gap menores.
-- **Checkout**: substituir `p-12 / rounded-[48px] / gap-16 / text-5xl` por escala mobile (`p-5 sm:p-10`, `rounded-3xl sm:rounded-[40px]`, `gap-6 sm:gap-16`, `text-2xl sm:text-5xl`). Botão "Ir para Entrega" full-width no mobile (já está) — confirmar.
-- Garantir `overflow-x-hidden` no container raiz para evitar scroll horizontal acidental.
+2. **`views/AdminDashboard.tsx`**
+   - 4 KPI cards (Vendas, Pedidos novos, Produtos, Categorias) com ícone, label, valor grande, delta.
+   - Linha abaixo: card "Últimos pedidos" (lista) + card "Atalhos" (grid de botões compactos). Remover o card azul gigante "Editar design".
 
-### 3. `components/StoreFooter.tsx` — Footer mobile
+3. **`views/AdminProducts.tsx`**
+   - **Lista**: trocar grid de 4 cards `rounded-[48px]` por uma **tabela** (imagem, nome, categoria, preço, status, ações) com filtro/busca no topo. Mantém botão "Novo produto" primário.
+   - **Form**: reduzir paddings (`p-6` ao invés de `p-10`), `rounded-2xl`, remover `italic uppercase` dos títulos. Inputs com `border` em vez de `bg-gray-50` puro, para legibilidade. Toggle de oferta mais discreto.
 
-- `pt-20 pb-10` → `pt-10 sm:pt-20 pb-8`.
-- `gap-12 mb-20` → `gap-8 mb-10 sm:mb-20`.
-- Esconder elementos puramente decorativos no mobile (selo SSL grande, divisores extras).
+4. **`views/AdminOrders.tsx`**
+   - Manter kanban (já está ok), mas: colunas com header neutro + ponto colorido por status (em vez de bordas coloridas grossas), cards de pedido com tipografia padronizada, scroll horizontal melhor no mobile (snap).
 
-### 4. `App.tsx` (raiz) — `AdminLayout`
+5. **`views/AdminCategories.tsx` / `AdminCoupons.tsx` / `AdminGallery.tsx`**
+   - Aplicar mesma pegada: header padrão + tabela/grid coerente + form em `Card` simples. Sem reescrever lógica.
 
-- Sidebar fixa atual vira **drawer** controlado por hamburger no mobile (`lg:static lg:translate-x-0`, fora disso `fixed -translate-x-full` + overlay).
-- Header do admin ganha botão hamburger visível só `< lg`.
-- Conteúdo principal: `lg:ml-64` em vez de `ml-64` sempre.
+6. **`views/AdminSettings.tsx`**
+   - Tabs verticais à esquerda (estilo Vercel) num card; conteúdo à direita.
+   - Inputs e labels padronizados via dois helpers já existentes (`InputLabel`, `StyledInput`) ajustados ao novo estilo.
+   - Footer fixo do card com botões "Cancelar" / "Salvar".
 
-### 5. Painéis admin (`views/Admin*.tsx`)
+7. **`views/Login.tsx`** — pequeno polish para combinar com novo visual (card branco centralizado, sem excessos).
 
-- **Tabelas** (Pedidos, Produtos, Categorias, Cupons): envolver em `<div className="overflow-x-auto">` ou converter em **cards empilhados** no mobile via `hidden md:table` / `md:hidden`.
-- **AdminSettings**: grids `grid-cols-2/3` → `grid-cols-1 md:grid-cols-2`.
-- **AdminDashboard**: cards de métricas `grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`.
-- Reduzir paddings e tipografia gigante (`text-5xl` → `text-2xl sm:text-4xl`).
+## Detalhes técnicos
 
-### 6. `views/Login.tsx` e `views/VisualEditor.tsx`
-
-- Login: `p-8 sm:p-12`, garantir `max-w-md w-full` sem padding lateral travado.
-- VisualEditor: aviso "use desktop" no mobile (editor visual não é viável em 360px).
-
-### 7. Ajustes globais
-
-- Em `index.html` (ou `index.css` se houver): adicionar `html, body { overflow-x: hidden; }` como rede de segurança.
-- Confirmar `<meta name="viewport" content="width=device-width, initial-scale=1">` no `index.html`.
-
-## Como vou validar
-
-Após implementar, abrir o preview em **360×800, 411×702 e 768×1024** e checar:
-
-1. Sem scroll horizontal em nenhuma página.
-2. Header não corta texto e o menu abre/fecha.
-3. Storefront, produto, carrinho e checkout legíveis sem zoom.
-4. Admin acessível pelo hamburger; tabelas roláveis.
+- Criar `components/admin/AdminShell.tsx`, `components/admin/AdminSidebar.tsx`, `components/admin/PageHeader.tsx`, `components/admin/Card.tsx`, `components/admin/Button.tsx` — primitivos reutilizáveis para garantir consistência.
+- Usar `lucide-react` (já no projeto) ao invés dos SVGs inline repetidos.
+- Manter DM Sans como fonte (já configurado). Pesos usados: 400, 500, 600, 700.
+- Cor primária continua vinda de `settings.primaryColor` quando aplicável (botões CTA, badge ativo da sidebar) — fallback `#1D4ED8`.
+- Nenhuma mudança de rota, store, tipos ou lógica de negócio.
 
 ## Fora de escopo
 
-- Reescrita visual / mudança de design (cores, fontes, hierarquia) — manter identidade atual.
-- Refatorar arquitetura (continuar com HashRouter + `views/*`).
-- Adicionar funcionalidades novas.
+- Redesenhar a storefront (apenas pequenos ajustes de tipografia se necessário para coerência).
+- Mexer em autenticação, dados, integrações.
+- Adicionar novas funcionalidades ao admin.
+
+## Validação
+
+- Conferir admin em 1440px, 1024px e 390px: sidebar/drawer funcionando, sem overflow horizontal, tabela de produtos com scroll horizontal no mobile, kanban deslizando, settings com tabs ativas.
+- Navegar Dashboard → Produtos → Novo Produto → Pedidos → Configurações verificando consistência visual.
