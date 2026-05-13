@@ -134,12 +134,12 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
                 </div>
              </div>
              
-             <div className="pt-10">
-                <div className="inline-flex items-center gap-3 grayscale opacity-30 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+             <div className="pt-8">
+                <div className="inline-flex items-center gap-3 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
                   <img src={store.logoUrl} alt="Logo Footer" className="w-10 h-10 object-contain" />
                   <div className="text-left">
-                    <p className="text-sm font-bold text-gray-900 tracking-tighter leading-none">{store.name}</p>
-                    <p className="text-[8px] font-semibold text-gray-400 tracking-widest mt-1">Qualidade Premium</p>
+                    <p className="text-sm font-bold text-gray-900 tracking-tight leading-none">{store.name}</p>
+                    <p className="text-[11px] font-medium text-gray-500 tracking-wider mt-1">Qualidade Premium</p>
                   </div>
                 </div>
              </div>
@@ -147,16 +147,16 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
         </div>
 
         {/* Legal e Copyright */}
-        <div className="pt-12 border-t border-gray-100 flex flex-col items-center gap-8">
-           <div className="text-center space-y-3">
-              <p className="text-[11px] font-bold text-gray-900 tracking-tighter">{store.name}</p>
-              <p className="text-[10px] font-semibold text-gray-400">{store.adminFullName}</p>
-              <p className="text-[9px] font-semibold text-gray-300">CNPJ: {store.adminDocNumber}</p>
+        <div className="pt-10 border-t border-gray-100 flex flex-col items-center gap-6">
+           <div className="text-center space-y-2">
+              <p className="text-sm font-bold text-gray-900 tracking-tight">{store.name}</p>
+              <p className="text-xs font-medium text-gray-500">{store.adminFullName}</p>
+              <p className="text-xs font-medium text-gray-400">CNPJ: {store.adminDocNumber}</p>
            </div>
            
-           <div className="flex items-center gap-2 text-gray-400 group cursor-pointer hover:text-blue-700 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <p className="text-[9px] font-semibold tracking-widest text-center">{store.address}, {store.number} - {store.neighborhood}, {store.city} - {store.state}</p>
+           <div className="flex items-center gap-2 text-gray-500 group cursor-pointer hover:text-blue-700 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p className="text-xs font-medium tracking-wide text-center">{store.address}, {store.number} - {store.neighborhood}, {store.city} - {store.state}</p>
            </div>
 
            <div className="pt-8 w-full flex flex-col items-center gap-6">
