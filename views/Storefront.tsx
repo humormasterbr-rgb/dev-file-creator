@@ -258,23 +258,23 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
             cart.length > 0 ? (
               <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10">
                 {/* Lista de itens — cards no mobile, tabela no desktop */}
-                <div className="bg-white rounded-3xl sm:rounded-[40px] border border-gray-100 shadow-xl sm:shadow-2xl overflow-hidden">
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-md overflow-hidden">
                   {/* Mobile: cards empilhados */}
                   <div className="md:hidden divide-y divide-gray-50">
                     {cart.map((item, idx) => (
                       <div key={idx} className="p-4 flex items-start gap-3">
-                        <img src={item.imageUrl} className="w-16 h-16 rounded-xl object-cover shadow-md border border-gray-100 shrink-0" alt="" />
+                        <img src={item.imageUrl} className="w-16 h-16 rounded-xl object-cover shadow-sm border border-gray-100 shrink-0" alt="" />
                         <div className="flex-1 min-w-0">
-                          <p className="font-black text-sm text-gray-900 uppercase tracking-tight italic line-clamp-2 mb-2">{item.name}</p>
-                          <p className="font-black text-base text-gray-900 italic mb-3">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</p>
+                          <p className="font-bold text-sm text-gray-900 tracking-tight line-clamp-2 mb-1.5">{item.name}</p>
+                          <p className="font-bold text-base text-gray-900 mb-3">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</p>
                           <div className="flex items-center justify-between">
-                            <div className="inline-flex items-center gap-3 bg-white border border-gray-100 px-2 py-1 rounded-xl shadow-sm">
-                              <button onClick={() => updateCartQty(idx, -1)} className="w-7 h-7 font-black text-gray-400 hover:text-black">-</button>
-                              <span className="font-black text-sm w-5 text-center">{item.quantity}</span>
-                              <button onClick={() => updateCartQty(idx, 1)} className="w-7 h-7 font-black text-gray-400 hover:text-black">+</button>
+                            <div className="inline-flex items-center gap-2 bg-white border border-gray-200 px-2 py-1 rounded-xl">
+                              <button onClick={() => updateCartQty(idx, -1)} className="w-7 h-7 font-bold text-gray-500 hover:text-black">-</button>
+                              <span className="font-bold text-sm w-5 text-center">{item.quantity}</span>
+                              <button onClick={() => updateCartQty(idx, 1)} className="w-7 h-7 font-bold text-gray-500 hover:text-black">+</button>
                             </div>
-                            <button onClick={() => removeFromCart(idx)} className="w-9 h-9 bg-red-50 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm">
-                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            <button onClick={() => removeFromCart(idx)} className="w-9 h-9 bg-red-50 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                             </button>
                           </div>
                         </div>
@@ -284,32 +284,34 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
 
                   {/* Desktop: tabela */}
                   <table className="hidden md:table w-full">
-                    <thead className="bg-gray-50 border-b">
-                      <tr className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
-                        <th className="px-10 py-8 text-left">Item</th>
-                        <th className="px-10 py-8 text-center">Qtd</th>
-                        <th className="px-10 py-8 text-right">Preço</th>
-                        <th className="px-10 py-8 text-right"></th>
+                    <thead className="bg-gray-50 border-b border-gray-100">
+                      <tr className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        <th className="px-8 py-5 text-left">Item</th>
+                        <th className="px-8 py-5 text-center">Qtd</th>
+                        <th className="px-8 py-5 text-right">Preço</th>
+                        <th className="px-8 py-5 text-right"></th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
                       {cart.map((item, idx) => (
                         <tr key={idx} className="hover:bg-gray-50/50 transition-colors">
-                          <td className="px-10 py-10 flex items-center gap-6">
-                            <img src={item.imageUrl} className="w-20 h-20 rounded-2xl object-cover shadow-md border border-gray-100" alt="" />
-                            <span className="font-black text-base text-gray-900 uppercase tracking-tight italic">{item.name}</span>
-                          </td>
-                          <td className="px-10 py-10 text-center">
-                            <div className="inline-flex items-center gap-5 bg-white border border-gray-100 p-2.5 rounded-2xl shadow-sm">
-                              <button onClick={() => updateCartQty(idx, -1)} className="w-8 h-8 font-black text-gray-300 hover:text-black">-</button>
-                              <span className="font-black text-sm w-5">{item.quantity}</span>
-                              <button onClick={() => updateCartQty(idx, 1)} className="w-8 h-8 font-black text-gray-300 hover:text-black">+</button>
+                          <td className="px-8 py-6">
+                            <div className="flex items-center gap-5">
+                              <img src={item.imageUrl} className="w-16 h-16 rounded-xl object-cover shadow-sm border border-gray-100" alt="" />
+                              <span className="font-bold text-base text-gray-900 tracking-tight">{item.name}</span>
                             </div>
                           </td>
-                          <td className="px-10 py-10 text-right font-black text-lg text-gray-900 italic">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</td>
-                          <td className="px-10 py-10 text-right">
-                            <button onClick={() => removeFromCart(idx)} className="w-12 h-12 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm">
-                              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                          <td className="px-8 py-6 text-center">
+                            <div className="inline-flex items-center gap-3 bg-white border border-gray-200 p-2 rounded-xl">
+                              <button onClick={() => updateCartQty(idx, -1)} className="w-8 h-8 font-bold text-gray-500 hover:text-black">-</button>
+                              <span className="font-bold text-sm w-5">{item.quantity}</span>
+                              <button onClick={() => updateCartQty(idx, 1)} className="w-8 h-8 font-bold text-gray-500 hover:text-black">+</button>
+                            </div>
+                          </td>
+                          <td className="px-8 py-6 text-right font-bold text-base text-gray-900">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</td>
+                          <td className="px-8 py-6 text-right">
+                            <button onClick={() => removeFromCart(idx)} className="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                             </button>
                           </td>
                         </tr>
@@ -317,19 +319,19 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
                     </tbody>
                   </table>
                 </div>
-                <div className="flex flex-col md:flex-row justify-between items-center bg-gray-900 p-6 sm:p-12 rounded-3xl sm:rounded-[48px] shadow-2xl gap-5 sm:gap-8">
+                <div className="flex flex-col md:flex-row justify-between items-center bg-gray-900 p-6 sm:p-8 rounded-2xl shadow-xl gap-5 sm:gap-8">
                   <div className="text-center md:text-left">
-                    <p className="text-[10px] font-black text-white/40 uppercase tracking-[0.4em] mb-2 italic">Subtotal Geral</p>
-                    <p className="text-3xl sm:text-5xl font-black text-white italic tracking-tighter leading-none">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</p>
+                    <p className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-2">Subtotal Geral</p>
+                    <p className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</p>
                   </div>
-                  <button onClick={() => setCheckoutStep('form')} className="w-full md:w-auto px-8 sm:px-16 py-5 sm:py-6 bg-[var(--primary-color)] text-white rounded-2xl sm:rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.4em] shadow-xl hover:scale-105 active:scale-95 transition-all">Ir para Entrega</button>
+                  <button onClick={() => setCheckoutStep('form')} className="w-full md:w-auto px-8 sm:px-10 py-4 bg-[var(--primary-color)] text-white rounded-2xl font-bold text-sm uppercase tracking-wider shadow-lg hover:scale-[1.02] active:scale-95 transition-all">Ir para Entrega</button>
                 </div>
               </div>
             ) : (
-              <div className="text-center py-20 sm:py-32 opacity-20 flex flex-col items-center animate-in zoom-in-95">
-                <div className="text-7xl sm:text-9xl mb-6 sm:mb-10">🛍️</div>
-                <p className="text-2xl sm:text-4xl font-black uppercase italic tracking-tighter">Sua sacola está vazia</p>
-                <button onClick={() => setView('catalog')} className="mt-8 sm:mt-12 px-8 sm:px-12 py-4 sm:py-5 border-[3px] border-black rounded-2xl sm:rounded-[24px] font-black text-[11px] uppercase tracking-[0.3em] hover:bg-black hover:text-white transition-all">Explorar Cardápio</button>
+              <div className="text-center py-20 sm:py-28 opacity-60 flex flex-col items-center animate-in zoom-in-95">
+                <div className="text-6xl sm:text-8xl mb-6">🛍️</div>
+                <p className="text-xl sm:text-2xl font-bold text-gray-700 tracking-tight">Sua sacola está vazia</p>
+                <button onClick={() => setView('catalog')} className="mt-6 px-8 py-4 border-2 border-black rounded-2xl font-bold text-sm uppercase tracking-wider hover:bg-black hover:text-white transition-all">Explorar Cardápio</button>
               </div>
             )
           ) : (
