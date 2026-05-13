@@ -53,7 +53,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
     <header className="bg-white sticky top-0 z-40 shadow-sm font-sans">
       {/* 1. TOP BAR (desktop apenas) */}
       <div style={{ backgroundColor: store.primaryColor }} className="hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 py-2.5 flex justify-between items-center text-white text-[11px] font-medium">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center text-white text-xs font-medium">
           <div className="flex gap-5">
             <span className="flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -73,7 +73,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
 
       {/* Top bar simplificada no mobile */}
       <div style={{ backgroundColor: store.primaryColor }} className="md:hidden">
-        <div className="px-4 py-1.5 flex justify-between items-center text-white text-[10px] font-semibold">
+        <div className="px-4 py-1.5 flex justify-between items-center text-white text-[11px] font-semibold">
           <span>Pedido Mín. R$ {store.minOrderValue.toFixed(2)}</span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
