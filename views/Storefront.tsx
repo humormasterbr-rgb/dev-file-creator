@@ -245,12 +245,12 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
 
       {view === 'checkout' && (
         <main className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12 animate-in slide-in-from-bottom-6 duration-700">
-          <div className="text-center mb-10 sm:mb-20">
-            <h1 className="text-3xl sm:text-6xl font-black text-gray-900 tracking-tighter uppercase italic">{checkoutStep === 'bag' ? 'Sacola' : 'Pagamento'}</h1>
-            <div className="flex items-center justify-center gap-3 sm:gap-8 mt-6 sm:mt-10">
-              <button onClick={() => setCheckoutStep('bag')} className={`px-5 sm:px-10 py-2.5 sm:py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] transition-all ${checkoutStep === 'bag' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500'}`}>1. Sacola</button>
-              <div className="w-8 sm:w-12 h-px bg-gray-100"></div>
-              <button onClick={() => cart.length > 0 && setCheckoutStep('form')} className={`px-5 sm:px-10 py-2.5 sm:py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] transition-all ${checkoutStep === 'form' ? 'bg-gray-900 text-white shadow-2xl' : 'text-gray-300 hover:text-gray-500 disabled:opacity-30'}`}>2. Finalizar</button>
+          <div className="text-center mb-10 sm:mb-14">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight uppercase italic">{checkoutStep === 'bag' ? 'Sacola' : 'Pagamento'}</h1>
+            <div className="flex items-center justify-center gap-3 sm:gap-6 mt-5 sm:mt-7">
+              <button onClick={() => setCheckoutStep('bag')} className={`px-5 sm:px-7 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${checkoutStep === 'bag' ? 'bg-gray-900 text-white shadow-md' : 'text-gray-500 hover:text-gray-900'}`}>1. Sacola</button>
+              <div className="w-8 sm:w-12 h-px bg-gray-200"></div>
+              <button onClick={() => cart.length > 0 && setCheckoutStep('form')} className={`px-5 sm:px-7 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${checkoutStep === 'form' ? 'bg-gray-900 text-white shadow-md' : 'text-gray-500 hover:text-gray-900 disabled:opacity-30'}`}>2. Finalizar</button>
             </div>
           </div>
 
