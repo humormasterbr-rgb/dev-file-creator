@@ -464,20 +464,20 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       {/* MODAL DE FILTROS - CORREÇÃO BUG VISIBILIDADE */}
       {isFiltersModalOpen && (
         <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-xl flex items-center justify-center p-6 animate-in fade-in duration-300">
-          <div className="bg-white rounded-3xl sm:rounded-[48px] w-full max-w-md p-6 sm:p-12 animate-in zoom-in-95 shadow-2xl border border-gray-100">
-            <header className="flex justify-between items-center mb-12">
-              <h3 className="font-black text-2xl uppercase italic tracking-tighter text-gray-900 flex items-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <div className="bg-white rounded-2xl w-full max-w-md p-6 sm:p-8 animate-in zoom-in-95 shadow-2xl border border-gray-100">
+            <header className="flex justify-between items-center mb-8">
+              <h3 className="font-black text-xl uppercase italic tracking-tight text-gray-900 flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
                 Filtrar Preço
               </h3>
-              <button onClick={() => setIsFiltersModalOpen(false)} className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 text-2xl font-light text-gray-300 hover:text-black hover:bg-gray-100 transition-all">×</button>
+              <button onClick={() => setIsFiltersModalOpen(false)} className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-50 text-2xl font-light text-gray-500 hover:text-black hover:bg-gray-100 transition-all">×</button>
             </header>
             
-            <div className="space-y-12">
+            <div className="space-y-8">
               <div>
-                <div className="flex justify-between items-end mb-6">
-                  <label className="text-[10px] font-black uppercase text-gray-400 tracking-[0.3em] italic">Preço Máximo</label>
-                  <span className="font-black text-2xl text-blue-700 italic">R$ {priceFilter.toFixed(2).replace('.', ',')}</span>
+                <div className="flex justify-between items-end mb-4">
+                  <label className="text-xs font-semibold uppercase text-gray-500 tracking-wider">Preço Máximo</label>
+                  <span className="font-bold text-xl text-blue-700">R$ {priceFilter.toFixed(2).replace('.', ',')}</span>
                 </div>
                 <input 
                   type="range" 
@@ -486,24 +486,24 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
                   step="5"
                   value={priceFilter}
                   onChange={(e) => setPriceFilter(parseFloat(e.target.value))}
-                  className="w-full h-2.5 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-blue-700 shadow-inner" 
+                  className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-blue-700" 
                 />
-                <div className="flex justify-between text-[9px] font-black text-gray-300 uppercase mt-4 tracking-widest">
+                <div className="flex justify-between text-xs font-medium text-gray-400 uppercase mt-3 tracking-wide">
                   <span>R$ 0,00</span>
                   <span>R$ 1.000,00</span>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
                 <button 
                   onClick={() => setIsFiltersModalOpen(false)} 
-                  className="w-full py-6 bg-gray-900 text-white rounded-[24px] font-black text-[11px] uppercase tracking-[0.4em] shadow-2xl hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all"
+                  className="w-full py-4 bg-gray-900 text-white rounded-2xl font-bold text-sm uppercase tracking-wider shadow-lg hover:bg-blue-700 hover:scale-[1.01] active:scale-95 transition-all"
                 >
                   Aplicar Filtros
                 </button>
                 <button 
                   onClick={() => { setPriceFilter(1000); setIsFiltersModalOpen(false); }} 
-                  className="w-full py-6 bg-gray-50 text-gray-400 rounded-[24px] font-black text-[11px] uppercase tracking-[0.4em] hover:text-gray-900 transition-all"
+                  className="w-full py-4 bg-gray-50 text-gray-600 rounded-2xl font-bold text-sm uppercase tracking-wider hover:text-gray-900 transition-all"
                 >
                   Limpar Todos
                 </button>
@@ -515,15 +515,15 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
 
       {isSuccessModalOpen && (
         <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in">
-          <div className="bg-white rounded-3xl sm:rounded-[48px] w-full max-w-sm p-6 sm:p-12 text-center animate-in zoom-in-95 shadow-2xl border border-gray-100">
-            <div className="w-24 h-24 bg-green-50 text-green-500 rounded-[32px] flex items-center justify-center mx-auto mb-10 shadow-inner">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4"><path d="M20 6 9 17l-5-5"/></svg>
+          <div className="bg-white rounded-2xl w-full max-w-sm p-6 sm:p-8 text-center animate-in zoom-in-95 shadow-2xl border border-gray-100">
+            <div className="w-20 h-20 bg-green-50 text-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
-            <p className="text-xl font-black text-gray-900 uppercase italic tracking-tighter mb-4">Adicionado!</p>
-            <p className="text-xs font-bold text-gray-400 mb-12 tracking-widest uppercase italic">O item já está na sua sacola.</p>
-            <div className="flex flex-col gap-4">
-              <button onClick={() => setIsSuccessModalOpen(false)} className="w-full py-6 bg-gray-100 text-gray-500 rounded-[20px] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-gray-200 transition-all">Continuar Comprando</button>
-              <button onClick={() => { setIsSuccessModalOpen(false); setView('checkout'); setCheckoutStep('bag'); }} className="w-full py-6 bg-gray-900 text-white rounded-[20px] font-black text-[10px] uppercase tracking-[0.3em] shadow-xl hover:bg-[var(--primary-color)] transition-all">Ver Minha Sacola</button>
+            <p className="text-xl font-black text-gray-900 uppercase italic tracking-tight mb-2">Adicionado!</p>
+            <p className="text-sm font-medium text-gray-500 mb-8">O item já está na sua sacola.</p>
+            <div className="flex flex-col gap-3">
+              <button onClick={() => setIsSuccessModalOpen(false)} className="w-full py-4 bg-gray-100 text-gray-700 rounded-2xl font-bold text-sm uppercase tracking-wider hover:bg-gray-200 transition-all">Continuar Comprando</button>
+              <button onClick={() => { setIsSuccessModalOpen(false); setView('checkout'); setCheckoutStep('bag'); }} className="w-full py-4 bg-gray-900 text-white rounded-2xl font-bold text-sm uppercase tracking-wider shadow-md hover:bg-[var(--primary-color)] transition-all">Ver Minha Sacola</button>
             </div>
           </div>
         </div>
