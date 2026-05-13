@@ -169,7 +169,7 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       {view === 'catalog' && (
         <main className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8 animate-in fade-in duration-700">
           {settings.banners.length > 0 && (
-            <div className="mb-6 sm:mb-12 overflow-hidden rounded-[var(--card-radius)] aspect-[16/10] sm:aspect-[21/9] md:aspect-[3/1] relative shadow-xl sm:shadow-2xl">
+            <div className="mb-6 sm:mb-10 overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[21/9] md:aspect-[3/1] relative shadow-lg">
               <div className="flex h-full transition-transform duration-1000 ease-in-out" style={{ transform: `translateX(-${currentBannerIndex * 100}%)` }}>
                 {settings.banners.map((banner, i) => (
                   <img key={i} src={banner.imageUrl} className="min-w-full h-full object-cover" alt="Destaque" />
@@ -178,32 +178,32 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
             </div>
           )}
 
-          <section className="mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tighter uppercase italic mb-5 sm:mb-8 border-b-4 border-gray-900 w-fit pb-2">Cardápio</h2>
-            <div className="flex gap-2.5 sm:gap-4 overflow-x-auto scrollbar-hide py-3 sm:py-4 -mx-3 sm:-mx-4 px-3 sm:px-4">
-              <button onClick={() => setSelectedCategory('Tudo')} className={`shrink-0 px-6 sm:px-10 py-3 sm:py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === 'Tudo' ? 'bg-gray-900 text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>Tudo</button>
+          <section className="mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight uppercase italic mb-5 sm:mb-6 border-b-2 border-gray-900 w-fit pb-2">Cardápio</h2>
+            <div className="flex gap-2.5 sm:gap-3 overflow-x-auto scrollbar-hide py-2 sm:py-3 -mx-3 sm:-mx-4 px-3 sm:px-4">
+              <button onClick={() => setSelectedCategory('Tudo')} className={`shrink-0 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${selectedCategory === 'Tudo' ? 'bg-gray-900 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>Tudo</button>
               {categories.filter(c => c.active).map(cat => (
-                <button key={cat.id} onClick={() => setSelectedCategory(cat.name)} className={`shrink-0 px-6 sm:px-10 py-3 sm:py-3.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${selectedCategory === cat.name ? 'bg-[var(--primary-color)] text-white shadow-xl scale-105' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}>{cat.name}</button>
+                <button key={cat.id} onClick={() => setSelectedCategory(cat.name)} className={`shrink-0 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${selectedCategory === cat.name ? 'bg-[var(--primary-color)] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>{cat.name}</button>
               ))}
             </div>
           </section>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-8">
             {filteredProducts.map(p => (
               <div key={p.id} className="group cursor-pointer flex flex-col" onClick={() => { setSelectedProduct(p); setView('product-detail'); setDetailQty(1); }}>
-                <div className="aspect-square rounded-[var(--card-radius)] overflow-hidden bg-gray-50 relative mb-3 sm:mb-5 shadow-sm group-hover:shadow-2xl transition-all duration-500 border border-gray-100">
+                <div className="aspect-square rounded-2xl overflow-hidden bg-gray-50 relative mb-3 sm:mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500 border border-gray-100">
                   <img src={p.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={p.name} />
-                  {p.onOffer && <span className="absolute top-2 left-2 sm:top-4 sm:left-4 bg-red-600 text-white text-[9px] font-black px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full uppercase italic shadow-lg">Oferta</span>}
+                  {p.onOffer && <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide shadow-md">Oferta</span>}
                 </div>
-                <h3 className="font-black text-[13px] sm:text-sm text-gray-900 uppercase tracking-tight group-hover:text-[var(--primary-color)] transition-colors mb-1 line-clamp-2">{p.name}</h3>
-                <p className="font-black text-base sm:text-xl text-[var(--primary-color)] italic">R$ {p.price.toFixed(2).replace('.', ',')}</p>
+                <h3 className="font-bold text-sm text-gray-900 tracking-tight group-hover:text-[var(--primary-color)] transition-colors mb-1 line-clamp-2">{p.name}</h3>
+                <p className="font-bold text-lg text-[var(--primary-color)]">R$ {p.price.toFixed(2).replace('.', ',')}</p>
               </div>
             ))}
             {filteredProducts.length === 0 && (
-              <div className="col-span-full py-20 sm:py-32 text-center opacity-40">
-                <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">🔍</div>
-                <p className="text-base sm:text-lg font-black uppercase italic tracking-widest">Nenhum item encontrado</p>
-                <button onClick={() => { setPriceFilter(1000); setSearchQuery(''); setSelectedCategory('Tudo'); }} className="mt-6 text-[11px] font-black uppercase text-blue-700 underline tracking-widest">Resetar Filtros</button>
+              <div className="col-span-full py-20 sm:py-28 text-center opacity-50">
+                <div className="text-5xl mb-4">🔍</div>
+                <p className="text-base font-semibold text-gray-600">Nenhum item encontrado</p>
+                <button onClick={() => { setPriceFilter(1000); setSearchQuery(''); setSelectedCategory('Tudo'); }} className="mt-5 text-xs font-bold uppercase text-blue-700 underline tracking-wider">Resetar Filtros</button>
               </div>
             )}
           </div>
