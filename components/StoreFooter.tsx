@@ -31,38 +31,38 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
   const todayHours = store.businessHours.find(h => h.day.toLowerCase() === today.toLowerCase()) || store.businessHours[0];
 
   return (
-    <footer className="bg-white border-t border-gray-100 pt-10 sm:pt-20 pb-8 sm:pb-10 font-sans mt-10 sm:mt-20">
+    <footer className="bg-white border-t border-gray-100 pt-12 sm:pt-16 pb-10 font-sans mt-12 sm:mt-16">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 mb-12 sm:mb-16">
           
           {/* Coluna 1: Links e Segurança */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h4 className="text-[10px] font-bold text-gray-900 tracking-[0.1em]">Navegação</h4>
-              <nav className="flex flex-col gap-3">
-                <button className="text-left text-sm font-semibold text-gray-400 hover:text-blue-700 transition-colors">Página Inicial</button>
-                <button className="text-left text-sm font-semibold text-gray-400 hover:text-blue-700 transition-colors">Buscar Produtos</button>
-                <button className="text-left text-sm font-semibold text-gray-400 hover:text-blue-700 transition-colors">Categorias</button>
-                <button className="text-left text-sm font-semibold text-gray-400 hover:text-blue-700 transition-colors">Filtros Avançados</button>
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Navegação</h4>
+              <nav className="flex flex-col gap-2.5">
+                <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Página Inicial</button>
+                <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Buscar Produtos</button>
+                <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Categorias</button>
+                <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Filtros Avançados</button>
               </nav>
             </div>
-            <div className="flex items-center gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100 w-fit">
+            <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-100 w-fit">
                <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-100">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                </div>
                <div>
-                  <p className="text-[9px] font-bold text-gray-900 leading-tight">Site 100% Seguro</p>
-                  <p className="text-[8px] font-medium text-gray-400 tracking-widest mt-0.5">Certificado SSL</p>
+                  <p className="text-xs font-bold text-gray-900 leading-tight">Site 100% Seguro</p>
+                  <p className="text-[11px] font-medium text-gray-500 tracking-wider mt-0.5">Certificado SSL</p>
                </div>
             </div>
           </div>
 
           {/* Coluna 2: Atendimento */}
           <div className="space-y-8">
-            <div className="space-y-6">
-              <h4 className="text-[10px] font-bold text-gray-900 tracking-[0.1em]">Atendimento ao Cliente</h4>
-              <div className="space-y-4">
-                <a href={`https://wa.me/${store.whatsapp}`} className="flex items-center gap-3 text-sm font-semibold text-gray-500 hover:text-green-600 transition-colors group">
+            <div className="space-y-5">
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Atendimento ao Cliente</h4>
+              <div className="space-y-3">
+                <a href={`https://wa.me/${store.whatsapp}`} className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-green-600 transition-colors group">
                   <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center group-hover:bg-green-50 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   </div>
