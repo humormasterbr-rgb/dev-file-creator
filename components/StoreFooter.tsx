@@ -159,18 +159,18 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
               <p className="text-xs font-medium tracking-wide text-center">{store.address}, {store.number} - {store.neighborhood}, {store.city} - {store.state}</p>
            </div>
 
-           <div className="pt-8 w-full flex flex-col items-center gap-6">
-              <div className="h-px bg-gray-50 w-full"></div>
+           <div className="pt-6 w-full flex flex-col items-center gap-4">
+              <div className="h-px bg-gray-100 w-full"></div>
                <div className="flex items-center gap-3">
-                  <span className="text-[9px] font-semibold text-gray-300 tracking-widest">Loja Feita Com</span>
+                  <span className="text-xs font-medium text-gray-400 tracking-wide">Loja Feita Com</span>
                   <button
                     onClick={handleSecretClick}
-                    className="flex items-center gap-1.5 opacity-40 hover:opacity-100 transition-opacity select-none"
+                    className="flex items-center gap-1.5 opacity-50 hover:opacity-100 transition-opacity select-none"
                     aria-label="ZapStore"
                   >
                      <div style={{ backgroundColor: store.primaryColor }} className="w-5 h-5 rounded flex items-center justify-center text-white text-[10px] font-bold">Z</div>
-                     <span className="text-[10px] font-bold text-gray-900 tracking-tighter">ZapStore.</span>
-                     {secretClicks > 0 && <span className="text-[9px] text-gray-400">{'·'.repeat(secretClicks)}</span>}
+                     <span className="text-xs font-bold text-gray-900 tracking-tight">ZapStore.</span>
+                     {secretClicks > 0 && <span className="text-[10px] text-gray-400">{'·'.repeat(secretClicks)}</span>}
                   </button>
                </div>
            </div>
