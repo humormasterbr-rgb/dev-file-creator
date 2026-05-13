@@ -53,7 +53,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
     <header className="bg-white sticky top-0 z-40 shadow-sm font-sans">
       {/* 1. TOP BAR (desktop apenas) */}
       <div style={{ backgroundColor: store.primaryColor }} className="hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 py-2.5 flex justify-between items-center text-white text-[11px] font-medium">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center text-white text-xs font-medium">
           <div className="flex gap-5">
             <span className="flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -73,7 +73,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
 
       {/* Top bar simplificada no mobile */}
       <div style={{ backgroundColor: store.primaryColor }} className="md:hidden">
-        <div className="px-4 py-1.5 flex justify-between items-center text-white text-[10px] font-semibold">
+        <div className="px-4 py-1.5 flex justify-between items-center text-white text-[11px] font-semibold">
           <span>Pedido Mín. R$ {store.minOrderValue.toFixed(2)}</span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
@@ -85,9 +85,9 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
       {/* 2. MIDDLE BAR */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-5 flex items-center justify-between gap-3 sm:gap-8">
-          <Link to="/" onClick={() => onSelectCategory('Tudo')} className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
-            <img src={store.logoUrl} alt="Logo" className="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0" />
-            <span className="text-base sm:text-2xl font-bold text-gray-900 tracking-tight truncate">
+          <Link to="/" onClick={() => onSelectCategory('Tudo')} className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+            <img src={store.logoUrl} alt="Logo" className="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0" />
+            <span className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight truncate">
               {store.name}<span style={{ color: store.primaryColor }}>.</span>
             </span>
           </Link>
@@ -175,12 +175,12 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
       <div className="hidden lg:block bg-white border-b border-gray-100 shadow-sm relative">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-12">
           <nav className="flex items-center h-full">
-            <Link to="/" onClick={() => onSelectCategory('Tudo')} className="px-5 h-full flex items-center bg-gray-50 text-[11px] font-semibold text-gray-900 border-x border-gray-100 transition-colors">Início</Link>
+            <Link to="/" onClick={() => onSelectCategory('Tudo')} className="px-5 h-full flex items-center bg-gray-50 text-xs font-semibold text-gray-900 border-x border-gray-100 transition-colors">Início</Link>
 
             <div className="h-full relative" ref={menuRef}>
               <button
                 onClick={() => setIsCatMenuOpen(!isCatMenuOpen)}
-                className={`px-5 h-full flex items-center text-[11px] font-semibold transition-all border-r border-gray-100 gap-1.5 ${isCatMenuOpen ? 'bg-gray-50 text-gray-900' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'}`}
+                className={`px-5 h-full flex items-center text-xs font-semibold tracking-wide transition-all border-r border-gray-100 gap-1.5 ${isCatMenuOpen ? 'bg-gray-50 text-gray-900' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
               >
                 Categorias
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={`transition-transform duration-200 ${isCatMenuOpen ? 'rotate-180' : ''}`}><path d="m6 9 6 6 6-6"/></svg>
@@ -190,7 +190,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
                 <div className="absolute left-0 top-full w-56 bg-white shadow-2xl rounded-b-xl border border-gray-100 py-2 animate-in slide-in-from-top-2 duration-200">
                   <button
                     onClick={() => { onSelectCategory('Tudo'); setIsCatMenuOpen(false); }}
-                    className="w-full text-left px-6 py-3 text-[11px] font-semibold text-gray-500 hover:bg-gray-50 hover:text-blue-700 tracking-wider"
+                    className="w-full text-left px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-700"
                   >
                     Todos os Produtos
                   </button>
@@ -199,7 +199,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
                     <button
                       key={cat.id}
                       onClick={() => { onSelectCategory(cat.name); setIsCatMenuOpen(false); }}
-                      className="w-full text-left px-6 py-3 text-[11px] font-semibold text-gray-500 hover:bg-gray-50 hover:text-blue-700 tracking-wider"
+                      className="w-full text-left px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-700"
                     >
                       {cat.name}
                     </button>
@@ -208,8 +208,8 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
               )}
             </div>
 
-            <button className="px-5 h-full flex items-center text-[11px] font-semibold text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-r border-gray-100 transition-all">Ofertas</button>
-            <button className="px-5 h-full flex items-center text-[11px] font-semibold text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-r border-gray-100 transition-all">Fale Conosco</button>
+            <button className="px-5 h-full flex items-center text-xs font-semibold tracking-wide text-gray-600 hover:text-gray-900 hover:bg-gray-50 border-r border-gray-100 transition-all">Ofertas</button>
+            <button className="px-5 h-full flex items-center text-xs font-semibold tracking-wide text-gray-600 hover:text-gray-900 hover:bg-gray-50 border-r border-gray-100 transition-all">Fale Conosco</button>
           </nav>
           <div className="flex gap-4 text-gray-400">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="cursor-pointer hover:text-gray-900 transition-colors"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -247,22 +247,22 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
               >
                 Início
               </button>
-              <div className="px-6 pt-5 pb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Categorias</div>
+              <div className="px-6 pt-5 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Categorias</div>
               {categories.filter(c => c.active).map(cat => (
                 <button
                   key={cat.id}
                   onClick={() => { onSelectCategory(cat.name); closeMobileMenu(); }}
-                  className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                  className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                   {cat.name}
                 </button>
               ))}
               <div className="h-px bg-gray-100 my-3"></div>
-              <button className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Ofertas</button>
-              <button className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Fale Conosco</button>
+              <button className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50">Ofertas</button>
+              <button className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50">Fale Conosco</button>
               <button
                 onClick={() => { onOpenFilters(); closeMobileMenu(); }}
-                className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 Filtrar Preço
               </button>
@@ -278,7 +278,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 Falar no WhatsApp
               </a>
-              <p className="text-[10px] text-center text-gray-400 font-semibold pt-2">
+              <p className="text-xs text-center text-gray-500 font-medium pt-2">
                 Pedido Mín. R$ {store.minOrderValue.toFixed(2)}
               </p>
             </div>
