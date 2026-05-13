@@ -68,13 +68,13 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
                   </div>
                   {store.whatsapp}
                 </a>
-                <a href={`mailto:${store.contactEmail}`} className="flex items-center gap-3 text-sm font-semibold text-gray-500 hover:text-blue-700 transition-colors group">
+                <a href={`mailto:${store.contactEmail}`} className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors group">
                   <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                   </div>
                   {store.contactEmail}
                 </a>
-                <div className="flex items-center gap-3 text-sm font-semibold text-gray-500 group">
+                <div className="flex items-center gap-3 text-sm font-medium text-gray-600 group">
                   <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                   </div>
@@ -86,21 +86,21 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
 
           {/* Coluna 3: Horários e Pagamentos */}
           <div className="space-y-8">
-            <div className="space-y-6">
-              <h4 className="text-[10px] font-bold text-gray-900 tracking-[0.1em]">Horário de Atendimento</h4>
+            <div className="space-y-5">
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Horário de Atendimento</h4>
               <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-blue-700 shadow-sm">
+                  <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-blue-700 shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-gray-900">{capitalizedToday}</p>
-                    <p className="text-[11px] font-semibold text-gray-400">{todayHours.closed ? 'Fechado Hoje' : `${todayHours.open} às ${todayHours.close}`}</p>
+                    <p className="text-sm font-bold text-gray-900">{capitalizedToday}</p>
+                    <p className="text-xs font-medium text-gray-500">{todayHours.closed ? 'Fechado Hoje' : `${todayHours.open} às ${todayHours.close}`}</p>
                   </div>
                 </div>
                 <button 
                   onClick={onOpenHours}
-                  className="w-full py-2.5 bg-white border border-gray-200 rounded-xl text-[9px] font-bold text-gray-500 hover:bg-gray-100 transition-all shadow-sm"
+                  className="w-full py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 transition-all shadow-sm"
                 >
                   Ver Todos os Horários
                 </button>
@@ -108,12 +108,12 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
             </div>
 
             <div className="space-y-4">
-               <h4 className="text-[10px] font-bold text-gray-900 tracking-[0.1em]">Formas de Pagamento</h4>
+               <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Formas de Pagamento</h4>
                <div className="flex flex-wrap gap-2">
-                  <div className="w-10 h-6 bg-white border rounded flex items-center justify-center font-bold text-[8px] text-blue-800 shadow-sm">VISA</div>
-                  <div className="w-10 h-6 bg-white border rounded flex items-center justify-center font-bold text-[8px] text-red-600 shadow-sm">MASTER</div>
-                  <div className="w-10 h-6 bg-white border rounded flex items-center justify-center font-bold text-[8px] text-blue-400 shadow-sm">ELO</div>
-                  <div className="w-10 h-6 bg-white border rounded flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-7 bg-white border rounded flex items-center justify-center font-bold text-[10px] text-blue-800 shadow-sm">VISA</div>
+                  <div className="w-12 h-7 bg-white border rounded flex items-center justify-center font-bold text-[10px] text-red-600 shadow-sm">MASTER</div>
+                  <div className="w-12 h-7 bg-white border rounded flex items-center justify-center font-bold text-[10px] text-blue-400 shadow-sm">ELO</div>
+                  <div className="w-12 h-7 bg-white border rounded flex items-center justify-center shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" strokeWidth="3"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg>
                   </div>
                </div>
@@ -122,8 +122,8 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
 
           {/* Coluna 4: Redes Sociais e Logo */}
           <div className="space-y-8 lg:text-right">
-             <div className="space-y-6">
-                <h4 className="text-[10px] font-bold text-gray-900 tracking-[0.1em]">Nos Siga Nas Redes</h4>
+             <div className="space-y-5">
+                <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Nos Siga Nas Redes</h4>
                 <div className="flex lg:justify-end gap-3">
                    <a href={store.instagramUrl} className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-700 hover:text-white transition-all hover:scale-110 border border-gray-100 shadow-sm">
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
