@@ -247,22 +247,22 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
               >
                 Início
               </button>
-              <div className="px-6 pt-5 pb-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Categorias</div>
+              <div className="px-6 pt-5 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Categorias</div>
               {categories.filter(c => c.active).map(cat => (
                 <button
                   key={cat.id}
                   onClick={() => { onSelectCategory(cat.name); closeMobileMenu(); }}
-                  className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                  className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                   {cat.name}
                 </button>
               ))}
               <div className="h-px bg-gray-100 my-3"></div>
-              <button className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Ofertas</button>
-              <button className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Fale Conosco</button>
+              <button className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50">Ofertas</button>
+              <button className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50">Fale Conosco</button>
               <button
                 onClick={() => { onOpenFilters(); closeMobileMenu(); }}
-                className="w-full text-left px-6 py-3.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 Filtrar Preço
               </button>
@@ -278,7 +278,7 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 Falar no WhatsApp
               </a>
-              <p className="text-[10px] text-center text-gray-400 font-semibold pt-2">
+              <p className="text-xs text-center text-gray-500 font-medium pt-2">
                 Pedido Mín. R$ {store.minOrderValue.toFixed(2)}
               </p>
             </div>
