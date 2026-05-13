@@ -151,7 +151,7 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
       {isFinalizing && (
         <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-md flex flex-col items-center justify-center animate-in fade-in duration-300">
           <div className="w-16 h-16 border-[5px] border-white/20 border-t-white rounded-full animate-spin mb-6"></div>
-          <h2 className="text-white text-xl font-black uppercase tracking-[0.3em] italic">Finalizando Pedido...</h2>
+          <h2 className="text-white text-lg font-bold uppercase tracking-wider">Finalizando Pedido...</h2>
         </div>
       )}
 
