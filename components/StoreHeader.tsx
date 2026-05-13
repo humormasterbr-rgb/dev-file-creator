@@ -85,9 +85,9 @@ export const StoreHeader: React.FC<StoreHeaderProps> = ({
       {/* 2. MIDDLE BAR */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-5 flex items-center justify-between gap-3 sm:gap-8">
-          <Link to="/" onClick={() => onSelectCategory('Tudo')} className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
-            <img src={store.logoUrl} alt="Logo" className="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0" />
-            <span className="text-base sm:text-2xl font-bold text-gray-900 tracking-tight truncate">
+          <Link to="/" onClick={() => onSelectCategory('Tudo')} className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+            <img src={store.logoUrl} alt="Logo" className="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0" />
+            <span className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight truncate">
               {store.name}<span style={{ color: store.primaryColor }}>.</span>
             </span>
           </Link>
