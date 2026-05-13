@@ -1,59 +1,81 @@
-## Objetivo
+# Refinamento de UI da Loja (Storefront)
 
-Elevar a UI do projeto com foco no painel admin. Hoje o admin mistura estilos (italic uppercase agressivo, paddings gigantes `p-12 / rounded-[48px]`, navbar azul horizontal com dropdowns, tipografia inconsistente entre páginas). A storefront fica de fora exceto por pequenos ajustes de coerência tipográfica.
+Manter 100% o conceito atual (estética bold/italic uppercase, banner em destaque, "cardápio" com chips arredondados, página de produto editorial, checkout estilo cupom térmico rasgado, footer informativo). O foco é **calibrar tipografia, hierarquia, espaçamento e microdetalhes** para parecer mais polido e equilibrado em desktop e mobile.
 
-## Direção de design
+## Escopo
 
-- **Layout shell**: substituir a barra azul horizontal por uma **sidebar lateral fixa** (estilo dashboard moderno — claro, branco/cinza, ícones lucide), com versão colapsada em ícone no desktop e drawer no mobile.
-- **Paleta**: manter azul `#1D4ED8` como primário, mas em acentos (botão ativo, badges, CTAs) — não como bloco grande de fundo. Fundo geral `#F8FAFC`, cards `white`, bordas `gray-100`, texto `gray-900/600/400`.
-- **Tipografia**: padronizar — títulos de página `text-2xl font-bold tracking-tight` (sem italic, sem uppercase forçado), seções `text-sm font-semibold uppercase tracking-wider text-gray-500`, corpo `text-sm`. Aposentar o exagero de `text-5xl italic uppercase` e `text-[9px] font-black tracking-widest` espalhado.
-- **Cards**: `rounded-2xl` (não `rounded-[48px]`), `p-6`, `shadow-sm`, `border border-gray-100`. Hovers sutis.
-- **Botões**: primário sólido azul, secundário ghost cinza, destrutivo vermelho — todos `rounded-xl px-4 py-2.5 text-sm font-semibold`.
+Apenas arquivos de apresentação da loja:
+- `views/Storefront.tsx`
+- `components/StoreHeader.tsx`
+- `components/StoreFooter.tsx`
 
-## Páginas a tocar
+Sem mexer em: lógica de carrinho/checkout/pedido, store/context, admin, autenticação, dados.
 
-1. **`App.tsx` — AdminLayout**
-   - Remover navbar azul horizontal e dropdowns hover.
-   - Nova sidebar fixa (220px) à esquerda com logo, lista de itens (ícones lucide: Home, ShoppingBag, Folder, Package, Palette, Ticket, Image, Settings), separador, "Ver Catálogo" e "Sair" no rodapé.
-   - Header superior fino (56px): breadcrumb da rota atual à esquerda, avatar admin + botão "Ver loja" à direita. Botão hambúrguer só `< lg`.
-   - Drawer mobile reaproveita a mesma sidebar.
+## Princípios de calibração
 
-2. **`views/AdminDashboard.tsx`**
-   - 4 KPI cards (Vendas, Pedidos novos, Produtos, Categorias) com ícone, label, valor grande, delta.
-   - Linha abaixo: card "Últimos pedidos" (lista) + card "Atalhos" (grid de botões compactos). Remover o card azul gigante "Editar design".
+- **Tipografia**: reduzir o uso excessivo de `font-black` + `italic` + `uppercase` + `tracking-[0.3em/0.4em]` combinados. Manter a "marca" (títulos de seção e CTAs continuam bold/italic), mas usar `font-bold`/`font-semibold` em rótulos pequenos e remover italic onde prejudica leitura (preços de card, labels de form, descrições).
+- **Tamanhos micro**: substituir `text-[8px]`/`text-[9px]`/`text-[10px]` por mínimo `text-[11px]` em rótulos legíveis; `text-[10px]` só onde for "eyebrow" curto.
+- **Tracking**: padronizar três níveis — `tracking-tight` (títulos grandes), `tracking-wide` (eyebrows curtos), normal (corpo). Eliminar `tracking-[0.4em]`.
+- **Espaçamento**: padronizar escala vertical em múltiplos de 4 (gap-4/6/8/12). Reduzir `mt-20/mb-20` exagerados em mobile, manter respiro em desktop via `sm:`/`lg:`.
+- **Cores**: manter paleta atual (branco/cinza/preto + `primaryColor`). Trocar `text-gray-300/400` em texto de leitura por `text-gray-500/600` para contraste; manter `gray-300/400` só em divisores e ícones decorativos.
+- **Raio**: padronizar cards em `rounded-2xl`, botões grandes em `rounded-2xl`, chips em `rounded-full`. Reduzir `rounded-[48px]`/`rounded-[24px]` aleatórios.
 
-3. **`views/AdminProducts.tsx`**
-   - **Lista**: trocar grid de 4 cards `rounded-[48px]` por uma **tabela** (imagem, nome, categoria, preço, status, ações) com filtro/busca no topo. Mantém botão "Novo produto" primário.
-   - **Form**: reduzir paddings (`p-6` ao invés de `p-10`), `rounded-2xl`, remover `italic uppercase` dos títulos. Inputs com `border` em vez de `bg-gray-50` puro, para legibilidade. Toggle de oferta mais discreto.
+## Mudanças por arquivo
 
-4. **`views/AdminOrders.tsx`**
-   - Manter kanban (já está ok), mas: colunas com header neutro + ponto colorido por status (em vez de bordas coloridas grossas), cards de pedido com tipografia padronizada, scroll horizontal melhor no mobile (snap).
+### `components/StoreHeader.tsx`
+- Top bar: subir fonte de `text-[10px]/[11px]` para `text-xs`, reduzir altura, alinhar ícones.
+- Logo: `text-base sm:text-2xl` → `text-lg sm:text-xl` com `font-bold tracking-tight` (sem `font-black`); ponto colorido continua.
+- Input de busca: `rounded-xl`, padding consistente desktop/mobile, placeholder em `text-gray-400`, ícone alinhado.
+- Nav desktop: itens em `text-xs font-semibold tracking-wide` (não `[11px] font-semibold`); hover sublinhado fino na cor primária em vez de só mudar bg.
+- Drawer mobile: header com `text-base font-bold`, itens `text-sm font-medium`, eyebrow "Categorias" em `text-xs font-semibold tracking-wider text-gray-400` (sem `font-black [10px]`).
 
-5. **`views/AdminCategories.tsx` / `AdminCoupons.tsx` / `AdminGallery.tsx`**
-   - Aplicar mesma pegada: header padrão + tabela/grid coerente + form em `Card` simples. Sem reescrever lógica.
+### `components/StoreFooter.tsx`
+- Headings de coluna: `text-xs font-semibold uppercase tracking-wider text-gray-900` (substitui `text-[10px] font-bold tracking-[0.1em]`).
+- Links: `text-sm font-medium text-gray-600 hover:text-[primary]`.
+- Cartões internos (selo SSL, horário): manter visual mas com fontes `text-xs`/`text-sm` legíveis e `gap-3`.
+- Bandeiras de pagamento: aumentar para `w-12 h-7 text-[10px]`.
+- Copyright/CNPJ/endereço: `text-xs font-medium text-gray-500` em vez de `text-[8px]/[9px]`.
+- Reduzir `pt-20 pb-10 mt-20` para `pt-16 pb-10 mt-16` (mantém respiro mas evita buracos).
+- Manter easter egg de 5 cliques no logo ZapStore.
 
-6. **`views/AdminSettings.tsx`**
-   - Tabs verticais à esquerda (estilo Vercel) num card; conteúdo à direita.
-   - Inputs e labels padronizados via dois helpers já existentes (`InputLabel`, `StyledInput`) ajustados ao novo estilo.
-   - Footer fixo do card com botões "Cancelar" / "Salvar".
+### `views/Storefront.tsx` (catálogo + detalhe + checkout)
 
-7. **`views/Login.tsx`** — pequeno polish para combinar com novo visual (card branco centralizado, sem excessos).
+**Catálogo**
+- Banner: manter aspect ratios responsivos; trocar `shadow-2xl` por `shadow-lg` e padronizar `rounded-2xl`.
+- Título "Cardápio": manter italic uppercase mas reduzir para `text-2xl sm:text-3xl tracking-tight` e trocar `border-b-4 border-gray-900` por `border-b-2` mais sóbrio.
+- Chips de categoria: `px-5 py-2.5 text-xs font-bold tracking-wider` (em vez de `px-10 py-3.5 text-[10px] tracking-widest`); ativo com sombra suave (não `scale-105`).
+- Card de produto:
+  - `gap-x-4 gap-y-8` (em vez de `gap-y-12`).
+  - Nome: `text-sm font-bold tracking-tight` (sem `uppercase italic` agressivo).
+  - Preço: `text-lg font-bold` na primaryColor (remover italic).
+  - Tag "Oferta": manter, mas `text-[10px] font-bold` sem italic.
+- Estado vazio: ícone menor, copy `text-base font-semibold` (sem italic widest).
 
-## Detalhes técnicos
+**Detalhe do produto**
+- Voltar: `text-xs font-semibold tracking-wider` em `text-gray-500` (sem `[0.3em]`).
+- Categoria eyebrow: `text-xs font-bold tracking-wider` (não `[0.4em]`).
+- Título do produto: manter italic black, mas `text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight` (corrigir `leading-none` que corta letras descendentes).
+- Descrição: `text-base text-gray-600` (subir contraste).
+- Stepper de quantidade: `rounded-2xl`, botões `w-11 h-11 text-xl`, sem italic no número.
+- Preço total: `text-3xl font-bold` (remover italic).
+- CTA "Adicionar à Sacola": `py-4 rounded-2xl text-sm font-bold tracking-wider` (em vez de `py-7 [0.4em]`).
 
-- Criar `components/admin/AdminShell.tsx`, `components/admin/AdminSidebar.tsx`, `components/admin/PageHeader.tsx`, `components/admin/Card.tsx`, `components/admin/Button.tsx` — primitivos reutilizáveis para garantir consistência.
-- Usar `lucide-react` (já no projeto) ao invés dos SVGs inline repetidos.
-- Manter DM Sans como fonte (já configurado). Pesos usados: 400, 500, 600, 700.
-- Cor primária continua vinda de `settings.primaryColor` quando aplicável (botões CTA, badge ativo da sidebar) — fallback `#1D4ED8`.
-- Nenhuma mudança de rota, store, tipos ou lógica de negócio.
-
-## Fora de escopo
-
-- Redesenhar a storefront (apenas pequenos ajustes de tipografia se necessário para coerência).
-- Mexer em autenticação, dados, integrações.
-- Adicionar novas funcionalidades ao admin.
+**Checkout (cupom)**
+- Manter o conceito de receipt com bordas rasgadas (`tornEdgePath`) e tipografia mono-like nos itens.
+- Header do checkout: reduzir `mb-20` para `mb-10 sm:mb-14`; título `text-2xl sm:text-3xl` em vez de gigante.
+- Cards de etapa (sacola/form): padding mais consistente (`p-6 sm:p-8`), labels `text-xs font-semibold tracking-wider text-gray-500`, inputs `text-sm rounded-xl`.
+- Botões finais (continuar/finalizar): `py-4 rounded-2xl text-sm font-bold tracking-wider`, full width.
+- Linhas de resumo (subtotal/entrega/total): `text-sm` para labels, `text-base font-bold` para valores; total final em destaque com a primaryColor.
 
 ## Validação
 
-- Conferir admin em 1440px, 1024px e 390px: sidebar/drawer funcionando, sem overflow horizontal, tabela de produtos com scroll horizontal no mobile, kanban deslizando, settings com tabs ativas.
-- Navegar Dashboard → Produtos → Novo Produto → Pedidos → Configurações verificando consistência visual.
+Após as edições, abrir `/` em três viewports e checar:
+- 1440×900 (desktop): hierarquia, alinhamento de header/nav, grid de produtos com respiro consistente.
+- 768×1024 (tablet): banner, chips e grid de 3 colunas.
+- 390×844 (mobile): legibilidade dos textos antes em `[8px]/[9px]`, cabeçalho compacto, drawer, checkout em cards.
+
+Critérios:
+- Nenhum texto abaixo de 11px.
+- Sem italic em preços de listagem nem em rótulos de formulário.
+- Sem overflow horizontal.
+- Conceito visual (bold/italic em títulos, cupom rasgado, paleta) preservado.
