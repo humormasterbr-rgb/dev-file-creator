@@ -335,58 +335,58 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
               </div>
             )
           ) : (
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-20 items-start">
-              <div className="bg-white rounded-3xl sm:rounded-[48px] border border-gray-100 shadow-xl sm:shadow-2xl p-5 sm:p-12 space-y-10 sm:space-y-16">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-start">
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-md p-6 sm:p-8 space-y-8 sm:space-y-10">
                 <div>
-                  <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] mb-6 sm:mb-10 italic flex items-center gap-3">
+                  <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-5 flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 1. Entrega ou Retirada?
                   </h2>
-                  <div className="grid grid-cols-2 gap-4 sm:gap-8">
-                    <button onClick={() => setCheckoutData({...checkoutData, method: 'delivery'})} className={`flex flex-col items-center justify-center gap-3 sm:gap-5 p-5 sm:p-10 rounded-2xl sm:rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'delivery' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em]">Delivery</span>
+                  <div className="grid grid-cols-2 gap-4">
+                    <button onClick={() => setCheckoutData({...checkoutData, method: 'delivery'})} className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all group ${checkoutData.method === 'delivery' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-md' : 'bg-gray-50 border-transparent text-gray-500 hover:bg-gray-100'}`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="group-hover:scale-110 transition-transform"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                      <span className="text-xs font-bold uppercase tracking-wider">Delivery</span>
                     </button>
-                    <button onClick={() => setCheckoutData({...checkoutData, method: 'pickup'})} className={`flex flex-col items-center justify-center gap-3 sm:gap-5 p-5 sm:p-10 rounded-2xl sm:rounded-[32px] border-[3px] transition-all group ${checkoutData.method === 'pickup' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-xl' : 'bg-gray-50 border-transparent text-gray-400 hover:bg-gray-100'}`}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:scale-110 transition-transform"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em]">Retirada</span>
+                    <button onClick={() => setCheckoutData({...checkoutData, method: 'pickup'})} className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all group ${checkoutData.method === 'pickup' ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-md' : 'bg-gray-50 border-transparent text-gray-500 hover:bg-gray-100'}`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="group-hover:scale-110 transition-transform"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                      <span className="text-xs font-bold uppercase tracking-wider">Retirada</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="space-y-6 sm:space-y-10">
-                  <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
+                <div className="space-y-4">
+                  <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 2. Seus Dados
                   </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
-                    <input type="text" value={checkoutData.customerName} onChange={e => setCheckoutData({...checkoutData, customerName: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="Nome Completo" />
-                    <input type="text" value={checkoutData.customerPhone} onChange={e => setCheckoutData({...checkoutData, customerPhone: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none focus:ring-4 focus:ring-blue-100 transition-all shadow-inner" placeholder="WhatsApp (DDD)" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <input type="text" value={checkoutData.customerName} onChange={e => setCheckoutData({...checkoutData, customerName: e.target.value})} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-300 transition-all" placeholder="Nome Completo" />
+                    <input type="text" value={checkoutData.customerPhone} onChange={e => setCheckoutData({...checkoutData, customerPhone: e.target.value})} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-300 transition-all" placeholder="WhatsApp (DDD)" />
                   </div>
                 </div>
 
                 {checkoutData.method === 'delivery' && (
-                  <div className="space-y-6 sm:space-y-10 animate-in slide-in-from-top-6 duration-500">
-                    <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
+                  <div className="space-y-3 animate-in slide-in-from-top-6 duration-500">
+                    <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-3 mb-4">
                       <span className="w-6 h-px bg-gray-200"></span> 3. Endereço de Entrega
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-                      <input type="text" value={checkoutData.street} onChange={e => setCheckoutData({...checkoutData, street: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Rua / Avenida" />
-                      <input type="text" value={checkoutData.number} onChange={e => setCheckoutData({...checkoutData, number: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Nº" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <input type="text" value={checkoutData.street} onChange={e => setCheckoutData({...checkoutData, street: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none" placeholder="Rua / Avenida" />
+                      <input type="text" value={checkoutData.number} onChange={e => setCheckoutData({...checkoutData, number: e.target.value})} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none" placeholder="Nº" />
                     </div>
-                    <input type="text" value={checkoutData.neighborhood} onChange={e => setCheckoutData({...checkoutData, neighborhood: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Bairro" />
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-                      <input type="text" value={checkoutData.zipCode} onChange={e => setCheckoutData({...checkoutData, zipCode: e.target.value})} className="w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="CEP" />
-                      <input type="text" value={checkoutData.city} onChange={e => setCheckoutData({...checkoutData, city: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border-none rounded-2xl sm:rounded-[20px] p-4 sm:p-6 font-bold text-gray-800 outline-none shadow-inner" placeholder="Cidade" />
+                    <input type="text" value={checkoutData.neighborhood} onChange={e => setCheckoutData({...checkoutData, neighborhood: e.target.value})} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none" placeholder="Bairro" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <input type="text" value={checkoutData.zipCode} onChange={e => setCheckoutData({...checkoutData, zipCode: e.target.value})} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none" placeholder="CEP" />
+                      <input type="text" value={checkoutData.city} onChange={e => setCheckoutData({...checkoutData, city: e.target.value})} className="md:col-span-2 w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 outline-none" placeholder="Cidade" />
                     </div>
                   </div>
                 )}
 
-                <div className="space-y-6 sm:space-y-10">
-                  <h2 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] italic flex items-center gap-3">
+                <div className="space-y-4">
+                  <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-3">
                     <span className="w-6 h-px bg-gray-200"></span> 4. Forma de Pagamento
                   </h2>
-                  <div className="grid grid-cols-3 gap-3 sm:gap-5">
+                  <div className="grid grid-cols-3 gap-3">
                     {['Dinheiro', 'Pix', 'Cartão'].map(method => (
-                      <button key={method} onClick={() => setCheckoutData({...checkoutData, paymentMethod: method})} className={`py-4 sm:py-5 rounded-2xl sm:rounded-[20px] text-[10px] font-black uppercase tracking-[0.2em] transition-all border-2 ${checkoutData.paymentMethod === method ? 'bg-gray-900 border-gray-900 text-white shadow-xl scale-105' : 'bg-gray-50 border-transparent text-gray-400 hover:text-gray-700'}`}>{method}</button>
+                      <button key={method} onClick={() => setCheckoutData({...checkoutData, paymentMethod: method})} className={`py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border-2 ${checkoutData.paymentMethod === method ? 'bg-gray-900 border-gray-900 text-white shadow-md' : 'bg-gray-50 border-transparent text-gray-500 hover:text-gray-900'}`}>{method}</button>
                     ))}
                   </div>
                 </div>
