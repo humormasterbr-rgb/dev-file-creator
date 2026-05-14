@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Pencil, Trash2, Search, Star, Package } from 'lucide-react';
 import { useAppContext } from '@/store';
-import { Product } from '@/types';
+import { Product, VariationGroup } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent } from '@/components/ui/card';
+import { VariationsEditor } from '@/components/admin/VariationsEditor';
 
 const Products: React.FC = () => {
   const { products, categories, settings, addProduct, updateProduct, deleteProduct } = useAppContext();
@@ -25,6 +26,7 @@ const Products: React.FC = () => {
     categoryId: '',
     isAvailable: true,
     isFeatured: false,
+    variations: [] as VariationGroup[],
   });
 
   const filteredProducts = products.filter(p => 
@@ -43,6 +45,7 @@ const Products: React.FC = () => {
         categoryId: product.categoryId,
         isAvailable: product.isAvailable,
         isFeatured: product.isFeatured,
+        variations: product.variations || [],
       });
     } else {
       setEditingProduct(null);
@@ -55,10 +58,24 @@ const Products: React.FC = () => {
         categoryId: categories[0]?.id || '',
         isAvailable: true,
         isFeatured: false,
+        variations: [],
       });
     }
     setIsDialogOpen(true);
   };
+
+  const handleSubmit = () => {
+    const productData = {
+      name: form.name,
+      description: form.description,
+      price: parseFloat(form.price),
+      originalPrice: form.originalPrice ? parseFloat(form.originalPrice) : undefined,
+      image: form.image,
+      categoryId: form.categoryId,
+      isAvailable: form.isAvailable,
+      isFeatured: form.isFeatured,
+      variations: form.variations.length > 0 ? form.variations : undefined,
+    };
 
   const handleSubmit = () => {
     const productData = {
