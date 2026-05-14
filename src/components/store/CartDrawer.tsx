@@ -82,34 +82,49 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
             ) : (
               <div className="space-y-4">
                 {cart.map(item => (
-                  <div key={item.product.id} className="flex gap-3 bg-gray-50 rounded-2xl p-3">
-                    <img 
-                      src={item.product.image} 
+                  <div key={item.id} className="flex gap-3 bg-gray-50 rounded-2xl p-3">
+                    <img
+                      src={item.product.image}
                       alt={item.product.name}
                       className="w-20 h-20 rounded-xl object-cover"
                     />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <h4 className="font-bold text-sm">{item.product.name}</h4>
-                      <p className="text-sm font-bold" style={{ color: settings.primaryColor }}>
-                        R$ {(item.product.price * item.quantity).toFixed(2)}
+                      {item.selectedOptions && item.selectedOptions.length > 0 && (
+                        <ul className="mt-1 space-y-0.5">
+                          {item.selectedOptions.map((o, i) => (
+                            <li key={i} className="text-[11px] text-gray-500">
+                              • {o.groupName}: <span className="text-gray-700">{o.optionName}</span>
+                              {o.priceDelta !== 0 && (
+                                <span className="text-gray-400"> ({o.priceDelta > 0 ? '+' : '-'}R$ {Math.abs(o.priceDelta).toFixed(2)})</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.notes && (
+                        <p className="text-[11px] text-gray-500 italic mt-1">📝 {item.notes}</p>
+                      )}
+                      <p className="text-sm font-bold mt-1" style={{ color: settings.primaryColor }}>
+                        R$ {(item.unitPrice * item.quantity).toFixed(2)}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <button
-                          onClick={() => updateCartItem(item.product.id, item.quantity - 1)}
+                          onClick={() => updateCartItem(item.id, item.quantity - 1)}
                           className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="font-bold text-sm">{item.quantity}</span>
                         <button
-                          onClick={() => updateCartItem(item.product.id, item.quantity + 1)}
+                          onClick={() => updateCartItem(item.id, item.quantity + 1)}
                           className="w-7 h-7 rounded-full text-white flex items-center justify-center"
                           style={{ backgroundColor: settings.primaryColor }}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                         <button
-                          onClick={() => removeFromCart(item.product.id)}
+                          onClick={() => removeFromCart(item.id)}
                           className="ml-auto p-2 text-red-500 hover:bg-red-50 rounded-full"
                         >
                           <Trash2 className="w-4 h-4" />
