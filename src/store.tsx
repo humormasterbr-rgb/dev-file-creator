@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState } from './types';
+import { Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState, SelectedOption } from './types';
 
 const defaultSettings: StoreSettings = {
   name: 'Loja Zap',
@@ -76,9 +76,9 @@ interface AppContextType extends AppState {
   deleteCategory: (id: string) => void;
   
   // Cart
-  addToCart: (product: Product, quantity?: number, notes?: string) => void;
-  updateCartItem: (productId: string, quantity: number) => void;
-  removeFromCart: (productId: string) => void;
+  addToCart: (product: Product, quantity?: number, notes?: string, selectedOptions?: SelectedOption[]) => void;
+  updateCartItem: (cartItemId: string, quantity: number) => void;
+  removeFromCart: (cartItemId: string) => void;
   clearCart: () => void;
   getCartTotal: () => number;
   
@@ -186,38 +186,53 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   // Cart
-  const addToCart = (product: Product, quantity = 1, notes?: string) => {
+  const optionsKey = (opts?: SelectedOption[]) =>
+    (opts || []).map(o => o.optionId).sort().join('|');
+
+  const addToCart = (product: Product, quantity = 1, notes?: string, selectedOptions?: SelectedOption[]) => {
+    const extras = (selectedOptions || []).reduce((s, o) => s + o.priceDelta, 0);
+    const unitPrice = product.price + extras;
+    const key = optionsKey(selectedOptions);
     setCart(prev => {
-      const existing = prev.find(item => item.product.id === product.id);
+      const existing = prev.find(item =>
+        item.product.id === product.id && optionsKey(item.selectedOptions) === key
+      );
       if (existing) {
-        return prev.map(item => 
-          item.product.id === product.id 
+        return prev.map(item =>
+          item.id === existing.id
             ? { ...item, quantity: item.quantity + quantity, notes: notes || item.notes }
             : item
         );
       }
-      return [...prev, { product, quantity, notes }];
+      return [...prev, {
+        id: generateId(),
+        product,
+        quantity,
+        notes,
+        selectedOptions,
+        unitPrice,
+      }];
     });
   };
 
-  const updateCartItem = (productId: string, quantity: number) => {
+  const updateCartItem = (cartItemId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(cartItemId);
       return;
     }
-    setCart(prev => prev.map(item => 
-      item.product.id === productId ? { ...item, quantity } : item
+    setCart(prev => prev.map(item =>
+      item.id === cartItemId ? { ...item, quantity } : item
     ));
   };
 
-  const removeFromCart = (productId: string) => {
-    setCart(prev => prev.filter(item => item.product.id !== productId));
+  const removeFromCart = (cartItemId: string) => {
+    setCart(prev => prev.filter(item => item.id !== cartItemId));
   };
 
   const clearCart = () => setCart([]);
 
   const getCartTotal = () => {
-    return cart.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+    return cart.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
   };
 
   // Orders
@@ -284,10 +299,15 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // WhatsApp
   const sendWhatsAppOrder = (order: Order) => {
-    const items = order.items.map(item => 
-      `• ${item.quantity}x ${item.product.name} - R$ ${(item.product.price * item.quantity).toFixed(2)}${item.notes ? ` (${item.notes})` : ''}`
-    ).join('\n');
-    
+    const items = order.items.map(item => {
+      const opts = (item.selectedOptions || []).map(o =>
+        `   ◦ ${o.groupName}: ${o.optionName}${o.priceDelta ? ` (+R$ ${o.priceDelta.toFixed(2)})` : ''}`
+      ).join('\n');
+      return `• ${item.quantity}x ${item.product.name} - R$ ${(item.unitPrice * item.quantity).toFixed(2)}` +
+        (opts ? `\n${opts}` : '') +
+        (item.notes ? `\n   📝 ${item.notes}` : '');
+    }).join('\n');
+
     const message = `🛒 *NOVO PEDIDO - ${settings.name}*\n\n` +
       `👤 *Cliente:* ${order.customerName}\n` +
       `📱 *Telefone:* ${order.customerPhone}\n` +
@@ -296,7 +316,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       `🚚 *Taxa de entrega:* R$ ${settings.deliveryFee.toFixed(2)}\n` +
       `💰 *TOTAL:* R$ ${order.total.toFixed(2)}\n` +
       (order.notes ? `\n📝 *Observações:* ${order.notes}` : '');
-    
+
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${settings.whatsappNumber}?text=${encodedMessage}`, '_blank');
   };
