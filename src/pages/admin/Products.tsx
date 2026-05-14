@@ -109,7 +109,7 @@ const Products: React.FC = () => {
               Novo Produto
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>
                 {editingProduct ? 'Editar Produto' : 'Novo Produto'}
@@ -193,6 +193,12 @@ const Products: React.FC = () => {
                 <Switch 
                   checked={form.isFeatured}
                   onCheckedChange={checked => setForm({ ...form, isFeatured: checked })}
+                />
+              </div>
+              <div className="pt-2 border-t">
+                <VariationsEditor
+                  value={form.variations}
+                  onChange={variations => setForm({ ...form, variations })}
                 />
               </div>
               <Button 
