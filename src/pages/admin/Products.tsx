@@ -77,18 +77,6 @@ const Products: React.FC = () => {
       variations: form.variations.length > 0 ? form.variations : undefined,
     };
 
-  const handleSubmit = () => {
-    const productData = {
-      name: form.name,
-      description: form.description,
-      price: parseFloat(form.price),
-      originalPrice: form.originalPrice ? parseFloat(form.originalPrice) : undefined,
-      image: form.image,
-      categoryId: form.categoryId,
-      isAvailable: form.isAvailable,
-      isFeatured: form.isFeatured,
-    };
-
     if (editingProduct) {
       updateProduct(editingProduct.id, productData);
     } else {
