@@ -1,3 +1,27 @@
+export interface VariationOption {
+  id: string;
+  name: string;
+  priceDelta: number;
+}
+
+export interface VariationGroup {
+  id: string;
+  name: string;
+  required: boolean;
+  multiple: boolean;
+  min?: number;
+  max?: number;
+  options: VariationOption[];
+}
+
+export interface SelectedOption {
+  groupId: string;
+  groupName: string;
+  optionId: string;
+  optionName: string;
+  priceDelta: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -8,6 +32,7 @@ export interface Product {
   categoryId: string;
   isAvailable: boolean;
   isFeatured: boolean;
+  variations?: VariationGroup[];
   createdAt: Date;
 }
 
@@ -19,9 +44,12 @@ export interface Category {
 }
 
 export interface CartItem {
+  id: string;
   product: Product;
   quantity: number;
   notes?: string;
+  selectedOptions?: SelectedOption[];
+  unitPrice: number;
 }
 
 export interface Order {
