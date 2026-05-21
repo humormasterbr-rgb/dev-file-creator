@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { defaultWeekSchedule, weekdayLabels } from '@/lib/schedule';
+import { WeekSchedule } from '@/types';
 
 const Settings: React.FC = () => {
   const { settings, updateSettings } = useAppContext();
