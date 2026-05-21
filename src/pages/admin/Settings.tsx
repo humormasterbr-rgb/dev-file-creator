@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { defaultWeekSchedule, weekdayLabels } from '@/lib/schedule';
+import { WeekSchedule } from '@/types';
 
 const Settings: React.FC = () => {
   const { settings, updateSettings } = useAppContext();
@@ -187,6 +189,79 @@ const Settings: React.FC = () => {
             </div>
           </CardContent>
         </Card>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Horários & Agendamento</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <p className="font-medium">Permitir agendamento de pedidos</p>
+                <p className="text-sm text-gray-500">Clientes podem escolher um horário para receber.</p>
+              </div>
+              <Switch
+                checked={form.schedulingEnabled !== false}
+                onCheckedChange={checked => setForm({ ...form, schedulingEnabled: checked })}
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Antecedência mínima (min)</label>
+                <Input
+                  type="number"
+                  value={form.minLeadMinutes ?? 30}
+                  onChange={e => setForm({ ...form, minLeadMinutes: parseInt(e.target.value) || 0 })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Intervalo entre horários (min)</label>
+                <Input
+                  type="number"
+                  value={form.slotIntervalMinutes ?? 30}
+                  onChange={e => setForm({ ...form, slotIntervalMinutes: parseInt(e.target.value) || 15 })}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-sm font-medium">Horários por dia da semana</p>
+              {weekdayLabels.map((label, idx) => {
+                const sched: WeekSchedule = form.schedule || defaultWeekSchedule;
+                const day = sched[idx as 0 | 1 | 2 | 3 | 4 | 5 | 6];
+                const update = (patch: Partial<typeof day>) => {
+                  setForm({
+                    ...form,
+                    schedule: { ...sched, [idx]: { ...day, ...patch } } as WeekSchedule,
+                  });
+                };
+                return (
+                  <div key={idx} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                    <div className="w-24 text-sm font-medium">{label}</div>
+                    <Switch checked={day.open} onCheckedChange={v => update({ open: v })} />
+                    <Input
+                      type="time"
+                      value={day.start}
+                      disabled={!day.open}
+                      onChange={e => update({ start: e.target.value })}
+                      className="w-32"
+                    />
+                    <span className="text-gray-400">até</span>
+                    <Input
+                      type="time"
+                      value={day.end}
+                      disabled={!day.open}
+                      onChange={e => update({ end: e.target.value })}
+                      className="w-32"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+
 
         <Card className="border-none shadow-lg">
           <CardHeader>

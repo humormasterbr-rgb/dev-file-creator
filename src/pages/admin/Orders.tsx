@@ -92,7 +92,14 @@ const Orders: React.FC = () => {
                     {order.customerName.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <h3 className="font-bold">{order.customerName}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-bold">{order.customerName}</h3>
+                      {order.fulfillmentType === 'scheduled' && order.scheduledFor && (
+                        <span className="text-[10px] font-bold uppercase tracking-wide bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+                          ⏰ {new Date(order.scheduledFor).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-sm text-gray-500">{order.customerPhone}</p>
                     <p className="text-xs text-gray-400">{formatDate(order.createdAt)}</p>
                   </div>

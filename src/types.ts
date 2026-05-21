@@ -62,6 +62,8 @@ export interface Order {
   status: 'pending' | 'confirmed' | 'preparing' | 'delivered' | 'cancelled';
   createdAt: Date;
   notes?: string;
+  fulfillmentType?: 'now' | 'scheduled';
+  scheduledFor?: string; // ISO datetime
 }
 
 export interface Coupon {
@@ -81,6 +83,14 @@ export interface GalleryImage {
   order: number;
 }
 
+export interface DaySchedule {
+  open: boolean;
+  start: string; // HH:MM
+  end: string;   // HH:MM
+}
+
+export type WeekSchedule = Record<0 | 1 | 2 | 3 | 4 | 5 | 6, DaySchedule>;
+
 export interface StoreSettings {
   name: string;
   description: string;
@@ -96,7 +106,12 @@ export interface StoreSettings {
   isOpen: boolean;
   instagram?: string;
   facebook?: string;
+  schedule?: WeekSchedule;
+  schedulingEnabled?: boolean;
+  minLeadMinutes?: number;
+  slotIntervalMinutes?: number;
 }
+
 
 export interface AppState {
   products: Product[];

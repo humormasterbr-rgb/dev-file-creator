@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState, SelectedOption } from './types';
+import { defaultWeekSchedule } from './lib/schedule';
 
 const defaultSettings: StoreSettings = {
   name: 'Loja Zap',
@@ -14,6 +15,10 @@ const defaultSettings: StoreSettings = {
   deliveryFee: 5.00,
   minOrder: 20.00,
   isOpen: true,
+  schedule: defaultWeekSchedule,
+  schedulingEnabled: true,
+  minLeadMinutes: 30,
+  slotIntervalMinutes: 30,
 };
 
 const defaultCategories: Category[] = [
@@ -83,7 +88,7 @@ interface AppContextType extends AppState {
   getCartTotal: () => number;
   
   // Orders
-  createOrder: (customerName: string, customerPhone: string, customerAddress?: string, notes?: string) => Order;
+  createOrder: (customerName: string, customerPhone: string, customerAddress?: string, notes?: string, fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string }) => Order;
   updateOrderStatus: (id: string, status: Order['status']) => void;
   
   // Coupons
@@ -236,7 +241,13 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   // Orders
-  const createOrder = (customerName: string, customerPhone: string, customerAddress?: string, notes?: string): Order => {
+  const createOrder = (
+    customerName: string,
+    customerPhone: string,
+    customerAddress?: string,
+    notes?: string,
+    fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string },
+  ): Order => {
     const order: Order = {
       id: generateId(),
       items: [...cart],
@@ -247,6 +258,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       status: 'pending',
       createdAt: new Date(),
       notes,
+      fulfillmentType: fulfillment?.fulfillmentType,
+      scheduledFor: fulfillment?.scheduledFor,
     };
     setOrders(prev => [order, ...prev]);
     clearCart();
@@ -308,10 +321,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         (item.notes ? `\n   📝 ${item.notes}` : '');
     }).join('\n');
 
+    let whenLine = '';
+    if (order.fulfillmentType === 'scheduled' && order.scheduledFor) {
+      const d = new Date(order.scheduledFor);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      whenLine = `⏰ *Agendado:* ${dd}/${mm} às ${hh}:${mi}\n`;
+    } else if (order.fulfillmentType === 'now') {
+      whenLine = `⚡ *Entrega:* O quanto antes\n`;
+    }
+
     const message = `🛒 *NOVO PEDIDO - ${settings.name}*\n\n` +
       `👤 *Cliente:* ${order.customerName}\n` +
       `📱 *Telefone:* ${order.customerPhone}\n` +
       (order.customerAddress ? `📍 *Endereço:* ${order.customerAddress}\n` : '') +
+      whenLine +
       `\n📦 *Itens:*\n${items}\n\n` +
       `🚚 *Taxa de entrega:* R$ ${settings.deliveryFee.toFixed(2)}\n` +
       `💰 *TOTAL:* R$ ${order.total.toFixed(2)}\n` +
