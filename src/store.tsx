@@ -15,6 +15,10 @@ const defaultSettings: StoreSettings = {
   deliveryFee: 5.00,
   minOrder: 20.00,
   isOpen: true,
+  schedule: defaultWeekSchedule,
+  schedulingEnabled: true,
+  minLeadMinutes: 30,
+  slotIntervalMinutes: 30,
 };
 
 const defaultCategories: Category[] = [
