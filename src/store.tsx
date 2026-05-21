@@ -241,7 +241,13 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   // Orders
-  const createOrder = (customerName: string, customerPhone: string, customerAddress?: string, notes?: string): Order => {
+  const createOrder = (
+    customerName: string,
+    customerPhone: string,
+    customerAddress?: string,
+    notes?: string,
+    fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string },
+  ): Order => {
     const order: Order = {
       id: generateId(),
       items: [...cart],
@@ -252,6 +258,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       status: 'pending',
       createdAt: new Date(),
       notes,
+      fulfillmentType: fulfillment?.fulfillmentType,
+      scheduledFor: fulfillment?.scheduledFor,
     };
     setOrders(prev => [order, ...prev]);
     clearCart();
