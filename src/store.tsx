@@ -321,10 +321,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         (item.notes ? `\n   📝 ${item.notes}` : '');
     }).join('\n');
 
+    let whenLine = '';
+    if (order.fulfillmentType === 'scheduled' && order.scheduledFor) {
+      const d = new Date(order.scheduledFor);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      whenLine = `⏰ *Agendado:* ${dd}/${mm} às ${hh}:${mi}\n`;
+    } else if (order.fulfillmentType === 'now') {
+      whenLine = `⚡ *Entrega:* O quanto antes\n`;
+    }
+
     const message = `🛒 *NOVO PEDIDO - ${settings.name}*\n\n` +
       `👤 *Cliente:* ${order.customerName}\n` +
       `📱 *Telefone:* ${order.customerPhone}\n` +
       (order.customerAddress ? `📍 *Endereço:* ${order.customerAddress}\n` : '') +
+      whenLine +
       `\n📦 *Itens:*\n${items}\n\n` +
       `🚚 *Taxa de entrega:* R$ ${settings.deliveryFee.toFixed(2)}\n` +
       `💰 *TOTAL:* R$ ${order.total.toFixed(2)}\n` +
