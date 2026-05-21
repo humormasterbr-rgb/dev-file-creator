@@ -26,6 +26,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState('');
 
+  const schedulingEnabled = settings.schedulingEnabled !== false;
+  const openNow = isStoreOpenNow(settings);
+  const slots = useMemo(() => (schedulingEnabled ? getAvailableSlots(settings, 4) : []), [settings, schedulingEnabled, isOpen]);
+  const defaultMode: 'now' | 'scheduled' = openNow ? 'now' : 'scheduled';
+  const [fulfillmentType, setFulfillmentType] = useState<'now' | 'scheduled'>(defaultMode);
+  const [scheduledDate, setScheduledDate] = useState<string>(slots[0]?.date || '');
+  const [scheduledTime, setScheduledTime] = useState<string>(slots[0]?.times[0] || '');
+
   const subtotal = getCartTotal();
   const total = subtotal + settings.deliveryFee - couponDiscount;
 
@@ -40,7 +48,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
       alert('Preencha nome e telefone!');
       return;
     }
-    const order = createOrder(customerName, customerPhone, customerAddress, notes);
+    let scheduledFor: string | undefined;
+    if (schedulingEnabled && fulfillmentType === 'scheduled') {
+      if (!scheduledDate || !scheduledTime) {
+        alert('Escolha o dia e horário do agendamento.');
+        return;
+      }
+      scheduledFor = new Date(`${scheduledDate}T${scheduledTime}:00`).toISOString();
+    }
+    const order = createOrder(customerName, customerPhone, customerAddress, notes, {
+      fulfillmentType: schedulingEnabled ? fulfillmentType : undefined,
+      scheduledFor,
+    });
     sendWhatsAppOrder(order);
     setStep('cart');
     setCustomerName('');
@@ -49,6 +68,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
     setNotes('');
     onClose();
   };
+
+  const currentDaySlots = slots.find(s => s.date === scheduledDate)?.times || [];
 
   if (!isOpen) return null;
 
