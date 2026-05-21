@@ -212,6 +212,96 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                   rows={2}
                 />
               </div>
+
+              {schedulingEnabled && (
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase text-gray-500 block">Quando você quer receber?</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={!openNow}
+                      onClick={() => setFulfillmentType('now')}
+                      className={`flex items-center justify-center gap-2 h-12 rounded-xl border-2 text-sm font-bold transition-all ${
+                        fulfillmentType === 'now'
+                          ? 'border-transparent text-white'
+                          : 'border-gray-200 text-gray-700 bg-white'
+                      } ${!openNow ? 'opacity-40 cursor-not-allowed' : ''}`}
+                      style={fulfillmentType === 'now' ? { backgroundColor: settings.primaryColor } : {}}
+                    >
+                      <Zap className="w-4 h-4" /> Agora
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFulfillmentType('scheduled')}
+                      disabled={slots.length === 0}
+                      className={`flex items-center justify-center gap-2 h-12 rounded-xl border-2 text-sm font-bold transition-all ${
+                        fulfillmentType === 'scheduled'
+                          ? 'border-transparent text-white'
+                          : 'border-gray-200 text-gray-700 bg-white'
+                      } ${slots.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}`}
+                      style={fulfillmentType === 'scheduled' ? { backgroundColor: settings.primaryColor } : {}}
+                    >
+                      <Clock className="w-4 h-4" /> Agendar
+                    </button>
+                  </div>
+
+                  {!openNow && fulfillmentType === 'now' && (
+                    <p className="text-[11px] text-amber-600">A loja está fechada agora. Agende um horário abaixo.</p>
+                  )}
+
+                  {fulfillmentType === 'scheduled' && slots.length > 0 && (
+                    <div className="space-y-2 pt-1">
+                      <div>
+                        <p className="text-[11px] text-gray-500 mb-1">Dia</p>
+                        <div className="flex gap-2 flex-wrap">
+                          {slots.map(s => (
+                            <button
+                              key={s.date}
+                              type="button"
+                              onClick={() => {
+                                setScheduledDate(s.date);
+                                setScheduledTime(s.times[0]);
+                              }}
+                              className={`px-3 h-9 rounded-lg text-xs font-bold border ${
+                                scheduledDate === s.date
+                                  ? 'border-transparent text-white'
+                                  : 'border-gray-200 text-gray-700 bg-white'
+                              }`}
+                              style={scheduledDate === s.date ? { backgroundColor: settings.primaryColor } : {}}
+                            >
+                              {s.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <p className="text-[11px] text-gray-500 mb-1">Horário</p>
+                        <div className="flex gap-2 flex-wrap max-h-32 overflow-y-auto">
+                          {currentDaySlots.map(t => (
+                            <button
+                              key={t}
+                              type="button"
+                              onClick={() => setScheduledTime(t)}
+                              className={`px-3 h-9 rounded-lg text-xs font-bold border ${
+                                scheduledTime === t
+                                  ? 'border-transparent text-white'
+                                  : 'border-gray-200 text-gray-700 bg-white'
+                              }`}
+                              style={scheduledTime === t ? { backgroundColor: settings.primaryColor } : {}}
+                            >
+                              {t}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {fulfillmentType === 'scheduled' && slots.length === 0 && (
+                    <p className="text-[11px] text-red-600">Sem horários disponíveis nos próximos dias.</p>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
