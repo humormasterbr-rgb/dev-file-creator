@@ -88,7 +88,7 @@ interface AppContextType extends AppState {
   getCartTotal: () => number;
   
   // Orders
-  createOrder: (customerName: string, customerPhone: string, customerAddress?: string, notes?: string) => Order;
+  createOrder: (customerName: string, customerPhone: string, customerAddress?: string, notes?: string, fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string }) => Order;
   updateOrderStatus: (id: string, status: Order['status']) => void;
   
   // Coupons
