@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { X, Minus, Plus, Trash2, ShoppingBag, MessageCircle } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { X, Minus, Plus, Trash2, ShoppingBag, MessageCircle, Clock, Zap } from 'lucide-react';
 import { useAppContext } from '@/store';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { getAvailableSlots, isStoreOpenNow } from '@/lib/schedule';
 
 interface CartDrawerProps {
   isOpen: boolean;
