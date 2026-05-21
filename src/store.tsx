@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState, SelectedOption } from './types';
+import { defaultWeekSchedule } from './lib/schedule';
 
 const defaultSettings: StoreSettings = {
   name: 'Loja Zap',
