@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Package, FolderOpen, ShoppingCart, 
-  Ticket, ImageIcon, Settings, LogOut, Store, Palette 
+  Ticket, ImageIcon, Settings, LogOut, Store, Palette, BarChart3
 } from 'lucide-react';
 import { useAppContext } from '@/store';
 
@@ -11,6 +11,7 @@ const menuItems = [
   { path: '/admin/products', icon: Package, label: 'Produtos' },
   { path: '/admin/categories', icon: FolderOpen, label: 'Categorias' },
   { path: '/admin/orders', icon: ShoppingCart, label: 'Pedidos' },
+  { path: '/admin/reports', icon: BarChart3, label: 'Relatórios' },
   { path: '/admin/coupons', icon: Ticket, label: 'Cupons' },
   { path: '/admin/gallery', icon: ImageIcon, label: 'Galeria' },
   { path: '/admin/visual-editor', icon: Palette, label: 'Editor Visual' },
