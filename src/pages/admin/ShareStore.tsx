@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'sonner';
+import { useToast } from '@/hooks/use-toast';
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -13,6 +13,7 @@ const slugify = (s: string) =>
 
 const ShareStore: React.FC = () => {
   const { settings, updateSettings } = useAppContext();
+  const { toast } = useToast();
   const [copied, setCopied] = useState(false);
   const [slug, setSlug] = useState(settings.slug || slugify(settings.name));
   const [tagline, setTagline] = useState(settings.shareTagline || '');
