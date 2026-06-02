@@ -1,128 +1,152 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { DollarSign, ShoppingBag, Package, FolderOpen, Plus, ArrowRight, Settings, Ticket, Megaphone, BarChart3 } from 'lucide-react';
+import { Package, FolderOpen, ShoppingCart, DollarSign, TrendingUp, Users } from 'lucide-react';
 import { useAppContext } from '@/store';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Dashboard: React.FC = () => {
-  const { orders, products, categories, coupons, settings } = useAppContext();
-  const navigate = useNavigate();
+  const { products, categories, orders, settings } = useAppContext();
 
   const totalRevenue = orders
     .filter(o => o.status !== 'cancelled')
     .reduce((sum, o) => sum + o.total, 0);
-  const newOrdersCount = orders.filter(o => o.status === 'pending').length;
+
+  const pendingOrders = orders.filter(o => o.status === 'pending').length;
+  const todayOrders = orders.filter(o => {
+    const orderDate = new Date(o.createdAt).toDateString();
+    return orderDate === new Date().toDateString();
+  }).length;
 
   const stats = [
-    { label: 'Vendas', value: `R$ ${totalRevenue.toFixed(2)}`, icon: DollarSign, tone: 'bg-green-50 text-green-600' },
-    { label: 'Pedidos novos', value: newOrdersCount, icon: ShoppingBag, tone: 'bg-blue-50 text-blue-600' },
-    { label: 'Produtos', value: products.length, icon: Package, tone: 'bg-purple-50 text-purple-600' },
-    { label: 'Categorias', value: categories.length, icon: FolderOpen, tone: 'bg-amber-50 text-amber-600' },
+    { 
+      label: 'Produtos', 
+      value: products.length, 
+      icon: Package, 
+      color: 'bg-blue-500',
+      description: `${products.filter(p => p.isAvailable).length} disponíveis`
+    },
+    { 
+      label: 'Categorias', 
+      value: categories.length, 
+      icon: FolderOpen, 
+      color: 'bg-purple-500',
+      description: 'Ativas'
+    },
+    { 
+      label: 'Pedidos Hoje', 
+      value: todayOrders, 
+      icon: ShoppingCart, 
+      color: 'bg-orange-500',
+      description: `${pendingOrders} pendentes`
+    },
+    { 
+      label: 'Faturamento', 
+      value: `R$ ${totalRevenue.toFixed(2)}`, 
+      icon: DollarSign, 
+      color: 'bg-green-500',
+      description: 'Total acumulado'
+    },
   ];
-
-  const shortcuts = [
-    { label: 'Relatórios', icon: BarChart3, path: '/admin/reports' },
-    { label: 'Novo produto', icon: Plus, path: '/admin/products' },
-    { label: 'Cupons', icon: Ticket, path: '/admin/coupons' },
-    { label: 'Banners', icon: Megaphone, path: '/admin/banners' },
-    { label: 'Financeiro', icon: DollarSign, path: '/admin/finance' },
-    { label: 'Configurações', icon: Settings, path: '/admin/settings' },
-  ];
-
-  const statusLabel: Record<string, string> = {
-    pending: 'Novo', confirmed: 'Confirmado', preparing: 'Preparando',
-    delivered: 'Entregue', cancelled: 'Cancelado',
-  };
-  const statusTone = (s: string) =>
-    s === 'delivered' ? 'bg-green-50 text-green-700'
-    : s === 'cancelled' ? 'bg-red-50 text-red-700'
-    : 'bg-blue-50 text-blue-700';
-
-  const recentOrders = orders.slice(0, 5);
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
-        <p className="text-sm text-gray-500 mt-0.5">Bem-vindo de volta à {settings.name}</p>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-black text-gray-900">Dashboard</h1>
+        <p className="text-gray-500">Bem-vindo ao painel administrativo da {settings.name}</p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-        {stats.map(s => (
-          <div key={s.label} className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-gray-500">{s.label}</p>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 tracking-tight truncate">{s.value}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {stats.map((stat, index) => (
+          <Card key={index} className="border-none shadow-lg">
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm text-gray-500 font-medium">{stat.label}</p>
+                  <p className="text-3xl font-black text-gray-900 mt-1">{stat.value}</p>
+                  <p className="text-xs text-gray-400 mt-1">{stat.description}</p>
+                </div>
+                <div className={`${stat.color} p-3 rounded-2xl`}>
+                  <stat.icon className="w-6 h-6 text-white" />
+                </div>
               </div>
-              <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${s.tone}`}>
-                <s.icon className="w-4 h-4" />
-              </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-gray-900">Últimos pedidos</h2>
-            <button
-              onClick={() => navigate('/admin/orders')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900"
-            >
-              Ver todos <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="space-y-1">
-            {recentOrders.length === 0 && (
-              <p className="text-sm text-gray-400 py-8 text-center">Nenhum pedido ainda.</p>
-            )}
-            {recentOrders.map(o => (
-              <div
-                key={o.id}
-                onClick={() => navigate('/admin/orders')}
-                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 truncate">{o.customerName}</p>
-                  <p className="text-xs text-gray-500">{o.items.length} item(s) · {new Date(o.createdAt).toLocaleDateString()}</p>
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className={`text-[10px] font-semibold px-2 py-1 rounded-full ${statusTone(o.status)}`}>
-                    {statusLabel[o.status] || o.status}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5" />
+              Produtos em Destaque
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {products.filter(p => p.isFeatured).slice(0, 5).map(product => (
+                <div key={product.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-12 h-12 rounded-lg object-cover"
+                  />
+                  <div className="flex-1">
+                    <p className="font-bold text-sm">{product.name}</p>
+                    <p className="text-xs text-gray-500">R$ {product.price.toFixed(2)}</p>
+                  </div>
+                  <span className={`text-xs px-2 py-1 rounded-full ${
+                    product.isAvailable ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                  }`}>
+                    {product.isAvailable ? 'Disponível' : 'Indisponível'}
                   </span>
-                  <p className="text-sm font-bold text-gray-900 tabular-nums">R$ {o.total.toFixed(2)}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              ))}
+              {products.filter(p => p.isFeatured).length === 0 && (
+                <p className="text-center text-gray-400 py-4">Nenhum produto em destaque</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6">
-          <h2 className="text-base font-semibold text-gray-900 mb-4">Atalhos</h2>
-          <div className="grid grid-cols-2 gap-2">
-            {shortcuts.map(s => (
-              <button
-                key={s.label}
-                onClick={() => navigate(s.path)}
-                className="flex flex-col items-start gap-2 p-3 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all text-left group"
-              >
-                <div className="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-white flex items-center justify-center text-gray-700 group-hover:text-blue-700 transition-colors">
-                  <s.icon className="w-4 h-4" />
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ShoppingCart className="w-5 h-5" />
+              Últimos Pedidos
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {orders.slice(0, 5).map(order => (
+                <div key={order.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                  <div>
+                    <p className="font-bold text-sm">{order.customerName}</p>
+                    <p className="text-xs text-gray-500">{order.items.length} item(s)</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-bold text-sm" style={{ color: settings.primaryColor }}>
+                      R$ {order.total.toFixed(2)}
+                    </p>
+                    <span className={`text-xs px-2 py-1 rounded-full ${
+                      order.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                      order.status === 'confirmed' ? 'bg-blue-100 text-blue-700' :
+                      order.status === 'delivered' ? 'bg-green-100 text-green-700' :
+                      'bg-gray-100 text-gray-700'
+                    }`}>
+                      {order.status === 'pending' ? 'Pendente' :
+                       order.status === 'confirmed' ? 'Confirmado' :
+                       order.status === 'preparing' ? 'Preparando' :
+                       order.status === 'delivered' ? 'Entregue' : 'Cancelado'}
+                    </span>
+                  </div>
                 </div>
-                <span className="text-xs font-semibold text-gray-700">{s.label}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-6 pt-5 border-t border-gray-100">
-            <p className="text-xs text-gray-500 mb-2">Cupons ativos</p>
-            <p className="text-2xl font-bold text-gray-900">
-              {coupons.filter(c => c.isActive).length}
-              <span className="text-sm font-medium text-gray-400"> / {coupons.length}</span>
-            </p>
-          </div>
-        </div>
+              ))}
+              {orders.length === 0 && (
+                <p className="text-center text-gray-400 py-4">Nenhum pedido ainda</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

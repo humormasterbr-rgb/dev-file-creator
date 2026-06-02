@@ -20,7 +20,6 @@ import Reports from "./pages/admin/Reports";
 import Banners from "./pages/admin/Banners";
 import Finance from "./pages/admin/Finance";
 import Settings from "./pages/admin/Settings";
-import ShareStore from "./pages/admin/ShareStore";
 
 const queryClient = new QueryClient();
 
@@ -45,7 +44,6 @@ const App = () => (
               <Route path="reports" element={<Reports />} />
               <Route path="banners" element={<Banners />} />
               <Route path="finance" element={<Finance />} />
-              <Route path="share" element={<ShareStore />} />
               <Route path="settings" element={<Settings />} />
             </Route>
 
