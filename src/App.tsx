@@ -47,6 +47,7 @@ const App = () => (
               <Route path="banners" element={<Banners />} />
               <Route path="finance" element={<Finance />} />
               <Route path="share" element={<ShareStore />} />
+              <Route path="qrcode" element={<QRGenerator />} />
               <Route path="settings" element={<Settings />} />
             </Route>
 
