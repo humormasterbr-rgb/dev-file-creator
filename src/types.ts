@@ -154,6 +154,9 @@ export interface StoreSettings {
   deliveryEnabled?: boolean;
   // Payment
   paymentMethods?: PaymentMethod[];
+  // Public sharing
+  slug?: string;
+  shareTagline?: string;
 }
 
 export interface AppState {

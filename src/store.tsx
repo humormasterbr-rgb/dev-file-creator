@@ -28,6 +28,8 @@ const defaultSettings: StoreSettings = {
   pickupEnabled: true,
   deliveryEnabled: true,
   paymentMethods: ['pix', 'dinheiro', 'cartao'],
+  slug: 'minha-loja',
+  shareTagline: 'Peça pelo WhatsApp com poucos cliques!',
 };
 
 const defaultCategories: Category[] = [
