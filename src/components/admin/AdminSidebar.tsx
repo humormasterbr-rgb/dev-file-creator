@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Package, FolderOpen, ShoppingCart, 
-  Ticket, ImageIcon, Settings, LogOut, Store, Palette, BarChart3, Megaphone, DollarSign
+  Ticket, Settings, LogOut, Store, BarChart3, Megaphone, DollarSign, Share2
 } from 'lucide-react';
 import { useAppContext } from '@/store';
 
@@ -15,8 +15,7 @@ const menuItems = [
   { path: '/admin/finance', icon: DollarSign, label: 'Financeiro' },
   { path: '/admin/coupons', icon: Ticket, label: 'Cupons' },
   { path: '/admin/banners', icon: Megaphone, label: 'Banners' },
-  { path: '/admin/gallery', icon: ImageIcon, label: 'Galeria' },
-  { path: '/admin/visual-editor', icon: Palette, label: 'Editor Visual' },
+  { path: '/admin/share', icon: Share2, label: 'Link & QR' },
   { path: '/admin/settings', icon: Settings, label: 'Configurações' },
 ];
 
