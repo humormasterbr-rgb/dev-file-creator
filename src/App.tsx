@@ -21,6 +21,7 @@ import Banners from "./pages/admin/Banners";
 import Finance from "./pages/admin/Finance";
 import Settings from "./pages/admin/Settings";
 import ShareStore from "./pages/admin/ShareStore";
+import QRGenerator from "./pages/admin/QRGenerator";
 
 const queryClient = new QueryClient();
 
