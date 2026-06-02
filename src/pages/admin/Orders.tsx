@@ -111,9 +111,25 @@ const Orders: React.FC = () => {
                     </p>
                     <p className="text-xs text-gray-500">{order.items.length} item(s)</p>
                   </div>
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${statusColors[order.status]}`}>
-                    {statusLabels[order.status]}
-                  </span>
+                  <div className="flex flex-col items-end gap-1">
+                    <span className={`px-3 py-1 rounded-full text-sm font-medium ${statusColors[order.status]}`}>
+                      {statusLabels[order.status]}
+                    </span>
+                    {order.paymentStatus === 'paid' ? (
+                      <span className="text-[10px] font-bold uppercase bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                        💰 Pago
+                      </span>
+                    ) : order.status !== 'cancelled' ? (
+                      <span className="text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+                        💰 A receber
+                      </span>
+                    ) : null}
+                    {order.deliveryMethod === 'pickup' && (
+                      <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                        🏪 Retirada
+                      </span>
+                    )}
+                  </div>
                   <div className="flex gap-2">
                     <Button 
                       variant="outline" 

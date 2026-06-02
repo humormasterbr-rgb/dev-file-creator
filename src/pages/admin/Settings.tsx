@@ -269,6 +269,95 @@ const Settings: React.FC = () => {
           </CardContent>
         </Card>
 
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Entrega e Pagamento</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                <div>
+                  <p className="font-medium">Entrega</p>
+                  <p className="text-xs text-gray-500">Cliente recebe no endereço</p>
+                </div>
+                <Switch checked={form.deliveryEnabled !== false} onCheckedChange={v => setForm({ ...form, deliveryEnabled: v })} />
+              </div>
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                <div>
+                  <p className="font-medium">Retirada no balcão</p>
+                  <p className="text-xs text-gray-500">Sem taxa de entrega</p>
+                </div>
+                <Switch checked={form.pickupEnabled !== false} onCheckedChange={v => setForm({ ...form, pickupEnabled: v })} />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">Formas de pagamento aceitas</label>
+              <div className="flex flex-wrap gap-2">
+                {allPayments.map(p => {
+                  const enabled = (form.paymentMethods || ['pix','dinheiro','cartao']).includes(p.value);
+                  return (
+                    <button
+                      key={p.value}
+                      type="button"
+                      onClick={() => {
+                        const current = form.paymentMethods || ['pix','dinheiro','cartao'];
+                        const next = enabled ? current.filter(x => x !== p.value) : [...current, p.value];
+                        setForm({ ...form, paymentMethods: next });
+                      }}
+                      className={`px-4 h-10 rounded-xl border-2 text-sm font-bold ${
+                        enabled ? 'border-transparent text-white' : 'border-gray-200 text-gray-700 bg-white'
+                      }`}
+                      style={enabled ? { backgroundColor: settings.primaryColor } : {}}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <CardTitle>Programa de Fidelidade</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div>
+                <p className="font-medium">Habilitar pontos (cashback)</p>
+                <p className="text-xs text-gray-500">Clientes acumulam pontos por compra e resgatam em desconto</p>
+              </div>
+              <Switch checked={form.loyaltyEnabled !== false} onCheckedChange={v => setForm({ ...form, loyaltyEnabled: v })} />
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Pontos por R$ 1 gasto</label>
+                <Input
+                  type="number"
+                  step="0.1"
+                  value={form.pointsPerReal ?? 1}
+                  onChange={e => setForm({ ...form, pointsPerReal: parseFloat(e.target.value) || 0 })}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-1 block">Valor de cada ponto no resgate (R$)</label>
+                <Input
+                  type="number"
+                  step="0.01"
+                  value={form.pointValue ?? 0.05}
+                  onChange={e => setForm({ ...form, pointValue: parseFloat(e.target.value) || 0 })}
+                />
+                <p className="text-[11px] text-gray-400 mt-1">
+                  Ex: 0.05 = 20 pontos viram R$ 1 de desconto
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+
+
 
         <Card className="border-none shadow-lg">
           <CardHeader>
