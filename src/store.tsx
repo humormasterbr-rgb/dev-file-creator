@@ -153,9 +153,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [reviews, setReviews] = useState<Review[]>([]);
   const [customerPoints, setCustomerPoints] = useState<CustomerPoints[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(defaultSettings);
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem(AUTH_KEY) === 'true' || localStorage.getItem('zap_admin_auth') === 'true';
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     const savedData = localStorage.getItem(STORAGE_KEY);
@@ -171,11 +169,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       if (data.customerPoints) setCustomerPoints(data.customerPoints);
       if (data.settings) setSettings({ ...defaultSettings, ...data.settings });
     }
-    const auth = localStorage.getItem(AUTH_KEY) || localStorage.getItem('zap_admin_auth');
-    if (auth === 'true') {
-      setIsAuthenticated(true);
-      localStorage.setItem(AUTH_KEY, 'true');
-    }
+    const auth = localStorage.getItem(AUTH_KEY);
+    if (auth === 'true') setIsAuthenticated(true);
   }, []);
 
   useEffect(() => {
@@ -187,10 +182,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const generateId = () => Math.random().toString(36).substr(2, 9);
 
   const login = (user: string, pass: string): boolean => {
-    if (user === 'admin' && (pass === 'admin' || pass === '123')) {
+    if (user === 'admin' && pass === 'admin') {
       setIsAuthenticated(true);
       localStorage.setItem(AUTH_KEY, 'true');
-      localStorage.setItem('zap_admin_auth', 'true');
       return true;
     }
     return false;
@@ -198,7 +192,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const logout = () => {
     setIsAuthenticated(false);
     localStorage.removeItem(AUTH_KEY);
-    localStorage.removeItem('zap_admin_auth');
   };
 
   const addProduct = (p: Omit<Product, 'id' | 'createdAt'>) =>

@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HashRouter as BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AppProvider } from "./store";
 
 import Storefront from "./pages/Storefront";
@@ -21,7 +21,6 @@ import Banners from "./pages/admin/Banners";
 import Finance from "./pages/admin/Finance";
 import Settings from "./pages/admin/Settings";
 import ShareStore from "./pages/admin/ShareStore";
-import QRGenerator from "./pages/admin/QRGenerator";
 
 const queryClient = new QueryClient();
 
@@ -47,7 +46,6 @@ const App = () => (
               <Route path="banners" element={<Banners />} />
               <Route path="finance" element={<Finance />} />
               <Route path="share" element={<ShareStore />} />
-              <Route path="qrcode" element={<QRGenerator />} />
               <Route path="settings" element={<Settings />} />
             </Route>
 
