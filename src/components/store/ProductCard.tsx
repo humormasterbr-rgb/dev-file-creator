@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Star } from 'lucide-react';
 import { Product } from '@/types';
 import { useAppContext } from '@/store';
 import { ProductOptionsModal } from './ProductOptionsModal';
@@ -9,8 +9,9 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { settings, cart, addToCart, updateCartItem } = useAppContext();
+  const { settings, cart, addToCart, updateCartItem, getProductRating } = useAppContext();
   const [modalOpen, setModalOpen] = useState(false);
+  const rating = getProductRating(product.id);
 
   const hasVariations = !!(product.variations && product.variations.length > 0);
   // Items in cart for this product (sum quantities)
@@ -59,6 +60,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="p-4">
           <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">{product.name}</h3>
+          {rating.count > 0 && (
+            <div className="flex items-center gap-1 mb-1">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+              <span className="text-xs font-bold text-gray-700">{rating.avg.toFixed(1)}</span>
+              <span className="text-[10px] text-gray-400">({rating.count})</span>
+            </div>
+          )}
           <p className="text-gray-500 text-sm mb-3 line-clamp-2">{product.description}</p>
 
           <div className="flex items-center justify-between">
