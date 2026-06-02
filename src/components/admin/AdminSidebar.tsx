@@ -16,6 +16,7 @@ const menuItems = [
   { path: '/admin/coupons', icon: Ticket, label: 'Cupons' },
   { path: '/admin/banners', icon: Megaphone, label: 'Banners' },
   { path: '/admin/share', icon: Share2, label: 'Link & QR' },
+  { path: '/admin/qrcode', icon: QrCode, label: 'Gerador QR Code' },
   { path: '/admin/settings', icon: Settings, label: 'Configurações' },
 ];
 
