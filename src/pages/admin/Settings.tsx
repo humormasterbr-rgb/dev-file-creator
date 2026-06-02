@@ -8,7 +8,14 @@ import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { defaultWeekSchedule, weekdayLabels } from '@/lib/schedule';
-import { WeekSchedule } from '@/types';
+import { WeekSchedule, PaymentMethod } from '@/types';
+
+const allPayments: { value: PaymentMethod; label: string }[] = [
+  { value: 'pix', label: 'PIX' },
+  { value: 'dinheiro', label: 'Dinheiro' },
+  { value: 'cartao', label: 'Cartão' },
+  { value: 'outro', label: 'Outro' },
+];
 
 const Settings: React.FC = () => {
   const { settings, updateSettings } = useAppContext();
