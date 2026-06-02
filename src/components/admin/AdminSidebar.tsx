@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, Package, FolderOpen, ShoppingCart, 
-  Ticket, Settings, LogOut, Store, BarChart3, Megaphone, DollarSign, Share2
+  Ticket, Settings, LogOut, Store, BarChart3, Megaphone, DollarSign, Share2, QrCode
 } from 'lucide-react';
 import { useAppContext } from '@/store';
 
