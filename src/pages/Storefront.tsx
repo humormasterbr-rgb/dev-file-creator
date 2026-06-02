@@ -4,6 +4,7 @@ import { StoreHeader } from '@/components/store/StoreHeader';
 import { StoreFooter } from '@/components/store/StoreFooter';
 import { ProductCard } from '@/components/store/ProductCard';
 import { CartDrawer } from '@/components/store/CartDrawer';
+import { BannerCarousel } from '@/components/store/BannerCarousel';
 
 const Storefront: React.FC = () => {
   const { settings, products, categories } = useAppContext();
@@ -41,6 +42,8 @@ const Storefront: React.FC = () => {
           <p className="text-white/80 text-sm md:text-base">{settings.description}</p>
         </div>
       </div>
+
+      <BannerCarousel />
 
       <div className="container mx-auto px-4 py-6">
         {/* Search */}

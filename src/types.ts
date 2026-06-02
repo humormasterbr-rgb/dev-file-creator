@@ -52,6 +52,10 @@ export interface CartItem {
   unitPrice: number;
 }
 
+export type PaymentMethod = 'pix' | 'dinheiro' | 'cartao' | 'outro';
+export type PaymentStatus = 'pending' | 'paid';
+export type DeliveryMethod = 'delivery' | 'pickup';
+
 export interface Order {
   id: string;
   items: CartItem[];
@@ -63,7 +67,13 @@ export interface Order {
   createdAt: Date;
   notes?: string;
   fulfillmentType?: 'now' | 'scheduled';
-  scheduledFor?: string; // ISO datetime
+  scheduledFor?: string;
+  deliveryMethod?: DeliveryMethod;
+  paymentMethod?: PaymentMethod;
+  paymentStatus?: PaymentStatus;
+  pointsEarned?: number;
+  pointsRedeemed?: number;
+  pointsDiscount?: number;
 }
 
 export interface Coupon {
@@ -83,10 +93,35 @@ export interface GalleryImage {
   order: number;
 }
 
+export interface PromoBanner {
+  id: string;
+  title: string;
+  imageUrl: string;
+  link?: string;
+  startDate?: string;
+  endDate?: string;
+  active: boolean;
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  orderId?: string;
+  customerName: string;
+  rating: number;
+  comment?: string;
+  createdAt: Date;
+}
+
+export interface CustomerPoints {
+  phone: string;
+  points: number;
+}
+
 export interface DaySchedule {
   open: boolean;
-  start: string; // HH:MM
-  end: string;   // HH:MM
+  start: string;
+  end: string;
 }
 
 export type WeekSchedule = Record<0 | 1 | 2 | 3 | 4 | 5 | 6, DaySchedule>;
@@ -110,8 +145,16 @@ export interface StoreSettings {
   schedulingEnabled?: boolean;
   minLeadMinutes?: number;
   slotIntervalMinutes?: number;
+  // Loyalty
+  loyaltyEnabled?: boolean;
+  pointsPerReal?: number;
+  pointValue?: number; // R$ por ponto ao resgatar
+  // Delivery methods
+  pickupEnabled?: boolean;
+  deliveryEnabled?: boolean;
+  // Payment
+  paymentMethods?: PaymentMethod[];
 }
-
 
 export interface AppState {
   products: Product[];
@@ -120,6 +163,9 @@ export interface AppState {
   orders: Order[];
   coupons: Coupon[];
   gallery: GalleryImage[];
+  banners: PromoBanner[];
+  reviews: Review[];
+  customerPoints: CustomerPoints[];
   settings: StoreSettings;
   isAuthenticated: boolean;
 }
