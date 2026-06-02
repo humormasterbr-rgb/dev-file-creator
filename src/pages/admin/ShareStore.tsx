@@ -27,13 +27,13 @@ const ShareStore: React.FC = () => {
 
   const handleSave = () => {
     updateSettings({ ...settings, slug, shareTagline: tagline });
-    toast.success('Link público salvo!');
+    toast({ title: 'Link público salvo!' });
   };
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(publicUrl);
     setCopied(true);
-    toast.success('Link copiado!');
+    toast({ title: 'Link copiado!' });
     setTimeout(() => setCopied(false), 2000);
   };
 
