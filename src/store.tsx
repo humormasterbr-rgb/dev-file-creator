@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState, SelectedOption } from './types';
+import {
+  Product, Category, CartItem, Order, Coupon, GalleryImage, StoreSettings, AppState,
+  SelectedOption, PromoBanner, Review, CustomerPoints, PaymentMethod, PaymentStatus, DeliveryMethod
+} from './types';
 import { defaultWeekSchedule } from './lib/schedule';
 
 const defaultSettings: StoreSettings = {
@@ -19,6 +22,12 @@ const defaultSettings: StoreSettings = {
   schedulingEnabled: true,
   minLeadMinutes: 30,
   slotIntervalMinutes: 30,
+  loyaltyEnabled: true,
+  pointsPerReal: 1,
+  pointValue: 0.05,
+  pickupEnabled: true,
+  deliveryEnabled: true,
+  paymentMethods: ['pix', 'dinheiro', 'cartao'],
 };
 
 const defaultCategories: Category[] = [
@@ -65,46 +74,64 @@ const defaultProducts: Product[] = [
   },
 ];
 
+interface CreateOrderInput {
+  customerName: string;
+  customerPhone: string;
+  customerAddress?: string;
+  notes?: string;
+  fulfillmentType?: 'now' | 'scheduled';
+  scheduledFor?: string;
+  deliveryMethod?: DeliveryMethod;
+  paymentMethod?: PaymentMethod;
+  pointsRedeemed?: number;
+}
+
 interface AppContextType extends AppState {
-  // Auth
   login: (user: string, pass: string) => boolean;
   logout: () => void;
-  
-  // Products
+
   addProduct: (product: Omit<Product, 'id' | 'createdAt'>) => void;
   updateProduct: (id: string, product: Partial<Product>) => void;
   deleteProduct: (id: string) => void;
-  
-  // Categories
+
   addCategory: (category: Omit<Category, 'id'>) => void;
   updateCategory: (id: string, category: Partial<Category>) => void;
   deleteCategory: (id: string) => void;
-  
-  // Cart
+
   addToCart: (product: Product, quantity?: number, notes?: string, selectedOptions?: SelectedOption[]) => void;
   updateCartItem: (cartItemId: string, quantity: number) => void;
   removeFromCart: (cartItemId: string) => void;
   clearCart: () => void;
   getCartTotal: () => number;
-  
-  // Orders
-  createOrder: (customerName: string, customerPhone: string, customerAddress?: string, notes?: string, fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string }) => Order;
+
+  createOrder: (input: CreateOrderInput) => Order;
   updateOrderStatus: (id: string, status: Order['status']) => void;
-  
-  // Coupons
+  updateOrderPayment: (id: string, status: PaymentStatus) => void;
+  getOrder: (id: string) => Order | undefined;
+
   addCoupon: (coupon: Omit<Coupon, 'id'>) => void;
   updateCoupon: (id: string, coupon: Partial<Coupon>) => void;
   deleteCoupon: (id: string) => void;
   applyCoupon: (code: string, total: number) => { valid: boolean; discount: number; message: string };
-  
-  // Gallery
+
   addGalleryImage: (image: Omit<GalleryImage, 'id'>) => void;
   deleteGalleryImage: (id: string) => void;
-  
-  // Settings
+
+  // Banners
+  addBanner: (banner: Omit<PromoBanner, 'id'>) => void;
+  updateBanner: (id: string, banner: Partial<PromoBanner>) => void;
+  deleteBanner: (id: string) => void;
+  getActiveBanners: () => PromoBanner[];
+
+  // Reviews
+  addReview: (review: Omit<Review, 'id' | 'createdAt'>) => void;
+  getProductReviews: (productId: string) => Review[];
+  getProductRating: (productId: string) => { avg: number; count: number };
+
+  // Loyalty
+  getCustomerPoints: (phone: string) => number;
+
   updateSettings: (settings: Partial<StoreSettings>) => void;
-  
-  // WhatsApp
   sendWhatsAppOrder: (order: Order) => void;
 }
 
@@ -120,10 +147,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [orders, setOrders] = useState<Order[]>([]);
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
+  const [banners, setBanners] = useState<PromoBanner[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [customerPoints, setCustomerPoints] = useState<CustomerPoints[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(defaultSettings);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // Load from localStorage
   useEffect(() => {
     const savedData = localStorage.getItem(STORAGE_KEY);
     if (savedData) {
@@ -133,23 +162,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       if (data.orders) setOrders(data.orders);
       if (data.coupons) setCoupons(data.coupons);
       if (data.gallery) setGallery(data.gallery);
+      if (data.banners) setBanners(data.banners);
+      if (data.reviews) setReviews(data.reviews);
+      if (data.customerPoints) setCustomerPoints(data.customerPoints);
       if (data.settings) setSettings({ ...defaultSettings, ...data.settings });
     }
-    
     const auth = localStorage.getItem(AUTH_KEY);
     if (auth === 'true') setIsAuthenticated(true);
   }, []);
 
-  // Save to localStorage
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      products, categories, orders, coupons, gallery, settings
+      products, categories, orders, coupons, gallery, banners, reviews, customerPoints, settings
     }));
-  }, [products, categories, orders, coupons, gallery, settings]);
+  }, [products, categories, orders, coupons, gallery, banners, reviews, customerPoints, settings]);
 
   const generateId = () => Math.random().toString(36).substr(2, 9);
 
-  // Auth
   const login = (user: string, pass: string): boolean => {
     if (user === 'admin' && pass === 'admin') {
       setIsAuthenticated(true);
@@ -158,39 +187,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
     return false;
   };
-
   const logout = () => {
     setIsAuthenticated(false);
     localStorage.removeItem(AUTH_KEY);
   };
 
-  // Products
-  const addProduct = (product: Omit<Product, 'id' | 'createdAt'>) => {
-    setProducts(prev => [...prev, { ...product, id: generateId(), createdAt: new Date() }]);
-  };
+  const addProduct = (p: Omit<Product, 'id' | 'createdAt'>) =>
+    setProducts(prev => [...prev, { ...p, id: generateId(), createdAt: new Date() }]);
+  const updateProduct = (id: string, p: Partial<Product>) =>
+    setProducts(prev => prev.map(x => x.id === id ? { ...x, ...p } : x));
+  const deleteProduct = (id: string) => setProducts(prev => prev.filter(x => x.id !== id));
 
-  const updateProduct = (id: string, product: Partial<Product>) => {
-    setProducts(prev => prev.map(p => p.id === id ? { ...p, ...product } : p));
-  };
+  const addCategory = (c: Omit<Category, 'id'>) =>
+    setCategories(prev => [...prev, { ...c, id: generateId() }]);
+  const updateCategory = (id: string, c: Partial<Category>) =>
+    setCategories(prev => prev.map(x => x.id === id ? { ...x, ...c } : x));
+  const deleteCategory = (id: string) => setCategories(prev => prev.filter(x => x.id !== id));
 
-  const deleteProduct = (id: string) => {
-    setProducts(prev => prev.filter(p => p.id !== id));
-  };
-
-  // Categories
-  const addCategory = (category: Omit<Category, 'id'>) => {
-    setCategories(prev => [...prev, { ...category, id: generateId() }]);
-  };
-
-  const updateCategory = (id: string, category: Partial<Category>) => {
-    setCategories(prev => prev.map(c => c.id === id ? { ...c, ...category } : c));
-  };
-
-  const deleteCategory = (id: string) => {
-    setCategories(prev => prev.filter(c => c.id !== id));
-  };
-
-  // Cart
   const optionsKey = (opts?: SelectedOption[]) =>
     (opts || []).map(o => o.optionId).sort().join('|');
 
@@ -209,80 +222,89 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             : item
         );
       }
-      return [...prev, {
-        id: generateId(),
-        product,
-        quantity,
-        notes,
-        selectedOptions,
-        unitPrice,
-      }];
+      return [...prev, { id: generateId(), product, quantity, notes, selectedOptions, unitPrice }];
+    });
+  };
+  const updateCartItem = (cartItemId: string, quantity: number) => {
+    if (quantity <= 0) return removeFromCart(cartItemId);
+    setCart(prev => prev.map(item => item.id === cartItemId ? { ...item, quantity } : item));
+  };
+  const removeFromCart = (cartItemId: string) =>
+    setCart(prev => prev.filter(item => item.id !== cartItemId));
+  const clearCart = () => setCart([]);
+  const getCartTotal = () =>
+    cart.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
+
+  // Loyalty helpers
+  const getCustomerPoints = (phone: string) => {
+    const normalized = phone.replace(/\D/g, '');
+    return customerPoints.find(c => c.phone === normalized)?.points ?? 0;
+  };
+  const addCustomerPoints = (phone: string, delta: number) => {
+    const normalized = phone.replace(/\D/g, '');
+    if (!normalized) return;
+    setCustomerPoints(prev => {
+      const existing = prev.find(c => c.phone === normalized);
+      if (existing) {
+        return prev.map(c => c.phone === normalized ? { ...c, points: Math.max(0, c.points + delta) } : c);
+      }
+      return [...prev, { phone: normalized, points: Math.max(0, delta) }];
     });
   };
 
-  const updateCartItem = (cartItemId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(cartItemId);
-      return;
-    }
-    setCart(prev => prev.map(item =>
-      item.id === cartItemId ? { ...item, quantity } : item
-    ));
-  };
+  const createOrder = (input: CreateOrderInput): Order => {
+    const subtotal = getCartTotal();
+    const deliveryFee = input.deliveryMethod === 'pickup' ? 0 : settings.deliveryFee;
+    const pointValue = settings.pointValue ?? 0.05;
+    const pointsRedeemed = Math.max(0, Math.floor(input.pointsRedeemed || 0));
+    const available = getCustomerPoints(input.customerPhone);
+    const actualRedeemed = Math.min(pointsRedeemed, available);
+    const pointsDiscount = actualRedeemed * pointValue;
+    const total = Math.max(0, subtotal + deliveryFee - pointsDiscount);
+    const pointsEarned = settings.loyaltyEnabled
+      ? Math.floor(subtotal * (settings.pointsPerReal ?? 1))
+      : 0;
 
-  const removeFromCart = (cartItemId: string) => {
-    setCart(prev => prev.filter(item => item.id !== cartItemId));
-  };
-
-  const clearCart = () => setCart([]);
-
-  const getCartTotal = () => {
-    return cart.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
-  };
-
-  // Orders
-  const createOrder = (
-    customerName: string,
-    customerPhone: string,
-    customerAddress?: string,
-    notes?: string,
-    fulfillment?: { fulfillmentType?: 'now' | 'scheduled'; scheduledFor?: string },
-  ): Order => {
     const order: Order = {
       id: generateId(),
       items: [...cart],
-      customerName,
-      customerPhone,
-      customerAddress,
-      total: getCartTotal() + settings.deliveryFee,
+      customerName: input.customerName,
+      customerPhone: input.customerPhone,
+      customerAddress: input.customerAddress,
+      total,
       status: 'pending',
       createdAt: new Date(),
-      notes,
-      fulfillmentType: fulfillment?.fulfillmentType,
-      scheduledFor: fulfillment?.scheduledFor,
+      notes: input.notes,
+      fulfillmentType: input.fulfillmentType,
+      scheduledFor: input.scheduledFor,
+      deliveryMethod: input.deliveryMethod,
+      paymentMethod: input.paymentMethod,
+      paymentStatus: 'pending',
+      pointsEarned,
+      pointsRedeemed: actualRedeemed,
+      pointsDiscount,
     };
     setOrders(prev => [order, ...prev]);
+    // Update loyalty wallet
+    if (settings.loyaltyEnabled) {
+      addCustomerPoints(input.customerPhone, pointsEarned - actualRedeemed);
+    }
     clearCart();
     return order;
   };
 
-  const updateOrderStatus = (id: string, status: Order['status']) => {
+  const updateOrderStatus = (id: string, status: Order['status']) =>
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
-  };
 
-  // Coupons
-  const addCoupon = (coupon: Omit<Coupon, 'id'>) => {
-    setCoupons(prev => [...prev, { ...coupon, id: generateId() }]);
-  };
+  const updateOrderPayment = (id: string, status: PaymentStatus) =>
+    setOrders(prev => prev.map(o => o.id === id ? { ...o, paymentStatus: status } : o));
 
-  const updateCoupon = (id: string, coupon: Partial<Coupon>) => {
-    setCoupons(prev => prev.map(c => c.id === id ? { ...c, ...coupon } : c));
-  };
+  const getOrder = (id: string) => orders.find(o => o.id === id);
 
-  const deleteCoupon = (id: string) => {
-    setCoupons(prev => prev.filter(c => c.id !== id));
-  };
-
+  const addCoupon = (c: Omit<Coupon, 'id'>) => setCoupons(prev => [...prev, { ...c, id: generateId() }]);
+  const updateCoupon = (id: string, c: Partial<Coupon>) =>
+    setCoupons(prev => prev.map(x => x.id === id ? { ...x, ...c } : x));
+  const deleteCoupon = (id: string) => setCoupons(prev => prev.filter(x => x.id !== id));
   const applyCoupon = (code: string, total: number) => {
     const coupon = coupons.find(c => c.code.toUpperCase() === code.toUpperCase() && c.isActive);
     if (!coupon) return { valid: false, discount: 0, message: 'Cupom inválido' };
@@ -296,21 +318,41 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return { valid: true, discount, message: 'Cupom aplicado!' };
   };
 
-  // Gallery
-  const addGalleryImage = (image: Omit<GalleryImage, 'id'>) => {
-    setGallery(prev => [...prev, { ...image, id: generateId() }]);
+  const addGalleryImage = (img: Omit<GalleryImage, 'id'>) =>
+    setGallery(prev => [...prev, { ...img, id: generateId() }]);
+  const deleteGalleryImage = (id: string) => setGallery(prev => prev.filter(g => g.id !== id));
+
+  // Banners
+  const addBanner = (b: Omit<PromoBanner, 'id'>) =>
+    setBanners(prev => [...prev, { ...b, id: generateId() }]);
+  const updateBanner = (id: string, b: Partial<PromoBanner>) =>
+    setBanners(prev => prev.map(x => x.id === id ? { ...x, ...b } : x));
+  const deleteBanner = (id: string) => setBanners(prev => prev.filter(x => x.id !== id));
+  const getActiveBanners = () => {
+    const now = new Date();
+    return banners.filter(b => {
+      if (!b.active) return false;
+      if (b.startDate && new Date(b.startDate) > now) return false;
+      if (b.endDate && new Date(b.endDate) < now) return false;
+      return true;
+    });
   };
 
-  const deleteGalleryImage = (id: string) => {
-    setGallery(prev => prev.filter(g => g.id !== id));
+  // Reviews
+  const addReview = (r: Omit<Review, 'id' | 'createdAt'>) =>
+    setReviews(prev => [...prev, { ...r, id: generateId(), createdAt: new Date() }]);
+  const getProductReviews = (productId: string) =>
+    reviews.filter(r => r.productId === productId);
+  const getProductRating = (productId: string) => {
+    const list = reviews.filter(r => r.productId === productId);
+    if (list.length === 0) return { avg: 0, count: 0 };
+    const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
+    return { avg, count: list.length };
   };
 
-  // Settings
-  const updateSettings = (newSettings: Partial<StoreSettings>) => {
+  const updateSettings = (newSettings: Partial<StoreSettings>) =>
     setSettings(prev => ({ ...prev, ...newSettings }));
-  };
 
-  // WhatsApp
   const sendWhatsAppOrder = (order: Order) => {
     const items = order.items.map(item => {
       const opts = (item.selectedOptions || []).map(o =>
@@ -324,24 +366,49 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     let whenLine = '';
     if (order.fulfillmentType === 'scheduled' && order.scheduledFor) {
       const d = new Date(order.scheduledFor);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      whenLine = `⏰ *Agendado:* ${dd}/${mm} às ${hh}:${mi}\n`;
+      whenLine = `⏰ *Agendado:* ${d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}\n`;
     } else if (order.fulfillmentType === 'now') {
       whenLine = `⚡ *Entrega:* O quanto antes\n`;
     }
+
+    const methodLine = order.deliveryMethod === 'pickup'
+      ? `🏪 *Retirada no balcão*\n`
+      : order.deliveryMethod === 'delivery'
+        ? `🛵 *Entrega no endereço*\n`
+        : '';
+
+    const payLabels: Record<string, string> = { pix: 'PIX', dinheiro: 'Dinheiro', cartao: 'Cartão', outro: 'Outro' };
+    const payLine = order.paymentMethod
+      ? `💳 *Pagamento:* ${payLabels[order.paymentMethod] || order.paymentMethod}\n`
+      : '';
+
+    const feeLine = order.deliveryMethod === 'pickup'
+      ? ''
+      : `🚚 *Taxa de entrega:* R$ ${settings.deliveryFee.toFixed(2)}\n`;
+
+    const pointsLine = order.pointsRedeemed && order.pointsRedeemed > 0
+      ? `🎁 *Pontos resgatados:* ${order.pointsRedeemed} (-R$ ${(order.pointsDiscount || 0).toFixed(2)})\n`
+      : '';
+    const earnedLine = order.pointsEarned
+      ? `⭐ *Pontos ganhos:* +${order.pointsEarned}\n`
+      : '';
+
+    const trackingUrl = `${window.location.origin}/pedido/${order.id}`;
 
     const message = `🛒 *NOVO PEDIDO - ${settings.name}*\n\n` +
       `👤 *Cliente:* ${order.customerName}\n` +
       `📱 *Telefone:* ${order.customerPhone}\n` +
       (order.customerAddress ? `📍 *Endereço:* ${order.customerAddress}\n` : '') +
+      methodLine +
       whenLine +
+      payLine +
       `\n📦 *Itens:*\n${items}\n\n` +
-      `🚚 *Taxa de entrega:* R$ ${settings.deliveryFee.toFixed(2)}\n` +
+      feeLine +
+      pointsLine +
       `💰 *TOTAL:* R$ ${order.total.toFixed(2)}\n` +
-      (order.notes ? `\n📝 *Observações:* ${order.notes}` : '');
+      earnedLine +
+      (order.notes ? `\n📝 *Observações:* ${order.notes}\n` : '') +
+      `\n🔗 Acompanhe: ${trackingUrl}`;
 
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${settings.whatsappNumber}?text=${encodedMessage}`, '_blank');
@@ -349,14 +416,17 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   return (
     <AppContext.Provider value={{
-      products, categories, cart, orders, coupons, gallery, settings, isAuthenticated,
+      products, categories, cart, orders, coupons, gallery, banners, reviews, customerPoints, settings, isAuthenticated,
       login, logout,
       addProduct, updateProduct, deleteProduct,
       addCategory, updateCategory, deleteCategory,
       addToCart, updateCartItem, removeFromCart, clearCart, getCartTotal,
-      createOrder, updateOrderStatus,
+      createOrder, updateOrderStatus, updateOrderPayment, getOrder,
       addCoupon, updateCoupon, deleteCoupon, applyCoupon,
       addGalleryImage, deleteGalleryImage,
+      addBanner, updateBanner, deleteBanner, getActiveBanners,
+      addReview, getProductReviews, getProductRating,
+      getCustomerPoints,
       updateSettings, sendWhatsAppOrder,
     }}>
       {children}
@@ -366,8 +436,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
 export const useAppContext = () => {
   const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useAppContext must be used within AppProvider');
-  }
+  if (!context) throw new Error('useAppContext must be used within AppProvider');
   return context;
 };
