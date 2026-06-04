@@ -68,7 +68,7 @@ export const AdminReviews: React.FC = () => {
               <Input value={form.customerName} onChange={e => setForm({ ...form, customerName: e.target.value })} />
             </Field>
             <Field label="Nota">
-              <div className="py-2"><Stars value={form.rating} onChange={v => setForm({ ...form, rating: v })} size={6} /></div>
+              <div className="py-2"><Stars value={form.rating} onChange={v => setForm({ ...form, rating: v })} large /></div>
             </Field>
             <Field label="Comentário (opcional)">
               <Textarea rows={2} value={form.comment} onChange={e => setForm({ ...form, comment: e.target.value })} />
