@@ -1,6 +1,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { StoreSettings, Product, Order, OrderStatus, INITIAL_HOURS, Category, Coupon, CartItem, Banner } from './types';
+import { StoreSettings, Product, Order, OrderStatus, INITIAL_HOURS, Category, Coupon, CartItem, Banner, Review, CustomerPoints } from './types';
 
 interface AppContextType {
   settings: StoreSettings;
@@ -9,6 +9,8 @@ interface AppContextType {
   orders: Order[];
   coupons: Coupon[];
   cart: CartItem[];
+  reviews: Review[];
+  customerPoints: CustomerPoints[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (index: number) => void;
   updateCartQty: (index: number, delta: number) => void;
@@ -22,11 +24,17 @@ interface AppContextType {
   saveSettings: (newSettings: StoreSettings) => Promise<void>;
   createOrder: (order: Partial<Order>) => Promise<void>;
   updateOrderStatus: (id: string, status: OrderStatus) => Promise<void>;
+  updateOrderPayment: (id: string, status: 'pending' | 'paid') => Promise<void>;
   clearOrders: () => Promise<void>;
+  addReview: (review: Omit<Review, 'id' | 'createdAt'>) => Promise<void>;
+  deleteReview: (id: string) => Promise<void>;
+  getProductRating: (productId: string) => { avg: number; count: number };
+  adjustCustomerPoints: (phone: string, delta: number, name?: string) => void;
   isLoggedIn: boolean;
   login: (u: string, p: string) => boolean;
   logout: () => void;
 }
+
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
@@ -114,8 +122,10 @@ const INITIAL_SETTINGS: StoreSettings = {
   acceptPix: true, pixKey: 'fome@burgerlab.com', pixType: 'Email',
   acceptTicket: false, acceptOtherPayment: false,
   deliveryMode: 'daily', allowsDelivery: true, allowsPickup: true, allowsOtherDelivery: false,
-  adminFullName: 'Chef Burger', adminBirthDate: '1985-05-20', adminDocType: 'CPF', adminDocNumber: '111.222.333-44'
+  adminFullName: 'Chef Burger', adminBirthDate: '1985-05-20', adminDocType: 'CPF', adminDocNumber: '111.222.333-44',
+  loyaltyEnabled: true, pointsPerReal: 1, pointValue: 0.1
 };
+
 
 const getLocal = (key: string, defaultValue: any) => {
   const saved = localStorage.getItem(key);
@@ -140,7 +150,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [categories, setCategories] = useState<Category[]>(() => getLocal('zap_categories', INITIAL_CATEGORIES));
   const [orders, setOrders] = useState<Order[]>(() => getLocal('zap_orders', []));
   const [coupons, setCoupons] = useState<Coupon[]>(() => getLocal('zap_coupons', []));
-  
+  const [reviews, setReviews] = useState<Review[]>(() => getLocal('zap_reviews', []));
+  const [customerPoints, setCustomerPoints] = useState<CustomerPoints[]>(() => getLocal('zap_points', []));
+
   const [cart, setCart] = useState<CartItem[]>([]);
 
   useEffect(() => { setLocal('zap_settings', settings); }, [settings]);
@@ -148,6 +160,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => { setLocal('zap_categories', categories); }, [categories]);
   useEffect(() => { setLocal('zap_orders', orders); }, [orders]);
   useEffect(() => { setLocal('zap_coupons', coupons); }, [coupons]);
+  useEffect(() => { setLocal('zap_reviews', reviews); }, [reviews]);
+  useEffect(() => { setLocal('zap_points', customerPoints); }, [customerPoints]);
+
 
   const login = (u: string, p: string) => {
     if (u === 'admin' && p === '123') {
@@ -209,35 +224,96 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const deleteCoupon = async (id: string) => setCoupons(prev => prev.filter(c => c.id !== id));
 
+  const adjustCustomerPoints = (phone: string, delta: number, name?: string) => {
+    setCustomerPoints(prev => {
+      const idx = prev.findIndex(c => c.phone === phone);
+      if (idx === -1) {
+        return [...prev, { phone, name, points: Math.max(0, delta), totalSpent: 0, ordersCount: 0 }];
+      }
+      return prev.map((c, i) => i === idx ? { ...c, name: name || c.name, points: Math.max(0, c.points + delta) } : c);
+    });
+  };
+
   const createOrder = async (order: Partial<Order>) => {
+    const pointsPerReal = settings.pointsPerReal ?? 1;
+    const earned = settings.loyaltyEnabled ? Math.floor((order.finalValue || 0) * pointsPerReal) : 0;
     const newOrder = {
       ...order,
       id: order.id || `PED-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toISOString(),
-      status: OrderStatus.NOVO
+      status: OrderStatus.NOVO,
+      paymentStatus: order.paymentStatus || 'pending',
+      pointsEarned: order.pointsEarned ?? earned,
     } as Order;
     setOrders(prev => [newOrder, ...prev]);
+
+    if (newOrder.customerPhone) {
+      setCustomerPoints(prev => {
+        const idx = prev.findIndex(c => c.phone === newOrder.customerPhone);
+        if (idx === -1) {
+          return [...prev, {
+            phone: newOrder.customerPhone!,
+            name: newOrder.customerName,
+            points: earned,
+            totalSpent: newOrder.finalValue,
+            ordersCount: 1,
+          }];
+        }
+        return prev.map((c, i) => i === idx ? {
+          ...c,
+          name: newOrder.customerName,
+          points: c.points + earned - (newOrder.pointsRedeemed || 0),
+          totalSpent: c.totalSpent + newOrder.finalValue,
+          ordersCount: c.ordersCount + 1,
+        } : c);
+      });
+    }
   };
 
   const updateOrderStatus = async (id: string, status: OrderStatus) => {
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
   };
 
+  const updateOrderPayment = async (id: string, paymentStatus: 'pending' | 'paid') => {
+    setOrders(prev => prev.map(o => o.id === id ? { ...o, paymentStatus } : o));
+  };
+
   const clearOrders = async () => {
     if (window.confirm('Deseja apagar o histórico?')) setOrders([]);
   };
 
+  const addReview = async (review: Omit<Review, 'id' | 'createdAt'>) => {
+    setReviews(prev => [{
+      ...review,
+      id: `rev_${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    }, ...prev]);
+  };
+
+  const deleteReview = async (id: string) => {
+    setReviews(prev => prev.filter(r => r.id !== id));
+  };
+
+  const getProductRating = (productId: string) => {
+    const list = reviews.filter(r => r.productId === productId);
+    if (list.length === 0) return { avg: 0, count: 0 };
+    const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
+    return { avg, count: list.length };
+  };
+
   return (
-    <AppContext.Provider value={{ 
-      settings, products, categories, orders, coupons, cart,
+    <AppContext.Provider value={{
+      settings, products, categories, orders, coupons, cart, reviews, customerPoints,
       addToCart, removeFromCart, updateCartQty, clearCart,
       saveCoupon, deleteCoupon, saveCategory, deleteCategory, saveProduct, deleteProduct, saveSettings,
-      createOrder, updateOrderStatus, clearOrders,
-      isLoggedIn, login, logout 
+      createOrder, updateOrderStatus, updateOrderPayment, clearOrders,
+      addReview, deleteReview, getProductRating, adjustCustomerPoints,
+      isLoggedIn, login, logout
     }}>
       {children}
     </AppContext.Provider>
   );
+
 };
 
 export const useAppContext = () => {
