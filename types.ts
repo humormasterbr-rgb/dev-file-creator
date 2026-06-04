@@ -86,7 +86,12 @@ export interface StoreSettings {
   adminBirthDate: string;
   adminDocType: 'CPF' | 'CNPJ';
   adminDocNumber: string;
+  // Fidelidade
+  loyaltyEnabled?: boolean;
+  pointsPerReal?: number;
+  pointValue?: number;
 }
+
 
 export interface Category {
   id: string;
