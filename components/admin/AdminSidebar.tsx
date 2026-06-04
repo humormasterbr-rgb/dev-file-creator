@@ -12,6 +12,10 @@ import {
   Store,
   LogOut,
   X,
+  Award,
+  DollarSign,
+  MessageSquare,
+  Link2,
 } from 'lucide-react';
 import { useAppContext } from '../../store';
 
@@ -25,13 +29,18 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: 'Início', path: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Pedidos', path: '/admin/orders', icon: ShoppingBag },
+  { label: 'Rastreio', path: '/admin/tracking', icon: Link2 },
   { label: 'Produtos', path: '/admin/products', icon: Package },
   { label: 'Categorias', path: '/admin/categories', icon: FolderOpen },
   { label: 'Editor visual', path: '/admin/editor', icon: Palette },
   { label: 'Cupons', path: '/admin/coupons', icon: Ticket },
   { label: 'Banners', path: '/admin/gallery', icon: ImageIcon },
+  { label: 'Fidelidade', path: '/admin/loyalty', icon: Award },
+  { label: 'Avaliações', path: '/admin/reviews', icon: MessageSquare },
+  { label: 'Financeiro', path: '/admin/finance', icon: DollarSign },
   { label: 'Configurações', path: '/admin/settings', icon: Settings },
 ];
+
 
 interface SidebarContentProps {
   onNavigate?: () => void;

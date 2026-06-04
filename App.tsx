@@ -14,7 +14,13 @@ import { AdminPlan } from './views/AdminPlan';
 import { AdminGallery } from './views/AdminGallery';
 import { VisualEditor } from './views/VisualEditor';
 import { Login } from './views/Login';
+import { AdminLoyalty } from './views/AdminLoyalty';
+import { AdminFinance } from './views/AdminFinance';
+import { AdminReviews } from './views/AdminReviews';
+import { AdminTracking } from './views/AdminTracking';
+import { OrderTracking } from './views/OrderTracking';
 import { AdminSidebar, MobileSidebar } from './components/admin/AdminSidebar';
+
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isLoggedIn } = useAppContext();
@@ -30,7 +36,12 @@ const ROUTE_LABELS: Record<string, string> = {
   '/admin/gallery': 'Banners',
   '/admin/settings': 'Configurações',
   '/admin/plan': 'Plano',
+  '/admin/loyalty': 'Fidelidade',
+  '/admin/finance': 'Financeiro',
+  '/admin/reviews': 'Avaliações',
+  '/admin/tracking': 'Rastreio',
 };
+
 
 const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
@@ -89,8 +100,14 @@ const App: React.FC = () => {
           <Route path="/admin/settings" element={<ProtectedRoute><AdminLayout><AdminSettings /></AdminLayout></ProtectedRoute>} />
           <Route path="/admin/plan" element={<ProtectedRoute><AdminLayout><AdminPlan /></AdminLayout></ProtectedRoute>} />
           <Route path="/admin/gallery" element={<ProtectedRoute><AdminLayout><AdminGallery /></AdminLayout></ProtectedRoute>} />
+          <Route path="/admin/loyalty" element={<ProtectedRoute><AdminLayout><AdminLoyalty /></AdminLayout></ProtectedRoute>} />
+          <Route path="/admin/finance" element={<ProtectedRoute><AdminLayout><AdminFinance /></AdminLayout></ProtectedRoute>} />
+          <Route path="/admin/reviews" element={<ProtectedRoute><AdminLayout><AdminReviews /></AdminLayout></ProtectedRoute>} />
+          <Route path="/admin/tracking" element={<ProtectedRoute><AdminLayout><AdminTracking /></AdminLayout></ProtectedRoute>} />
           <Route path="/admin/editor" element={<ProtectedRoute><VisualEditor /></ProtectedRoute>} />
+          <Route path="/pedido/:id" element={<OrderTracking />} />
           <Route path="*" element={<Navigate to="/" />} />
+
         </Routes>
       </Router>
     </AppProvider>
