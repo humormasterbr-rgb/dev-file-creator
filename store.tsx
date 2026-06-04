@@ -1,6 +1,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { StoreSettings, Product, Order, OrderStatus, INITIAL_HOURS, Category, Coupon, CartItem, Banner } from './types';
+import { StoreSettings, Product, Order, OrderStatus, INITIAL_HOURS, Category, Coupon, CartItem, Banner, Review, CustomerPoints } from './types';
 
 interface AppContextType {
   settings: StoreSettings;
@@ -9,6 +9,8 @@ interface AppContextType {
   orders: Order[];
   coupons: Coupon[];
   cart: CartItem[];
+  reviews: Review[];
+  customerPoints: CustomerPoints[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (index: number) => void;
   updateCartQty: (index: number, delta: number) => void;
@@ -22,11 +24,17 @@ interface AppContextType {
   saveSettings: (newSettings: StoreSettings) => Promise<void>;
   createOrder: (order: Partial<Order>) => Promise<void>;
   updateOrderStatus: (id: string, status: OrderStatus) => Promise<void>;
+  updateOrderPayment: (id: string, status: 'pending' | 'paid') => Promise<void>;
   clearOrders: () => Promise<void>;
+  addReview: (review: Omit<Review, 'id' | 'createdAt'>) => Promise<void>;
+  deleteReview: (id: string) => Promise<void>;
+  getProductRating: (productId: string) => { avg: number; count: number };
+  adjustCustomerPoints: (phone: string, delta: number, name?: string) => void;
   isLoggedIn: boolean;
   login: (u: string, p: string) => boolean;
   logout: () => void;
 }
+
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
