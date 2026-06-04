@@ -3,21 +3,25 @@ import { Star, Trash2, MessageSquare, Plus } from 'lucide-react';
 import { useAppContext } from '../store';
 import { Card, PageHeader, Button, Input, Textarea, Field, Select } from '../components/admin/AdminUI';
 
-const Stars: React.FC<{ value: number; onChange?: (v: number) => void; size?: number }> = ({ value, onChange, size = 4 }) => (
-  <div className="inline-flex gap-0.5">
-    {[1, 2, 3, 4, 5].map(n => (
-      <button
-        key={n}
-        type="button"
-        disabled={!onChange}
-        onClick={() => onChange?.(n)}
-        className={onChange ? 'cursor-pointer' : 'cursor-default'}
-      >
-        <Star className={`w-${size} h-${size} ${n <= value ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
-      </button>
-    ))}
-  </div>
-);
+const Stars: React.FC<{ value: number; onChange?: (v: number) => void; large?: boolean }> = ({ value, onChange, large }) => {
+  const cls = large ? 'w-6 h-6' : 'w-4 h-4';
+  return (
+    <div className="inline-flex gap-0.5">
+      {[1, 2, 3, 4, 5].map(n => (
+        <button
+          key={n}
+          type="button"
+          disabled={!onChange}
+          onClick={() => onChange?.(n)}
+          className={onChange ? 'cursor-pointer' : 'cursor-default'}
+        >
+          <Star className={`${cls} ${n <= value ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
+        </button>
+      ))}
+    </div>
+  );
+};
+
 
 export const AdminReviews: React.FC = () => {
   const { reviews, products, addReview, deleteReview, getProductRating } = useAppContext();
