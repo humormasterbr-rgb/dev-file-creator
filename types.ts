@@ -183,7 +183,31 @@ export interface Order {
   paymentMethod: string;
   status: OrderStatus;
   createdAt: string;
+  paymentStatus?: 'pending' | 'paid';
+  pointsEarned?: number;
+  pointsRedeemed?: number;
+  pointsDiscount?: number;
 }
+
+export interface Review {
+  id: string;
+  productId: string;
+  productName?: string;
+  orderId?: string;
+  customerName: string;
+  rating: number;
+  comment?: string;
+  createdAt: string;
+}
+
+export interface CustomerPoints {
+  phone: string;
+  name?: string;
+  points: number;
+  totalSpent: number;
+  ordersCount: number;
+}
+
 
 export const DAYS_WEEK = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 
