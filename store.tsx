@@ -224,35 +224,96 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const deleteCoupon = async (id: string) => setCoupons(prev => prev.filter(c => c.id !== id));
 
+  const adjustCustomerPoints = (phone: string, delta: number, name?: string) => {
+    setCustomerPoints(prev => {
+      const idx = prev.findIndex(c => c.phone === phone);
+      if (idx === -1) {
+        return [...prev, { phone, name, points: Math.max(0, delta), totalSpent: 0, ordersCount: 0 }];
+      }
+      return prev.map((c, i) => i === idx ? { ...c, name: name || c.name, points: Math.max(0, c.points + delta) } : c);
+    });
+  };
+
   const createOrder = async (order: Partial<Order>) => {
+    const pointsPerReal = settings.pointsPerReal ?? 1;
+    const earned = settings.loyaltyEnabled ? Math.floor((order.finalValue || 0) * pointsPerReal) : 0;
     const newOrder = {
       ...order,
       id: order.id || `PED-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toISOString(),
-      status: OrderStatus.NOVO
+      status: OrderStatus.NOVO,
+      paymentStatus: order.paymentStatus || 'pending',
+      pointsEarned: order.pointsEarned ?? earned,
     } as Order;
     setOrders(prev => [newOrder, ...prev]);
+
+    if (newOrder.customerPhone) {
+      setCustomerPoints(prev => {
+        const idx = prev.findIndex(c => c.phone === newOrder.customerPhone);
+        if (idx === -1) {
+          return [...prev, {
+            phone: newOrder.customerPhone!,
+            name: newOrder.customerName,
+            points: earned,
+            totalSpent: newOrder.finalValue,
+            ordersCount: 1,
+          }];
+        }
+        return prev.map((c, i) => i === idx ? {
+          ...c,
+          name: newOrder.customerName,
+          points: c.points + earned - (newOrder.pointsRedeemed || 0),
+          totalSpent: c.totalSpent + newOrder.finalValue,
+          ordersCount: c.ordersCount + 1,
+        } : c);
+      });
+    }
   };
 
   const updateOrderStatus = async (id: string, status: OrderStatus) => {
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
   };
 
+  const updateOrderPayment = async (id: string, paymentStatus: 'pending' | 'paid') => {
+    setOrders(prev => prev.map(o => o.id === id ? { ...o, paymentStatus } : o));
+  };
+
   const clearOrders = async () => {
     if (window.confirm('Deseja apagar o histórico?')) setOrders([]);
   };
 
+  const addReview = async (review: Omit<Review, 'id' | 'createdAt'>) => {
+    setReviews(prev => [{
+      ...review,
+      id: `rev_${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    }, ...prev]);
+  };
+
+  const deleteReview = async (id: string) => {
+    setReviews(prev => prev.filter(r => r.id !== id));
+  };
+
+  const getProductRating = (productId: string) => {
+    const list = reviews.filter(r => r.productId === productId);
+    if (list.length === 0) return { avg: 0, count: 0 };
+    const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
+    return { avg, count: list.length };
+  };
+
   return (
-    <AppContext.Provider value={{ 
-      settings, products, categories, orders, coupons, cart,
+    <AppContext.Provider value={{
+      settings, products, categories, orders, coupons, cart, reviews, customerPoints,
       addToCart, removeFromCart, updateCartQty, clearCart,
       saveCoupon, deleteCoupon, saveCategory, deleteCategory, saveProduct, deleteProduct, saveSettings,
-      createOrder, updateOrderStatus, clearOrders,
-      isLoggedIn, login, logout 
+      createOrder, updateOrderStatus, updateOrderPayment, clearOrders,
+      addReview, deleteReview, getProductRating, adjustCustomerPoints,
+      isLoggedIn, login, logout
     }}>
       {children}
     </AppContext.Provider>
   );
+
 };
 
 export const useAppContext = () => {
