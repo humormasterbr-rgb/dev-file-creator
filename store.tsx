@@ -150,7 +150,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [categories, setCategories] = useState<Category[]>(() => getLocal('zap_categories', INITIAL_CATEGORIES));
   const [orders, setOrders] = useState<Order[]>(() => getLocal('zap_orders', []));
   const [coupons, setCoupons] = useState<Coupon[]>(() => getLocal('zap_coupons', []));
-  
+  const [reviews, setReviews] = useState<Review[]>(() => getLocal('zap_reviews', []));
+  const [customerPoints, setCustomerPoints] = useState<CustomerPoints[]>(() => getLocal('zap_points', []));
+
   const [cart, setCart] = useState<CartItem[]>([]);
 
   useEffect(() => { setLocal('zap_settings', settings); }, [settings]);
@@ -158,6 +160,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => { setLocal('zap_categories', categories); }, [categories]);
   useEffect(() => { setLocal('zap_orders', orders); }, [orders]);
   useEffect(() => { setLocal('zap_coupons', coupons); }, [coupons]);
+  useEffect(() => { setLocal('zap_reviews', reviews); }, [reviews]);
+  useEffect(() => { setLocal('zap_points', customerPoints); }, [customerPoints]);
+
 
   const login = (u: string, p: string) => {
     if (u === 'admin' && p === '123') {
