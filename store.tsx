@@ -122,8 +122,10 @@ const INITIAL_SETTINGS: StoreSettings = {
   acceptPix: true, pixKey: 'fome@burgerlab.com', pixType: 'Email',
   acceptTicket: false, acceptOtherPayment: false,
   deliveryMode: 'daily', allowsDelivery: true, allowsPickup: true, allowsOtherDelivery: false,
-  adminFullName: 'Chef Burger', adminBirthDate: '1985-05-20', adminDocType: 'CPF', adminDocNumber: '111.222.333-44'
+  adminFullName: 'Chef Burger', adminBirthDate: '1985-05-20', adminDocType: 'CPF', adminDocNumber: '111.222.333-44',
+  loyaltyEnabled: true, pointsPerReal: 1, pointValue: 0.1
 };
+
 
 const getLocal = (key: string, defaultValue: any) => {
   const saved = localStorage.getItem(key);
