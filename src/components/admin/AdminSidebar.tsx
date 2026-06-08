@@ -5,6 +5,7 @@ import {
   Ticket, ImageIcon, Settings, LogOut, Store, Palette, BarChart3, Megaphone, DollarSign
 } from 'lucide-react';
 import { useAppContext } from '@/store';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 const menuItems = [
   { path: '/admin', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -67,6 +68,10 @@ export const AdminSidebar: React.FC = () => {
       </nav>
 
       <div className="p-4 border-t border-gray-800 space-y-2">
+        <div className="flex items-center justify-between px-2 py-1">
+          <span className="text-xs text-gray-400 uppercase tracking-widest">Tema</span>
+          <ThemeToggle />
+        </div>
         <NavLink
           to="/"
           className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition-all"
