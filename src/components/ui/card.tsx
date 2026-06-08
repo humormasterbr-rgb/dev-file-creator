@@ -3,7 +3,7 @@ import React from 'react';
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const Card: React.FC<CardProps> = ({ className = '', children, ...props }) => (
-  <div className={`bg-white rounded-2xl shadow-sm border border-gray-100 ${className}`} {...props}>
+  <div className={`bg-white dark:bg-gray-900 dark:border-gray-800 rounded-2xl shadow-sm border border-gray-100 ${className}`} {...props}>
     {children}
   </div>
 );
