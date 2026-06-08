@@ -1,7 +1,7 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
-import { Menu, Store } from 'lucide-react';
+import { Menu, Store, Sun, Moon } from 'lucide-react';
 import { AppProvider, useAppContext } from './store';
 import { Storefront } from './views/Storefront';
 import { AdminDashboard } from './views/AdminDashboard';
