@@ -1,3 +1,4 @@
+import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -29,6 +30,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       onKeyDown={handleKeyDown}
       aria-pressed={isDark}
       aria-label="Alternar tema"
+      title={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
     >
       <div className="flex justify-between items-center w-full">
         <div
