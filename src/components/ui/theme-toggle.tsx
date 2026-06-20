@@ -10,16 +10,24 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleTheme();
+    }
+  };
+
   return (
-    <div
+    <button
+      type="button"
       className={cn(
-        'flex w-16 h-8 p-1 rounded-full cursor-pointer transition-all duration-300',
-        isDark ? 'bg-zinc-800 border border-zinc-700' : 'bg-white border border-zinc-200',
+        'relative flex h-8 w-16 items-center rounded-full border p-1 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950',
+        isDark ? 'bg-zinc-800 border-zinc-700' : 'bg-white border-zinc-200',
         className,
       )}
       onClick={toggleTheme}
-      role="button"
-      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-pressed={isDark}
       aria-label="Alternar tema"
     >
       <div className="flex justify-between items-center w-full">
@@ -48,6 +56,6 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
           )}
         </div>
       </div>
-    </div>
+    </button>
   );
 }
