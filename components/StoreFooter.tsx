@@ -31,14 +31,14 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
   const todayHours = store.businessHours.find(h => h.day.toLowerCase() === today.toLowerCase()) || store.businessHours[0];
 
   return (
-    <footer className="bg-white border-t border-gray-100 pt-12 sm:pt-16 pb-10 font-sans mt-12 sm:mt-16">
+    <footer className="bg-white border-t border-gray-100 pt-12 sm:pt-16 pb-10 font-cal mt-12 sm:mt-16">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 mb-12 sm:mb-16">
           
           {/* Coluna 1: Links e Segurança */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Navegação</h4>
+              <h4 className="text-xs font-semibold text-gray-900 tracking-wider">Navegação</h4>
               <nav className="flex flex-col gap-2.5">
                 <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Página Inicial</button>
                 <button className="text-left text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors">Buscar Produtos</button>
@@ -60,7 +60,7 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
           {/* Coluna 2: Atendimento */}
           <div className="space-y-8">
             <div className="space-y-5">
-              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Atendimento ao Cliente</h4>
+              <h4 className="text-xs font-semibold text-gray-900 tracking-wider">Atendimento ao Cliente</h4>
               <div className="space-y-3">
                 <a href={`https://wa.me/${store.whatsapp}`} className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-green-600 transition-colors group">
                   <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center group-hover:bg-green-50 transition-colors">
@@ -87,7 +87,7 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
           {/* Coluna 3: Horários e Pagamentos */}
           <div className="space-y-8">
             <div className="space-y-5">
-              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Horário de Atendimento</h4>
+              <h4 className="text-xs font-semibold text-gray-900 tracking-wider">Horário de Atendimento</h4>
               <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-blue-700 shadow-sm">
@@ -108,7 +108,7 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
             </div>
 
             <div className="space-y-4">
-               <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Formas de Pagamento</h4>
+               <h4 className="text-xs font-semibold text-gray-900 tracking-wider">Formas de Pagamento</h4>
                <div className="flex flex-wrap gap-2">
                   <div className="w-12 h-7 bg-white border rounded flex items-center justify-center font-bold text-[10px] text-blue-800 shadow-sm">VISA</div>
                   <div className="w-12 h-7 bg-white border rounded flex items-center justify-center font-bold text-[10px] text-red-600 shadow-sm">MASTER</div>
@@ -123,7 +123,7 @@ export const StoreFooter: React.FC<StoreFooterProps> = ({ store, onOpenHours }) 
           {/* Coluna 4: Redes Sociais e Logo */}
           <div className="space-y-8 lg:text-right">
              <div className="space-y-5">
-                <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Nos Siga Nas Redes</h4>
+                <h4 className="text-xs font-semibold text-gray-900 tracking-wider">Nos Siga Nas Redes</h4>
                 <div className="flex lg:justify-end gap-3">
                    <a href={store.instagramUrl} className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-700 hover:text-white transition-all hover:scale-110 border border-gray-100 shadow-sm">
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
