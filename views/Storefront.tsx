@@ -3,6 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useAppContext } from '../store';
 import { StoreHeader } from '../components/StoreHeader';
 import { StoreFooter } from '../components/StoreFooter';
+import { Receipt } from '../components/Receipt';
 import { Product, CartItem, OrderStatus, StoreSettings, CheckoutData } from '../types';
 
 interface StorefrontProps {
@@ -120,6 +121,9 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
         id: orderId, 
         store_id: settings.id, 
         customerName: checkoutData.customerName, 
+        customerPhone: checkoutData.customerPhone,
+        deliveryFee,
+        address: checkoutData.method === 'delivery' ? `${checkoutData.street}, ${checkoutData.number} - ${checkoutData.neighborhood}` : undefined,
         totalValue: cartSubtotal, 
         finalValue: cartTotal, 
         items: cart, 
@@ -392,67 +396,30 @@ export const Storefront: React.FC<StorefrontProps> = ({ previewSettings }) => {
                 </div>
               </div>
 
-              {/* Recibo Estilo PDV Gourmet */}
-              <div className="lg:sticky lg:top-32 group">
-                <div className="relative filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.08)] sm:drop-shadow-[0_40px_80px_rgba(0,0,0,0.1)] group-hover:drop-shadow-[0_50px_100px_rgba(0,0,0,0.15)] transition-all duration-500">
-                  <div className="bg-[#fffdf2] p-6 sm:p-12 relative overflow-hidden font-cal text-gray-800 pb-14 sm:pb-20 shadow-inner" style={{ clipPath: tornEdgePath }}>
-                    <div className="text-center mb-8 sm:mb-10">
-                      <div className="flex justify-center mb-4 sm:mb-6">
-                         <img src={settings.logoUrl} className="h-16 w-16 sm:h-20 sm:w-20 object-contain mix-blend-multiply opacity-70 grayscale transition-all group-hover:grayscale-0 group-hover:opacity-100" alt="" />
-                      </div>
-                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight italic leading-tight text-black">{settings.name}</h3>
-                      <div className="flex items-center justify-center gap-3 mt-3 sm:mt-4">
-                        <span className="h-px w-6 bg-black/10"></span>
-                        <p className="text-xs font-bold text-gray-500 tracking-wider">Comprovante</p>
-                        <span className="h-px w-6 bg-black/10"></span>
-                      </div>
-                      <div className="flex justify-between text-xs font-semibold text-gray-500 mt-5 sm:mt-7 tracking-wide px-1 sm:px-4">
-                        <span>Data: {new Date().toLocaleDateString('pt-BR')}</span>
-                        <span>Hora: {new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 sm:space-y-5 px-1 sm:px-2">
-                      {cart.map((item, i) => (
-                        <div key={i} className="flex justify-between items-start gap-3 sm:gap-5 text-sm relative border-b border-black/5 pb-3 sm:pb-4 last:border-0 last:pb-0">
-                          <span className="font-bold text-gray-900 bg-black/5 w-9 h-9 flex items-center justify-center rounded-lg shrink-0 text-xs">{item.quantity}x</span>
-                          <span className="flex-1 tracking-tight font-semibold text-gray-700 text-sm mt-1.5 leading-snug">{item.name}</span>
-                          <span className="font-bold text-gray-900 mt-1.5 text-sm whitespace-nowrap">R$ {(item.finalPrice * item.quantity).toFixed(2).replace('.', ',')}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-8 space-y-3 px-2 sm:px-4 bg-black/5 p-5 sm:p-6 rounded-2xl border border-black/5">
-                      <div className="flex justify-between text-xs font-semibold text-gray-500 tracking-wider">
-                        <span>Subtotal</span>
-                        <span className="text-gray-900 text-sm font-bold">R$ {cartSubtotal.toFixed(2).replace('.', ',')}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-semibold text-gray-500 tracking-wider">
-                        <span>Frete</span>
-                        <span className="text-green-700 text-sm font-bold">{deliveryFee === 0 ? 'GRÁTIS' : `R$ ${deliveryFee.toFixed(2).replace('.', ',')}`}</span>
-                      </div>
-                      <div className="pt-4 border-t-2 border-black border-double flex justify-between items-end">
-                        <span className="text-base sm:text-lg font-bold tracking-tight italic text-black">Total:</span>
-                        <span className="text-2xl sm:text-3xl font-bold text-black leading-none" style={{ color: settings.primaryColor }}>R$ {cartTotal.toFixed(2).replace('.', ',')}</span>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={handleFinalizeOrder}
-                      className="w-full mt-8 bg-black text-white py-4 sm:py-5 rounded-2xl font-bold text-sm tracking-wider shadow-xl flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all group/btn"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="group-hover/btn:rotate-12 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                      Finalizar Pedido
-                    </button>
-
-                    <div className="mt-10 sm:mt-12 text-center opacity-40 flex flex-col items-center">
-                      <div className="flex gap-2 mb-3">
-                         {[1,2,3,4,5,6,7,8,9,10].map(i => <div key={i} className="w-1 bg-black/80 rounded-full" style={{ height: `${Math.random() * 20 + 10}px` }}></div>)}
-                      </div>
-                      <p className="text-xs font-bold tracking-wider">Obrigado pela preferência!</p>
-                    </div>
-                  </div>
-                </div>
+              {/* Comprovante */}
+              <div className="lg:sticky lg:top-32 bg-gray-50 rounded-3xl p-3 sm:p-5">
+                <Receipt
+                  storeName={settings.name}
+                  logoUrl={settings.logoUrl}
+                  storeInfo={[settings.city, settings.whatsapp].filter(Boolean).join(' · ')}
+                  status="Aguardando confirmação"
+                  method={checkoutData.method}
+                  items={cart.map(i => ({ quantity: i.quantity, name: i.name, description: [i.chosenModifiers?.map(m => m.optionName).join(', '), i.observations].filter(Boolean).join(' — ') || undefined, unitPrice: i.finalPrice }))}
+                  subtotal={cartSubtotal}
+                  deliveryFee={deliveryFee}
+                  total={cartTotal}
+                  paymentMethod={checkoutData.paymentMethod}
+                  paymentStatus="Pendente"
+                  accentColor={settings.primaryColor}
+                >
+                  <button
+                    onClick={handleFinalizeOrder}
+                    className="w-full bg-black text-white py-4 rounded-2xl font-bold text-sm tracking-wider shadow-xl flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Finalizar Pedido
+                  </button>
+                </Receipt>
               </div>
             </div>
           )}
